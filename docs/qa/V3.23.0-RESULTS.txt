@@ -1,0 +1,25 @@
+FROM ZERO V3.23.0 — LIVING CITY INTEGRATION
+Bản nền: From Zero V3.22.3 — Emergency Services & Fire Graphics Overhaul.
+Môi trường: Node.js v24.22.3, Three.js r180, Chromium headless (SwiftShader).
+
+PASS npm ci
+PASS Production build: đồng bộ phiên bản, cú pháp và dữ liệu.
+PASS Hồi quy: 990/990, gồm 7 ca riêng cho Living City Integration.
+PASS Three.js Runtime: 27/27, bản sao module graph được kiểm tra.
+PASS Kiểm tra bản build và HTTP: 223 tài nguyên.
+PASS Chromium source và production: mở menu, bắt đầu game, đổi phân khu và cư dân
+     trong bảng hành trình, mở PCCC. Three.js, khung mobile mô phỏng và Native
+     WebGL đều trả về GL_NO_ERROR ở cảnh ứng cứu.
+PASS Tải JSON do source V3.22.3 tạo, dữ liệu save khớp sau xác thực.
+PASS So sánh vị trí, quyền sở hữu và trạng thái giữa các bản sao của cùng save.
+PASS Đường vòng thực tế đi vòng ngoài khu vực hạn chế. Ca chờ giữ đúng vị trí
+     tại biên và tiếp tục khi mở đường.
+PASS Công an và cứu thương có đường tiếp cận tại cả bốn điểm thử sự cố.
+PASS Quần thể có ID riêng tại các mốc 30 và 365 ngày. Mô phỏng cân bằng 30 ngày
+     ở ba mức khó và chạy dài hạn 1.825 ngày, save vẫn hợp lệ.
+
+Đo CPU riêng cho ảnh chụp 432 cư dân nền (không bao gồm vẽ khung hình):
+Lập tuyến lần đầu khoảng 5,7 giây trong môi trường kiểm thử.
+Sau khi làm nóng bộ nhớ đệm: trung vị 0,78 ms, p95 4,08 ms trên 240 mẫu.
+Khung mobile trong Chromium là giả lập. FPS trên thiết bị thật và URL Vercel
+chưa được nghiệm thu. Không cần chạy migration SQL.

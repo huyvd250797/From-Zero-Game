@@ -1,0 +1,24 @@
+FROM ZERO V3.23.1 — REALISTIC CHARACTER & MOTION ENGINE
+Bản nền trực tiếp: V3.23.0 — Living City Integration.
+Môi trường: Node.js v24.22.3, Three.js r180, Chromium headless (SwiftShader).
+
+PASS npm ci theo lockfile.
+PASS Build production, kiểm tra branding, cú pháp và dữ liệu.
+PASS Hồi quy 997/997. 7 ca riêng gồm nhịp bước, neo chân, lên/xuống xe,
+     khôi phục tư thế, hình học nhân vật, cửa sổ ngoại hình và xuống xe.
+PASS Three.js Runtime 28/28. So sánh tư thế khung xương với đường hiển thị
+     dự phòng và đọc bốn GLB nhân vật đã tái tạo.
+PASS 225 tài nguyên qua kiểm tra toàn vẹn bản production và HTTP.
+PASS 202 tệp trong src khớp từng byte với bản copy trong dist.
+PASS Save tạo từ source V3.22.3 và V3.23.0 mở lại với dữ liệu khớp từng trường.
+PASS Quần thể khởi đầu 65 NPC định danh và 432 cư dân nền.
+PASS Mô phỏng 30 ngày ở cả ba mức khó.
+PASS Chromium source: bắt đầu game, mở hành trình cư dân, xem Cận mặt/Toàn thân
+     ở desktop và khung mobile, mở lại save, lên xe đạp và xuống cạnh xe.
+
+Mục tiêu FPS trên thiết bị thật và URL Vercel chưa nghiệm thu.
+Không cần migration SQL.
+
+PASS Chromium production: báo đúng V3.23.1, xem Cận mặt/Toàn thân, mở save,
+     lên xe đạp và xuống cạnh xe. Three.js và Native WebGL không báo lỗi
+     khi dựng cảnh kiểm thử.

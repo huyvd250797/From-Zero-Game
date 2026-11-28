@@ -1,3 +1,4 @@
+import {vehicleAccessPoint} from './character-motion.js';
 import {footprintGap,CLEARANCE} from './traffic-clearance.js';
 import {collectionFootprint} from './vehicle-collection.js';
 import {recordParking} from './city-services.js';
@@ -23,7 +24,31 @@ const service=(s,place,time)=>near(s,place)&&isOpen(place,s.minutes,time)&&s.min
 export function buyVehicleReason(s,id){if(incarcerated(s))return 'Đang chấp hành án.';const r=model(id);if(!r)return 'Xe không tồn tại.';if(driving(s))return 'Xuống xe trước.';if(id==='VEH_BIKE'?s.bike:s.transport.vehicles.some(v=>v.id===id))return 'Đã sở hữu mẫu xe này.';if(!service(s,SHOWROOM,10))return 'Đến cửa hàng xe trong giờ mở cửa (cần 10 phút).';if(s.cash<assetPrice(s,r))return 'Không đủ tiền mặt.';if(!parkingSpot(s,id))return 'Không còn chỗ đỗ phù hợp gần cửa hàng.';return '';}
 function parkingSpot(s,id){const occupied=parkedVehicles(s),[hw,hl]=collectionFootprint(id)||([ 'VEH_BIKE','VEH_MOTO'].includes(id)?[.34,1]:id==='VEH_TRUCK'?[.86,2]:id==='VEH_LUX'?[.75,1.65]:[.7,1.48]);const offsets=[];for(let x=-2.5;x<=2.5;x+=.5)for(let z=-2.5;z<=2.5;z+=.5)offsets.push([x,z]);offsets.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));for(let r=4;r<=24;r+=2)for(let x=-r;x<=r;x+=2)for(let z=-r;z<=r;z+=2)if(Math.max(Math.abs(x),Math.abs(z))===r)offsets.push([x,z]);for(const [dx,dz] of offsets){const pos={x:s.pos.x+dx,z:s.pos.z+dz};if(!walkable(pos.x,pos.z)||highwayPoint(pos)||![-1,1].every(x=>[-1,1].every(z=>walkable(pos.x+x*hw,pos.z+z*hl)))||occupied.some(v=>footprintGap({id,pos,yaw:0},v)<CLEARANCE))continue;return pos;}return null;}
 export function buyVehicle(s,id){if(buyVehicleReason(s,id))return false;const r=model(id),pos=parkingSpot(s,id);if(!pos)return false;if(!cashChange(s,-assetPrice(s,r),'EXP_TRANSPORT','Mua '+r.name))return false;advanceTime(s,10);resetCondition(s,id);if(id==='VEH_BIKE'){s.bike=true;s.bikeDue=s.minutes+CYCLE;s.transport.bikePos=pos;}else s.transport.vehicles.push({id,pos,yaw:0,fuel:r.capacity,distance:0,due:s.minutes+CYCLE});log(s,'Đã mua '+r.name+'. Xe đang đỗ tại cửa hàng.');return true;}
-export function parkVehicle(s,yaw=0,force=false){if(!driving(s))return false;if(highwayPoint(s.pos)){if(!force)return false;const q=motorwayExit(s.pos);if(!q)return false;s.pos=q;}if(!force)recordParking(s,s.riding?'VEH_BIKE':s.transport.active);if(s.riding){s.transport.bikePos={...s.pos};s.transport.bikeYaw=yaw;s.riding=false;}else{const v=activeVehicle(s);v.pos={...s.pos};v.yaw=yaw;s.transport.active=null;}return true;}
+export function parkVehicle(s,yaw=0,force=false){
+ if(!driving(s))return false;
+ if(highwayPoint(s.pos)){
+  if(!force)return false;
+  const exit=motorwayExit(s.pos);
+  if(!exit)return false;
+  s.pos=exit;
+ }
+ const id=s.riding?'VEH_BIKE':s.transport.active;
+ const anchor={...s.pos};
+ if(!force)recordParking(s,id);
+ if(s.riding){
+  s.transport.bikePos=anchor;s.transport.bikeYaw=yaw;s.riding=false;
+ }else{
+  const vehicle=activeVehicle(s);
+  vehicle.pos=anchor;vehicle.yaw=yaw;s.transport.active=null;
+ }
+ if(!force){
+  const others=parkedVehicles(s).filter(v=>v.id!==id);
+  const exit=vehicleAccessPoint(anchor,yaw,id,(a,b)=>segmentClear(a,b)&&!highwayPoint(b)
+    &&!others.some(v=>footprintGap({id:'pedestrian',pos:b,yaw},v)<.14));
+  if(exit)s.pos=exit;
+ }
+ return true;
+}
 export function mountReason(s,id){if(incarcerated(s))return 'Đang chấp hành án.';if(driving(s))return 'Hãy xuống xe hiện tại.';const v=id==='VEH_BIKE'&&s.bike?{pos:bikePosition(s)}:s.transport.vehicles.find(v=>v.id===id);if(!v)return 'Chưa sở hữu xe.';if(distance(s.pos,v.pos)>2.5)return 'Cần đi đến xe đã đỗ.';return '';}
 export function mountVehicle(s,id){if(mountReason(s,id))return false;if(id==='VEH_BIKE'){s.pos={...bikePosition(s)};s.riding=true;s.transport.bikePos={...s.pos};}else{const v=s.transport.vehicles.find(v=>v.id===id);s.pos={...v.pos};s.transport.active=id;}return true;}
 export function sellReason(s,id){if(incarcerated(s))return 'Đang chấp hành án.';if(pledged(s,id))return 'Cần tất toán khoản vay mua xe trước khi bán.';if(driving(s))return 'Xuống xe trước.';const v=id==='VEH_BIKE'&&s.bike?{pos:bikePosition(s)}:s.transport.vehicles.find(v=>v.id===id);if(!v)return 'Chưa sở hữu xe.';if(!service(s,SHOWROOM,10)||!nearPlace({pos:v.pos},SHOWROOM))return 'Đưa xe về cửa hàng và xuống xe trước khi bán.';return '';}

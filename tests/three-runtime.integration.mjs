@@ -102,3 +102,21 @@ test('vehicle asset eviction disposes cold geometry without touching retained sl
  a.begin(3,false,Infinity);assert(a.draw(car(ids[1]),0,{},1,false));assert(a.draw(car(ids[0]),0,{},1,false));a.end();assert.equal(a.created,created);assert.equal(a.slots[0].root,roots[1]);
  a.begin(3,true,600000);assert(a.draw(car(ids[0]),0,{},1,false));const metrics=a.end();await wait();assert(metrics.vehicleAssetsCached<=6);assert.equal(scene.children.length,1);assert(!released.has(vehicleAssetURL(ids[0],1).href));assert(released.size>=3);a.dispose();await wait();assert.equal(scene.children.length,0);assert.equal(loader.cache.size,0);
 });
+
+test('actual Three avatar applies the same distance-driven pose used by the fallback mesh',async()=>{
+ const {applyAvatarMotion}=await import('../src/three-character.js');
+ const {motionPose}=await import('../src/avatar.js');
+ const rig=createAvatarRig(DEFAULT_AVATAR,18);
+ const gait={mode:'walk',distanceGait:true,phase:2.56,speed:1.5,blend:1};
+ applyAvatarMotion(rig,gait,18);
+ const expected=motionPose(gait,18);
+ assert(Math.abs(rig.bones[0].position.y-(JOINTS[0][3]+expected.bob))<1e-7);
+ for(let i=0;i<rig.bones.length;i++){
+   const reference=new T.Quaternion().setFromEuler(new T.Euler(...expected.rot[i],'XYZ'));
+   assert(1-Math.abs(rig.bones[i].quaternion.dot(reference))<1e-9);
+ }
+ rig.root.updateMatrixWorld(true);
+ rig.mesh.skeleton.update();
+ assert(rig.mesh.skeleton.boneMatrices.every(Number.isFinite));
+ rig.dispose();
+});

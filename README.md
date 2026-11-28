@@ -1,3 +1,21 @@
+# From Zero V3.23.1 — Realistic Character & Motion Engine
+
+Game mô phỏng đời sống top-down trên trình duyệt. Bản này làm lại hình khối 3D nhân vật, nâng cấp nhịp đi/chạy và chuyển động lên xuống phương tiện trên nền Living City. Trong màn **Ngoại hình nhân vật**, chọn **Cận mặt** hoặc **Toàn thân** để xem thay đổi.
+
+- [Cách trải nghiệm, chạy và triển khai](docs/REALISTIC-CHARACTERS-3231.md)
+- [Kết quả kiểm thử V3.23.1](docs/qa/V3.23.1-RESULTS.txt)
+- [Roadmap đến V4.0.0](ROADMAP.md)
+- [Lịch sử thay đổi](CHANGELOG.md)
+
+# From Zero V3.23.0 — Living City Integration
+
+Mô phỏng đời sống top-down trên trình duyệt. V3.23.0 nối lịch của 497 NPC ban đầu với nhà ở, trường học, nơi làm việc, cửa hàng, phương tiện và dịch vụ đô thị. Mở **Quan hệ xã hội → Dân cư → Xem hành trình cư dân** để kiểm tra lịch, điểm đến, xe và hoạt động trong ngày.
+
+- [Cách chạy, trải nghiệm và triển khai](docs/LIVING-CITY-323.md)
+- [Kết quả kiểm thử V3.23.0](docs/qa/V3.23.0-RESULTS.txt)
+- [Roadmap đến V4.0.0](ROADMAP.md)
+- [Lịch sử thay đổi](CHANGELOG.md)
+
 # From Zero V3.22.3 — Emergency Services & Fire Graphics Overhaul
 
 Nâng cấp đồ họa PCCC trong góc nhìn top-down: lửa nhiều lớp, khói theo gió, tàn lửa, ánh sáng cục bộ, tia phun và bụi nước Three.js. Làm lại xe cứu hỏa, đội ứng cứu và trạm PCCC An Lạc. Mobile và Native có ngân sách hình ảnh riêng.

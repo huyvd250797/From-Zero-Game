@@ -1,3 +1,20 @@
+## V3.23.1 — Realistic Character & Motion Engine
+
+- Làm lại lưới 3D gốc cho vóc dáng, khuôn mặt, tóc, tay, trang phục và giày. Bổ sung xem gần mặt và dựng lại bốn GLB có chỉ mục.
+- Đồng bộ nhịp bước với di chuyển thực tế, cải thiện tư thế chân tiếp đất, xoay thân và chuyển trạng thái. Dùng chung tư thế cho Three.js và các đường hiển thị dự phòng.
+- Thêm tư thế theo phương tiện và chuyển động lên/xuống. Kiểm tra vị trí xuống xe bên cạnh xe đang đỗ và hỗ trợ tiếp tục save giữa hành trình.
+- Điều chỉnh bố cục xem ngoại hình và đưa nút Hủy về trái, nút Lưu về phải.
+- Giữ schema save, các dữ liệu Living City và số lượng cư dân. Không cần migration SQL.
+
+## V3.23.0 — Living City Integration
+
+- Tăng từ 180 lên 432 cư dân nền ở năm đầu, giữ 65 NPC định danh. Phân bổ cư trú và nơi làm theo sức chứa bố trí.
+- Thêm chuỗi đi bộ, lấy xe, dừng đèn, đỗ xe, vào công trình và quay về. Đọc cùng vị trí đỗ từ lịch và bản đồ.
+- Thêm lịch mua nhu yếu phẩm, ngân sách theo nhóm và lộ trình đón con tại trường cho các hộ có lịch phù hợp.
+- Dùng hành trình để tính hiện diện trong công trình và xử lý lỡ chuyến bus. Thêm bảng xem cư dân theo phân khu.
+- Liên kết khu vực sự cố với đường đi của cư dân, điều xe hỗ trợ theo sự cố và tái tạo hành trình xe PCCC về trạm sau khi tải save.
+- Giữ định dạng save và dữ liệu thiết kế gốc. Không cần chạy migration mới.
+
 # V3.22.3 — Emergency Services & Fire Graphics Overhaul
 
 - Three.js: lửa mềm nhiều lớp, khói chuyển động theo gió, tàn lửa, quầng lửa, ánh sáng cục bộ và bụi nước bằng một batch hạt trong suốt có kiểm tra chiều sâu.
