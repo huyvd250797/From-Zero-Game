@@ -2,181 +2,181 @@
   "VEH_CITY": [
     {
       "lod": 0,
-      "triangles": 4288,
-      "bytes": 126048,
-      "sha256": "d2a4dc12f7e1642c40eebb939ec75d45554793c703e301131ff47244ffd50130"
+      "triangles": 4464,
+      "bytes": 144208,
+      "sha256": "fd5e4750e2d1f91e41d8616d306224ea24892dbd9600cd6c32fbe7b5e64cf3b9"
     },
     {
       "lod": 1,
-      "triangles": 1790,
-      "bytes": 64888,
-      "sha256": "e19eefab05cb191b7078f032eea20a141a782abe428bf9a409f93ce4580dc5ed"
+      "triangles": 1902,
+      "bytes": 76664,
+      "sha256": "216d856eb26f9df6e7207a9dcf69485ee8a797a97093680e3fd5a5d893ba1db7"
     },
     {
       "lod": 2,
-      "triangles": 208,
-      "bytes": 16896,
-      "sha256": "ade88f897c4e9d3fce29fd4c3963f7390642b01cd2c5e4881601d3c854ecb2f0"
+      "triangles": 212,
+      "bytes": 17676,
+      "sha256": "b36c63e3fd964534e25c529e784b944768ec592fbe17ea32ed123b1a6787a5ad"
     }
   ],
   "VEH_CIVIC": [
     {
       "lod": 0,
-      "triangles": 4922,
-      "bytes": 143296,
-      "sha256": "607703622d02871d1ae7a0d57e440b7539ee7f2c643360169773b3989fa5e7ed"
+      "triangles": 5104,
+      "bytes": 162384,
+      "sha256": "7d95d3b1bc243c047a78c8b54f4cc75c56f791733aeb2c2c0ebee6f9000a16d2"
     },
     {
       "lod": 1,
-      "triangles": 2032,
-      "bytes": 72684,
-      "sha256": "1fdfbde1f38816bd2967783cb49ef2abcc64115b8336919834b5075160e020e7"
+      "triangles": 2150,
+      "bytes": 85108,
+      "sha256": "bf6b552367ddaef5e8d0301c0ad12d295650c5d6a437756a1cba05ccf32bd6a3"
     },
     {
       "lod": 2,
-      "triangles": 264,
-      "bytes": 19596,
-      "sha256": "06e0837c83c72a645c7992090855ee76d433a32403c762d2949b0fa23c74dc8f"
+      "triangles": 268,
+      "bytes": 20768,
+      "sha256": "3a56bf654678567e594fb971203028d78b7b2b96b6f5fd3325c43ee7d21394b3"
     }
   ],
   "VEH_K3": [
     {
       "lod": 0,
-      "triangles": 4790,
-      "bytes": 139400,
-      "sha256": "3b0a6e6e3228c72ef07e63f85fc5ebcce03b696368a568fe1db99910215969ef"
+      "triangles": 4974,
+      "bytes": 158912,
+      "sha256": "80acfc21e5290c276d1175417bf447a828131596a36df0c3df3eb92bcf50471d"
     },
     {
       "lod": 1,
-      "triangles": 1998,
-      "bytes": 70860,
-      "sha256": "f6d1df44b2239a2713b2d2dc6afe3b4c5f357092d4eb89beba808457b5786fb7"
+      "triangles": 2118,
+      "bytes": 83964,
+      "sha256": "933910069e344e2af02070da366b0947d9599dd128d9df899981a6b906f0c94b"
     },
     {
       "lod": 2,
-      "triangles": 266,
-      "bytes": 19860,
-      "sha256": "dbc6e86718c675d731ffbe2558c50f3ce963cc581fc581e2db5b87ad64f5da0f"
+      "triangles": 270,
+      "bytes": 21232,
+      "sha256": "78a144608d0ff342c748ce29289b026c67e8abd2fdbcbce250e5ef269e072e4a"
     }
   ],
   "VEH_K5": [
     {
       "lod": 0,
-      "triangles": 4937,
-      "bytes": 143456,
-      "sha256": "c67c2b9000fd102eaaa204a4453abe05ff0e3ba82c6cd17078f961f2c6220305"
+      "triangles": 5123,
+      "bytes": 163188,
+      "sha256": "35792f0b920129664a59b037fddab037e84b5ec9e2dc06fbac2771ac3a6b9efd"
     },
     {
       "lod": 1,
-      "triangles": 2047,
-      "bytes": 72136,
-      "sha256": "e54749d8027b44673e2473646e1e48c3ab584a0dca67be2b355dbd2ed693fc25"
+      "triangles": 2169,
+      "bytes": 85528,
+      "sha256": "e1b03386973a0751babc56b09aea233ea541cffe889a206cafe8eacbcc6e67eb"
     },
     {
       "lod": 2,
-      "triangles": 273,
-      "bytes": 18716,
-      "sha256": "9f4fa754c09b5a3c5b0fcd820c317816191c944bb34bc33b22e733b310bc053c"
+      "triangles": 277,
+      "bytes": 20572,
+      "sha256": "4aebb47b5b62ec8954f53cef4af7a2a2b6d7b525fb919af32c97cd36355edfca"
     }
   ],
   "VEH_VIOS": [
     {
       "lod": 0,
-      "triangles": 4770,
-      "bytes": 138876,
-      "sha256": "c5fe74d2f6645b11b0e071880131e8aee950fe700689c34908239e96ba7caf57"
+      "triangles": 4954,
+      "bytes": 158652,
+      "sha256": "374d60597b3e84be6704dc3b4a6b5e00911ebc58011dececcfb1b86ca3220285"
     },
     {
       "lod": 1,
-      "triangles": 1978,
-      "bytes": 69648,
-      "sha256": "9d3b48ec985e0be9ed2d253d3dc4f584fa37dfef6bfd81a688e593d270f9fe2d"
+      "triangles": 2098,
+      "bytes": 82772,
+      "sha256": "8a64bc09bb9576d0131ad4f55de4a15f10fc0684131a6dc7670e0c3d90488bbf"
     },
     {
       "lod": 2,
-      "triangles": 250,
-      "bytes": 19136,
-      "sha256": "ea51edea404cad3c8f29a5d776f0f8493c2d2377851918ba3a6634a7cb106f20"
+      "triangles": 254,
+      "bytes": 20388,
+      "sha256": "cb4a160f540e624b996c392fbec5f773bd663fcbd9716d309774ccfefa49e02b"
     }
   ],
   "VEH_FORTUNER": [
     {
       "lod": 0,
-      "triangles": 5276,
-      "bytes": 174788,
-      "sha256": "9fe8b90e0cd76e5b7fd6ace24f867e6f6c76e84189d0399aade9015bb93658ea"
+      "triangles": 5456,
+      "bytes": 192280,
+      "sha256": "7d25a9fafa7ef7702450408f83f4c095f4a0d3a18a2445a40f8e40934c28b3b4"
     },
     {
       "lod": 1,
-      "triangles": 2228,
-      "bytes": 89840,
-      "sha256": "a24c8102b0b8ee717559d5f81ecd179bfc884844a8d0ee6769c3a97bf38459f9"
+      "triangles": 2344,
+      "bytes": 101320,
+      "sha256": "d033dde976f328df0256cf5b1ed8176c9725173b3bd09c929d1961197eae0ff8"
     },
     {
       "lod": 2,
-      "triangles": 252,
-      "bytes": 19876,
-      "sha256": "aa84dcf148df528a2da221c23cebf0f163fa3df96e2581df96b6ef42f0d12a60"
+      "triangles": 256,
+      "bytes": 20172,
+      "sha256": "276d8265298766072c2d7aa3b12c159cf58e6e97b0e83bb4d501f8e77ba376ef"
     }
   ],
   "VEH_VF6": [
     {
       "lod": 0,
-      "triangles": 5132,
-      "bytes": 168428,
-      "sha256": "692acd55b65836301ee19d7413ad831a19c93610b5e4e3f2e229f5253cc6d085"
+      "triangles": 5312,
+      "bytes": 186168,
+      "sha256": "10cb25cc4b912533ee74cbc9782c512e84edaffaca9f1074ad9d997bdd5b2cf2"
     },
     {
       "lod": 1,
-      "triangles": 2156,
-      "bytes": 87016,
-      "sha256": "2766d2b6476c16cf9dc1f1461b619410c2f9630c283e5855e66467ea06bf2672"
+      "triangles": 2272,
+      "bytes": 98608,
+      "sha256": "ba883a15052085016c69c36ba34bdfc51570d527642ff6d8d891bae9a0744047"
     },
     {
       "lod": 2,
-      "triangles": 256,
-      "bytes": 19564,
-      "sha256": "2c3dbdd032a25e3f6b7af8c398b55ca5d5707785dd09acd2ed911ace4c6743ff"
+      "triangles": 260,
+      "bytes": 19988,
+      "sha256": "7f7f590160176e00859acbd726395ee2963dae08a1d58963df69058106674e97"
     }
   ],
   "VEH_VF7": [
     {
       "lod": 0,
-      "triangles": 5242,
-      "bytes": 169716,
-      "sha256": "f26fffc9358597ac1bc2abb7d90c893d883c003f7df075e340eacffeedef23c5"
+      "triangles": 5424,
+      "bytes": 187660,
+      "sha256": "580009ea84fdf598aba76e36ddf4a5243d986f40f344819cc70845ff2c553308"
     },
     {
       "lod": 1,
-      "triangles": 2234,
-      "bytes": 88788,
-      "sha256": "089143b78ad6519385b9f2eb847c89ffd60aa2c23bd0ab3a451f89f2c6e7a7da"
+      "triangles": 2352,
+      "bytes": 100584,
+      "sha256": "db7b226185cfe603851c2a4cd6a41e575acc0a9a71b2e54ce3cd602a5b46070d"
     },
     {
       "lod": 2,
-      "triangles": 276,
-      "bytes": 19872,
-      "sha256": "8daad8cf89179cc6b596e31454e8c15da32e92e42e44186fe359b8116b222353"
+      "triangles": 280,
+      "bytes": 20572,
+      "sha256": "621b6d9a59ca66702715c59a748c5689032898afd4750525d7657a1f8e740eb1"
     }
   ],
   "VEH_VF8": [
     {
       "lod": 0,
-      "triangles": 5178,
-      "bytes": 170428,
-      "sha256": "77754e50cb18da4aa77c3764ffe42be66347986c824a82caf0cf589a6c441aca"
+      "triangles": 5362,
+      "bytes": 188428,
+      "sha256": "5e346ae61aa9531375d8b6902f5067c88152e6d6969086b65e6fc5c9a88e6faa"
     },
     {
       "lod": 1,
-      "triangles": 2186,
-      "bytes": 88060,
-      "sha256": "7c2ec51d95e60a7fba9b2cf99f952a91c4d47030755b4ef65d6f0c19c916ec8c"
+      "triangles": 2306,
+      "bytes": 100040,
+      "sha256": "209ecd4f820f5243e8577d5fc32880ce6abed785651ac6bbca0ba11c66ea3eb8"
     },
     {
       "lod": 2,
-      "triangles": 266,
-      "bytes": 20112,
-      "sha256": "1c890b3266c231978604f0ba6abd0a1d17007242b39903acc2d4d11dc7700474"
+      "triangles": 270,
+      "bytes": 20500,
+      "sha256": "14c1f6e590b29064ad36955d0d61d9eeffeb9e01cacc8e64034020159732ec4d"
     }
   ]
 }

@@ -1,3 +1,11 @@
+## V3.23.2 — Realistic Vehicle Graphics Overhaul
+
+- Nâng cấp thân xe, kính, vành, lốp và đèn ngoài cho 23 mẫu/biến thể, từ xe đạp tới xe buýt và xe dịch vụ.
+- Dựng lại 27 GLB của bộ 9 ô tô. Cập nhật vòm bánh, đường dập thân, kính viền và chi tiết cụm đèn.
+- Tạo ngoại thất riêng cho bus/taxi, xe cấp cứu, xe cứu hộ, xe chữa cháy, xe tuần tra, mô tô CSGT và xe hậu cần.
+- Thêm danh mục 3D có 23 lựa chọn, xoay 360 độ và đổi ánh sáng. Có xem trước cửa bus, đèn phanh và đèn ưu tiên.
+- Giữ cấu trúc save. Không cần migration SQL.
+
 ## V3.23.1 — Realistic Character & Motion Engine
 
 - Làm lại lưới 3D gốc cho vóc dáng, khuôn mặt, tóc, tay, trang phục và giày. Bổ sung xem gần mặt và dựng lại bốn GLB có chỉ mục.

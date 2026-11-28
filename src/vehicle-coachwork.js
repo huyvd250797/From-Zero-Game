@@ -26,7 +26,11 @@ export function authorCoachwork(m,id,w,d,lod,refined=false){const p=D[id],suvDes
  // Wheel arch cutouts in rocker/side surface, not tyres intersecting a solid box.
  const arc=z=>{const x=Math.min(Math.abs((z-.32)*d),Math.abs((z+.32)*d)),r=.34;return x<r?.19+.40*(suvDesign?.arch==='angular'?Math.min(1,1.22*Math.sqrt(1-(x/r)**2)):Math.sqrt(1-(x/r)**2)):.19;};
  let zs=p.body.map(a=>a[0]);if(refined&&near)for(let i=0;i<p.body.length-1;i++)for(let k=1;k<(hi?5:3);k++)zs.push(p.body[i][0]+(p.body[i+1][0]-p.body[i][0])*k/(hi?5:3));for(const c of [-.32,.32])for(let k=0;k<=(refined&&near?(hi?20:12):near?8:4);k++){const n=refined&&near?(hi?20:12):near?8:4;zs.push(c+(.34/d)*Math.cos(Math.PI*k/n));}zs=[...new Set(zs.map(x=>Math.round(x*100000)/100000))].sort((a,b)=>a-b);
- const section=z=>{const [,width,belt,crown]=at(z),x=w*width/2,h=arc(z),bot=Math.min(h,belt-.025),k=suv?.92:.94;return [[-x*k,bot,z*d],[-x,.0+Math.max(bot,belt-.14),z*d],[-x*.94,belt,z*d],[-x*.73,crown,z*d],[0,crown+.018,z*d],[x*.73,crown,z*d],[x*.94,belt,z*d],[x,Math.max(bot,belt-.14),z*d],[x*k,bot,z*d]];};
+ const section=z=>{const [,width,belt,crown]=at(z),x=w*width/2,h=arc(z),bot=Math.min(h,belt-.025),k=suv?.92:.94;
+  const hood=z>.19?Math.sin(Math.PI*Math.min(1,(z-.19)/.31)):0;
+  const creases=hood*(suv?.021:p.style==='k5'||p.style==='civic'?.016:.010);
+  return [[-x*k,bot,z*d],[-x,Math.max(bot,belt-.14),z*d],[-x*.94,belt,z*d],[-x*.73,crown+creases,z*d],
+    [0,crown+.018,z*d],[x*.73,crown+creases,z*d],[x*.94,belt,z*d],[x,Math.max(bot,belt-.14),z*d],[x*k,bot,z*d]];};
  const rings=zs.map(z=>{const r=section(z);if(refined&&near){const smooth=[];for(let i=0;i<r.length-1;i++){smooth.push(r[i]);const a=r[i],b=r[i+1],prev=r[Math.max(0,i-1)],next=r[Math.min(r.length-1,i+2)];for(let k=1;k<(hi?3:2);k++){const t=k/(hi?3:2);smooth.push(a.map((v,j)=>Math.max(Math.min(v,b[j]),Math.min(Math.max(v,b[j]),.5*((2*v)+(-prev[j]+b[j])*t+(2*prev[j]-5*v+4*b[j]-next[j])*t*t+(-prev[j]+3*v-3*b[j]+next[j])*t**3)))));}}smooth.push(r.at(-1));return smooth;}return near?r:[r[0],r[2],r[4],r[6],r[8]];});for(let i=0;i<rings.length-1;i++)for(let j=0;j<rings[i].length-1;j++)quad('paint',rings[i][j],rings[i+1][j],rings[i+1][j+1],rings[i][j+1]);
  for(const i of [0,rings.length-1]){const r=rings[i];poly('paint',r);}
  // Roof and windows are a continuous profiled shell; separate windshield, side glazing and rear glass.
@@ -37,7 +41,14 @@ export function authorCoachwork(m,id,w,d,lod,refined=false){const p=D[id],suvDes
  // Facias sit on a curved wraparound surface matching the front/rear silhouettes.
  // For the updated SUVs, wrap each fascia vertex onto the actual curved shell cross-section.
  const shellHalfWidth=(z,y)=>{const ring=section(z).slice(4);let max=0;for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1];if(y<Math.min(a[1],b[1])-1e-6||y>Math.max(a[1],b[1])+1e-6)continue;const t=Math.abs(a[1]-b[1])<1e-6?1:(y-a[1])/(b[1]-a[1]);max=Math.max(max,a[0]+(b[0]-a[0])*t);}return max;};
- const fasciaPoint=([x,y],sign,layer)=>{if(!suvDesign)return [x*w,y,sign*(d*.5+.013+layer-Math.abs(x)*.014)];const xx=x*w;let z=.5;for(let i=0;i<=40;i++){const zz=.5-i*.004; if(shellHalfWidth(sign*zz,y)>=Math.abs(xx)-.008){z=zz;break;}z=zz;}return [xx,y,sign*(Math.max(d*.5+.008,d*z+.016)+layer)];};
+ const fasciaPoint=([x,y],sign,layer)=>{
+  const xx=x*w;
+  for(let i=0;i<=24;i++){
+   const z=.5-i*.004;
+   if(shellHalfWidth(sign*z,y)>=Math.abs(xx)-.007)return [xx,y,sign*(d*z+.015+layer)];
+  }
+  return [xx,y,sign*(d*.471+.009+layer)];
+ };
  const face=(role,pts,sign,layer=0)=>poly(role,pts.map(pt=>fasciaPoint(pt,sign,layer)));
  const mir=(role,pts,sign,layer=0)=>{for(const side of [-1,1])face(role,pts.map(([x,y])=>[x*side,y]),sign,layer);};
  const line=(role,pts,sign,th=.018,layer=.006)=>{for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i];face(role,[[a,b-th/2],[c,e-th/2],[c,e+th/2],[a,b+th/2]],sign,layer);}};
@@ -74,7 +85,44 @@ export function authorCoachwork(m,id,w,d,lod,refined=false){const p=D[id],suvDes
  }
  if(hi&&(p.style==='city'||p.style==='civic'||p.style==='k5')){const z=-d*.445,top=at(-.445)[3]+(premium?.002:.03);quad('paint',[-w*.35,top,z-.09],[w*.35,top,z-.09],[w*.35,top+.025,z+.025],[-w*.35,top+.025,z+.025]);}
  }
+ if(refined){
+  // Separate lower diffuser and lamp housings around each original sedan/SUV fascia.
+  for(const sign of [-1,1]){
+   const y=sign===-1?.215:.195,span=suv?.36:.32;
+   face('trim',[[-span,y+.055],[span,y+.055],[span*.86,y],[ -span*.86,y]],sign,.003);
+   if(near){
+    const light=sign===1?p.head:p.tail;
+    const surround=light.map(([x,y])=>[x+(x>.32?.008:-.010),y+(y>.5?.010:-.013)]);
+    mir('trim',surround,sign,.004);
+    const [x,y]=light.reduce((sum,v)=>[sum[0]+v[0]/light.length,sum[1]+v[1]/light.length],[0,0]);
+    for(const side of [-1,1])for(let k=0;k<(hi?3:1);k++){
+     const cx=side*(x+(k-(hi?1:0))*.039);
+     line(sign===1?'head':'tail',[[cx-side*.011,y+.009],[cx+side*.013,y+.012]],sign,.012,.025);
+    }
+   }
+  }
+  if(near)for(const side of [-1,1]){
+   // Wheel-arch return under the fender gives an actual lip visible from above.
+   for(const center of [-.32,.32]){
+    const count=hi?16:10;
+    const edge=(theta,out)=>{
+     const wheelR=.348+out*.024,z=center+wheelR*Math.cos(theta)/d,q=at(z);
+     return [side*w*q[1]*(.492-out*.018),Math.min(q[2]-.023,.253+wheelR*.91*Math.sin(theta)),z*d];
+    };
+    for(let i=0;i<count;i++){
+     const a=i*Math.PI/count,b=(i+1)*Math.PI/count;
+     quad('trim',edge(a,0),edge(b,0),edge(b,1),edge(a,1));
+    }
+   }
+   // Dark lower glass border follows each windshield profile.
+   for(const i of [0,roofs.length-2]){
+    const a=roofs[i],b=roofs[i+1],z=i===0?.18:.73;
+    const corner=(u,t)=>[side*(a.xt+(b.xt-a.xt)*t)*u,a.y+(b.y-a.y)*t+.039+(1-u*u)*.034,a.z+(b.z-a.z)*t];
+    quad('trim',corner(.02,z),corner(.94,z),corner(.94,Math.min(1,z+.075)),corner(.02,Math.min(1,z+.075)));
+   }
+  }
+ }
  // License plate recesses, no fictional brand logo assets.
  for(const s of [-1,1])face('plate',[[-.11,.34],[.11,.34],[.11,.41],[-.11,.41]],s,.021);
 }
-export function coachworkColor(role,paint,night,braking,lights){if(role==='paint')return paint;if(role==='head')return rgb(lights?night?'#fff4bb':'#cadbe2':'#354047');if(role==='tail')return rgb(lights?braking?'#ff4737':night?'#ff3028':'#a63431':'#493033');return rgb(({glass:'#314c60',trim:'#20282c',chrome:'#b6c3c9',plate:'#e2e7de'})[role]||'#263138');}
+export function coachworkColor(role,paint,night,braking,lights){if(role==='paint')return paint;if(role==='head')return rgb(lights?night?'#fff4bb':'#cadbe2':'#354047');if(role==='tail')return rgb(lights?braking?'#ff4737':night?'#ff3028':'#a63431':'#493033');return rgb(({glass:'#344f63',trim:'#20282c',chrome:'#b6c3c9',plate:'#e2e7de'})[role]||'#263138');}

@@ -1,0 +1,26 @@
+FROM ZERO V3.23.2 — REALISTIC VEHICLE GRAPHICS OVERHAUL
+Bản nền: ZIP V3.23.1 — Realistic Character & Motion Engine.
+Môi trường: Node.js v24.22.3, Three.js r180, Chromium headless.
+
+PASS Kiểm tra tập 23 mẫu có ID riêng, ba mức chi tiết, chất liệu hợp lệ
+     và hình học hữu hạn. Xe dân dụng cơ bản, xe công cộng và xe dịch vụ
+     dùng cùng đường dựng với cảnh game.
+PASS 27 GLB của 9 mẫu bộ sưu tập gồm normal, UV, vật liệu, giới hạn kích
+     thước và checksum. Lưới dự phòng của bộ sưu tập đạt ngân sách cũ.
+PASS Đèn phanh, lùi, ưu tiên, trạng thái hỏng, bánh xe và cửa xe buýt đổi
+     hình học theo trạng thái trình diễn. Giữ lịch trình và dữ liệu save.
+PASS Save V3.23.1 có phương tiện mở lại với các trường dữ liệu khớp.
+
+Benchmark chuyển buffer CPU riêng, 12 xe và 11.385 tam giác, trung vị 2,24 ms
+theo đường xử lý hiện tại. Bài đo không bao gồm mô phỏng, upload GPU và vẽ.
+FPS PC/iPhone thật và deploy Vercel còn chờ nghiệm thu. Không cần migration.
+
+PASS npm ci theo lockfile, build production, 1.003/1.003 ca hồi quy.
+PASS 28/28 ca tích hợp Three.js Runtime.
+PASS 228 tài nguyên production qua checksum và HTTP.
+PASS 205 tệp trong src khớp từng byte với bản build.
+PASS Chromium source: kiểm tra menu chính, Living City, 23 lựa chọn và 23
+     ảnh dựng khác nhau, cửa bus, ban đêm, đèn ưu tiên và bố cục mobile giả lập.
+PASS Chromium production: 23 biến thể khác nhau, cửa bus, chế độ ban đêm
+     và đèn ưu tiên. Khung mobile giả lập đạt. Three.js và Native WebGL
+     trả về GL_NO_ERROR trong cảnh kiểm thử.

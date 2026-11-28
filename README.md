@@ -1,3 +1,12 @@
+# From Zero V3.23.2 — Realistic Vehicle Graphics Overhaul
+
+Phiên bản bổ sung trước V4.0.0. Nâng cấp ngoại thất 23 mẫu và biến thể phương tiện. Vào **Phương tiện & giao thông → Danh mục xe 3D** để xoay xe và xem ở chế độ studio, ban đêm hoặc bề mặt ướt.
+
+- [Danh sách xe, cách trải nghiệm, build và triển khai](docs/REALISTIC-VEHICLES-3232.md)
+- [Kết quả kiểm thử V3.23.2](docs/qa/V3.23.2-RESULTS.txt)
+- [Roadmap đến V4.0.0](ROADMAP.md)
+- [Lịch sử thay đổi](CHANGELOG.md)
+
 # From Zero V3.23.1 — Realistic Character & Motion Engine
 
 Game mô phỏng đời sống top-down trên trình duyệt. Bản này làm lại hình khối 3D nhân vật, nâng cấp nhịp đi/chạy và chuyển động lên xuống phương tiện trên nền Living City. Trong màn **Ngoại hình nhân vật**, chọn **Cận mặt** hoặc **Toàn thân** để xem thay đổi.

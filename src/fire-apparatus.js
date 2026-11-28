@@ -1,3 +1,4 @@
+import {roundedShell,panel,tube} from './fleet-shapes.js';
 import {withSurface} from './vehicle-design.js';
 import {emergencyPulse,FIRE_BEACON} from './emergency-visual.js';
 
@@ -12,15 +13,19 @@ export function drawFireApparatus(mesh, w, d, lod, beaconsActive, time) {
   const nose = d * .49, rear = -d * .497;
   const windscreen = rgb(78, 117, 140);
   const darkGlass = rgb(48, 71, 85);
-  box('paint', 0,.61,d*.30,w*.96,.98,d*.36,red);
-  box('paint', 0,1.57,d*.29,w*.94,.065,d*.33,white);
-  box('paint', 0,.61,-d*.15,w*.95,.99,d*.63,red);
+  roundedShell(mesh,[[d*.103,.725,.393,1.567,.089],[d*.16,.802,.366,1.615,.103],
+    [d*.375,.809,.358,1.607,.090],[d*.464,.744,.366,1.540,.111],[nose,.691,.405,1.488,.093]],'paint',red,lod);
+  roundedShell(mesh,[[d*.145,.748,1.565,1.615,.025],[d*.19,.779,1.573,1.629,.028],
+    [d*.404,.773,1.57,1.628,.029],[d*.456,.70,1.566,1.605,.019]],'trim',white,lod);
+  roundedShell(mesh,[[rear,.734,.496,1.531,.081],[-d*.454,.809,.456,1.604,.075],[d*.149,.807,.459,1.604,.079],
+    [d*.173,.736,.495,1.542,.077]],'paint',red,lod);
   box('trim', 0,1.60,-d*.16,w*.89,.045,d*.57,trim);
   box('chrome', 0,.26,rear,w*.93,.13,.115,metal);
   box('chrome', 0,.23,nose,w*.96,.12,.15,metal);
   box('trim', 0,.43,nose+.025,w*.58,.19,.035,'#2d373d');
   box('chrome', 0,.56,nose+.05,w*.58,.042,.028,metal);
-  box('glass', 0,1.09,nose-.012,w*.83,.41,.042,'#50788e');
+  panel(mesh,'glass','#486b80',[-.634,1.072,nose+.015],[.634,1.072,nose+.015],
+    [.603,1.468,nose+.022],[-.603,1.468,nose+.022]);
   box('trim', 0,1.10,nose+.014,.047,.39,.025,trim);
   box('trim', 0,.84,rear-.034,w*.53,.63,.06,'#4a5357');
 
@@ -51,6 +56,8 @@ export function drawFireApparatus(mesh, w, d, lod, beaconsActive, time) {
     if (lod < 2) {
       box('trim',side*w*.565,1.13,d*.39,.15,.19,.13,trim);
       box('glass',side*w*.57,1.17,d*.37,.098,.11,.08,'#86a3b1');
+      tube(mesh,[side*.397,1.105,nose+.036],[side*.111,1.232,nose+.046],.010,.007,'trim','#27373f',lod);
+      tube(mesh,[side*.697,1.652,-d*.398],[side*.697,1.652,d*.081],.018,.018,'chrome',metal,lod);
       const x = side*w*.51, z = d*.46;
       mesh.quad([x,1.10,z-.18],[x,1.10,z-.27],[x,1.45,z-.57],[x,1.45,z-.46],windscreen);
       mesh.quad([side*.07,1.13,nose+.015],[side*.65,1.13,nose+.015],
