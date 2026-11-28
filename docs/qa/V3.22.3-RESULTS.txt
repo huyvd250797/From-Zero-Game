@@ -1,0 +1,11 @@
+From Zero V3.22.3 — Emergency Services & Fire Graphics Overhaul
+Source nền: V3.22.2 — Intelligent Navigation & Traffic Recovery
+Node.js: v22.23.5 theo dòng runtime CI.
+
+- Production Three.js r180: build đạt toàn bộ gate. 983/983 kiểm thử hồi quy, 27/27 kiểm thử tích hợp Three.js, 0 lỗi.
+- Production: 219 tài nguyên xác minh SHA-256 và HTTP.
+- Native preview: 202 tài nguyên xác minh SHA-256 và HTTP. Đã kiểm tra cảnh ứng cứu bằng WebGL 2 Native.
+- Chromium headless trên build production, WebGL 2 qua SwiftShader: bắt đầu cuộc đời mới và mở PCCC & CNCH; cảnh ứng cứu tạp hóa có hai lính, hai tia nước và xe chữa cháy. Preset High hiện 146 hạt và hai đèn động; cấu hình viewport mobile hiện 48 hạt. Cả ba lượt dựng Three.js, mobile giả lập và Native không có lỗi WebGL.
+- Ba độ khó hoàn thành bài mô phỏng cân bằng, save sau 1.825 ngày mô phỏng hợp lệ.
+- Đối chiếu ZIP đầu vào: 32 GLB, 61 file Master Data và dữ liệu Master Data sinh tự động giống từng byte. Save schema 1, layout đô thị 9. Không cần migration mới.
+- Phạm vi nghiệm thu: cục bộ. Chưa đo FPS/nhiệt trên iPhone thật, chưa push/deploy.

@@ -1,3 +1,11 @@
+# From Zero V3.22.3 — Emergency Services & Fire Graphics Overhaul
+
+Nâng cấp đồ họa PCCC trong góc nhìn top-down: lửa nhiều lớp, khói theo gió, tàn lửa, ánh sáng cục bộ, tia phun và bụi nước Three.js. Làm lại xe cứu hỏa, đội ứng cứu và trạm PCCC An Lạc. Mobile và Native có ngân sách hình ảnh riêng.
+
+- [Cách chạy, trải nghiệm và triển khai](docs/EMERGENCY-SERVICES-3223.md)
+- [Kết quả kiểm thử](docs/qa/V3.22.3-RESULTS.txt)
+- [Roadmap tới V4.0.0](docs/ROADMAP-V4.md)
+
 # From Zero V3.22.2 — Intelligent Navigation & Traffic Recovery
 
 Collision-aware walking detours, visible pedestrian recovery, lane-aware traffic braking and safe same-direction passing. Full regression 979/979 PASS; native preview 199 assets verified; production dependency blocked. See [scope and acceptance](docs/NAVIGATION-RECOVERY-3222.md), [QA results](docs/qa/V3.22.2-RESULTS.txt) and [release gate](docs/RELEASE-GATE.md).

@@ -10,3 +10,70 @@ test('deterministic scheduled incident, damage progression, bounded history',()=
 test('fire visual effect finite, offscreen skipped, mobile triangle budget lower',()=>{const s=active(),r={project:()=>({x:50,y:50}),width:200,height:200,quality:2};const m=new Mesh(),n=new Mesh();const count=drawFireScene(m,r,s,1);assert(count>0);assert(m.v.every(Number.isFinite));assert(drawFireScene(n,{...r,mobileBudget:{}},s,1)<count);assert.equal(drawFireScene(new Mesh(),{...r,project:()=>({x:10000,y:10000})},s,1),0);});
 test('evacuation is bounded to nearby pedestrians and avoids solids',()=>{const s=active();const b=places.find(p=>p.id==='shop'),pos={x:b.door[0],z:b.door[1]},row={id:'a',pos,vehicleId:null};const rows=[row,{...row,id:'b',vehicleId:'VEH_CAR'},{...row,id:'c',pos:{x:300,z:300}}];const out=evacuateFireResidents(rows,s,s.minutes+3);assert.equal(out[1],rows[1]);assert.equal(out[2],rows[2]);assert(out[0].status.includes('sơ tán')||out[0].status.includes('an toàn'));assert(walkable(out[0].pos.x,out[0].pos.z));assert(segmentClear(pos,out[0].pos));assert.deepEqual(row.pos,pos);});
 test('fire truck equipment distinct from tow geometry and priority siren respects mute',()=>{const v={id:'VEH_TRUCK',pos:{x:0,z:0},color:'#c52d2f',service:'fire',priority:true};const a=new Mesh(),b=new Mesh(),c=new Mesh();drawVehicle(a,v,0,{lod:1},false,true,0);drawVehicle(b,{...v,service:'tow'},0,{lod:1},false,true,0);drawVehicle(c,v,0,{lod:1},false,true,.3);assert(a.v.every(Number.isFinite));assert.notDeepEqual(a.v,b.v);assert.notDeepEqual(a.v,c.v);const scene={scene:'world',pos:{x:1,z:0},traffic:[v]};assert.equal(mediaScene(scene,audioPrefs({})),'siren');assert.notEqual(mediaScene(scene,audioPrefs({horn:0})),'siren');});
+
+const visualRenderer = (overrides = {}) => ({
+  project: () => ({x:50,y:50}), width:200, height:200, quality:2, isThree:true, ...overrides
+});
+function responseAt(site, kind) {
+  const state = active(site, kind, true);
+  assert(requestEmergency(state, 'fire', 1));
+  advanceTime(state, state.cityServices.dispatch.arrive - state.minutes);
+  assert(beginFireResponse(state, [emergencyActor(state)]));
+  return state;
+}
+
+test('Three fire particles animate, follow wind, and stay within the lower mobile budget', () => {
+  const s = active('warehouse');
+  const calm = visualRenderer({weather:{wind:0}});
+  const windy = visualRenderer({weather:{wind:.8}});
+  const mobile = visualRenderer({mobileBudget:{}});
+  for (const r of [calm, windy, mobile]) assert.equal(drawFireScene(new Mesh(), r, s, 2.45), 0);
+  const smoke = r => r.incidentFrame.particles.filter(p => p.kind === 1);
+  assert(smoke(calm).length > smoke(mobile).length);
+  assert(smoke(windy).every((p,i) => p.x > smoke(calm)[i].x));
+  assert(calm.incidentFrame.particles.every(p => Object.values(p).every(Number.isFinite)));
+  const frozen = smoke(calm);
+  drawFireScene(new Mesh(), calm, s, 2.55);
+  assert.notDeepEqual(smoke(calm), frozen);
+  s.cityServices.fire.active = null;
+  assert.equal(drawFireScene(new Mesh(), calm, s, 2.55), 0);
+  assert.equal(calm.incidentFrame, null);
+});
+
+test('all four incident sites place two firefighters on walkable ground and generate bounded water jets', () => {
+  for (const site of FIRE_SITES) {
+    const state = responseAt(site, 'fire');
+    const renderer = visualRenderer();
+    const mesh = new Mesh();
+    assert(drawFireScene(mesh, renderer, state, .2) > 0);
+    const {crew, lines, particles} = renderer.incidentFrame;
+    assert.equal(crew.length, 2);
+    assert(crew.every(({x,z}) => walkable(x,z)));
+    assert.equal(lines.length, crew.length);
+    assert(lines.every(line => line.to[1] > line.from[1]));
+    assert(particles.some(p => p.kind === 3));
+    assert(particles.length <= 160);
+    assert(mesh.v.every(Number.isFinite));
+  }
+});
+
+test('rescue-only response renders crew without flames, smoke or spray', () => {
+  const state = responseAt('shop', 'rescue');
+  const renderer = visualRenderer();
+  assert(drawFireScene(new Mesh(), renderer, state, 0) > 0);
+  assert.equal(renderer.incidentFrame.crew.length, 2);
+  assert.equal(renderer.incidentFrame.lines.length, 0);
+  assert.equal(renderer.incidentFrame.particles.length, 0);
+});
+
+test('on-scene fire truck keeps visual beacons without changing priority or siren state', () => {
+  const state = responseAt('shop', 'fire');
+  const truck = emergencyActor(state);
+  assert(truck.responding && truck.parked);
+  assert.equal(truck.priority, false);
+  const pulse = new Mesh(), idle = new Mesh();
+  drawVehicle(pulse, truck, truck.yaw, {lod:1}, false, true, .05);
+  drawVehicle(idle, {...truck, responding:false}, truck.yaw, {lod:1}, false, true, .05);
+  assert.notDeepEqual(pulse.v, idle.v);
+  assert.notEqual(mediaScene({scene:'world',pos:truck.pos,traffic:[truck]},audioPrefs({})),'siren');
+});

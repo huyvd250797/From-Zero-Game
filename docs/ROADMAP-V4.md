@@ -1,6 +1,6 @@
 # From Zero — Roadmap V4.0.0
 
-Baseline V3.0.0 Advanced Life Simulation. Main releases only; intermediate patches do not count. Status reflects source implementation, not production acceptance. Expanded roadmap from V3.16.0: 18/24 (75%), 6 remaining. This counts source releases, not complete feature acceptance.
+Baseline V3.0.0 Advanced Life Simulation. Main releases only; intermediate patches do not count. Status reflects source implementation, not production acceptance. Expanded roadmap from V3.16.0: 22/24 (91.7%), 2 remaining. This counts source releases, not complete feature acceptance. The original 16-release roadmap is 15/16 (93.75%).
 
 ## M1 — Premium Experience & Digital Life (4/4)
 - [x] V3.1.0 — Premium Identity & UX
@@ -28,11 +28,11 @@ Baseline V3.0.0 Advanced Life Simulation. Main releases only; intermediate patch
 - [x] V3.17.0 — Next-Gen Vehicle Graphics (source; Three.js production and device acceptance pending)
 - [x] V3.18.0 — Vietnamese Vehicle Collection (source; production and device acceptance pending)
 
-## M5 — Public Services & Education (0/4)
-- [ ] V3.19.0 — Police & Public Security
-- [ ] V3.20.0 — Fire & Rescue Services
-- [ ] V3.21.0 — Military & National Defense
-- [ ] V3.22.0 — Education & School Life
+## M5 — Public Services & Education (4/4)
+- [x] V3.19.0 — Police & Public Security
+- [x] V3.20.0 — Fire & Rescue Services
+- [x] V3.21.0 — Military & National Defense
+- [x] V3.22.0 — Education & School Life
 
 ## M6 — Living City & Official Release (0/2)
 - [ ] V3.23.0 — Living City Integration
@@ -60,3 +60,6 @@ V3.18.5 — Professional 3D Modeling Pipeline: supplemental offline authoring/ex
 - V3.18.9 — Photorealistic Vehicle Rendering (supplemental; synthetic HDR, wet PBR, GLB software showroom; Three.js production and visual acceptance pending). Next: V3.18.10 — Vehicle Graphics Optimization.
 
 - V3.18.10 — Vehicle Graphics Optimization: supplemental source release, 10/10 supplemental versions implemented in scope, production/device acceptance and professional art pending. Main progress remains 18/24 (75%). Next V3.19.0 — Police & Public Security.
+
+- V3.22.1 — Deployment & Regression Guard and V3.22.2 — Intelligent Navigation & Traffic Recovery: supplementary source releases after Education & School Life.
+- V3.22.3 — Emergency Services & Fire Graphics Overhaul: supplementary graphics release. Main roadmap remains 22/24. Next V3.23.0 — Living City Integration, followed by V4.0.0 — Realistic Life Simulation.

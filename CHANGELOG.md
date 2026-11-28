@@ -1,3 +1,11 @@
+# V3.22.3 — Emergency Services & Fire Graphics Overhaul
+
+- Three.js: lửa mềm nhiều lớp, khói chuyển động theo gió, tàn lửa, quầng lửa, ánh sáng cục bộ và bụi nước bằng một batch hạt trong suốt có kiểm tra chiều sâu.
+- PCCC: xe cứu hỏa với cabin, khoang cuốn, thang, đèn ưu tiên và phản quang. Trạm An Lạc có hai cửa gara, kính và biển nhận diện mới.
+- Hiện trường: đội ứng cứu đứng trên vị trí có thể đi bộ, hướng về công trình; tia nước liên tục theo cung và giảm hình ảnh lửa theo cường độ mô phỏng.
+- Mobile/Thấp dùng ít hạt và lược đèn cục bộ; Native dùng hình học rút gọn. Tương thích save schema 1 và layout 9. Không cần chạy migration mới.
+- Chi tiết tại [tài liệu phiên bản](docs/EMERGENCY-SERVICES-3223.md).
+
 # V3.22.2 — Intelligent Navigation & Traffic Recovery
 
 - Collision-aware pedestrian detours, manual avoidance, persistent destination and bounded retry.
