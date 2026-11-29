@@ -1,0 +1,20 @@
+FROM ZERO V4.2.0 — OCEAN & COASTAL LIFE
+Kiểm thử ngày 29/11/2026
+
+Baseline: FromZero-V4.1.0-Massive-World-Expansion(1).zip, source PWA Three.js 0.180.0.
+Môi trường: Linux, Node 24.22.3, Chromium headless sử dụng ANGLE/SwiftShader.
+
+Full unit regression: PASS 1.026/1.026, 0 fail, 0 skip.
+Startup Retry: PASS. Trường hợp “failed loading displays error and retry, a retry does not delete data” thực sự pass.
+Các kiểm thử mở rộng: triều và va chạm xe, mô phỏng âm lượng theo khoảng cách, lội/bơi/lưu về bờ, câu cá có mồi và thu tiền, tự hỗ trợ quay bờ khi kiệt sức, NPC đi/về bằng xe của mình.
+Bản lưu V4.1.0: 26 fixture từ An Lạc và vùng mở rộng đều được V4.2.0 chấp nhận. JSON còn nguyên khi kiểm tra. Bản lưu giữa lúc bơi qua được kiểm tra tuần tự hóa. Không cần migration thủ công.
+Mô phỏng lại 30 và 365 ngày chạy thành công. 303 cư dân vùng mở rộng giữ danh tính và thu/chi hợp lệ. Kiểm tra thêm bốn hành trình xe đi/về qua các cửa ngõ, có một hành trình tới điểm dừng ven biển.
+
+Three.js Runtime Integration: PASS 28/28. Production Build: PASS, 240 tài nguyên và 17 module Three.js r180.
+Release branding, JavaScript syntax, SHA-256 và HTTP Assets: PASS. Catalog xe xác minh thành công với 0/9 model chuyên nghiệp tùy chọn; giữ 27 GLB hiện có và model dự phòng. Không có thêm GLB thiên nhiên chuyên nghiệp.
+Render bản production: WebGL error 0; shader mặt biển 32.256 tam giác trên khung Desktop và 8.064 khi đổi LOD Mobile. Bản đồ tìm địa điểm An Hải và chuyển đúng tên/khoảng cách tới HUD dẫn đường.
+Tải vùng: quan sát 53 chunk, 54/54 mục cache, giải phóng 86 mục qua các lần chuyển camera của kịch bản. Xác nhận sự kiện dispose cho geometry biển khi đổi LOD và material biển khi chuyển sâu vào nội địa.
+Native Preview: build PASS và xác minh 223 tài nguyên. Mặt biển shader được kiểm tra ở bản production Three.js.
+Ảnh bờ biển V4.1.0 và V4.2.0 chụp cùng camera trong trình duyệt và từ hai bản build thật. Ảnh là bằng chứng render, chất lượng nghệ thuật đang nghiệm thu.
+Thiết bị thật và Vercel: chưa nghiệm thu. SwiftShader và giả lập kích thước Mobile chỉ dùng kiểm tra chức năng; không dùng số FPS phần mềm để xác nhận mục tiêu 24/30/45 hoặc 60 FPS. Chưa có phép đo 60 phút.
+Smoke Native Preview Chromium: PASS tải menu, branding, tuyến vùng và WebGL error 0.

@@ -1,3 +1,11 @@
+## V4.2.0 — Ocean & Coastal Life
+
+- Mặt biển Three.js có sóng liên tục, bọt ven bờ, thủy triều, màu theo độ sâu, gợn khi nhân vật lội hoặc bơi và ánh sáng theo giờ, thời tiết.
+- Làm lại màu bề mặt địa hình, ruộng và tán cây theo vùng. Bổ sung hàng dừa và một số vật dụng bãi biển.
+- Ba điểm ven biển có tên tìm kiếm và điều hướng. Người chơi có thể lội, bơi, quay lại bờ, câu cá, mua dụng cụ, bán cá và dùng một số tiện ích.
+- Thêm lịch đi biển thử nghiệm cho cư dân vùng mở rộng, âm thanh sóng theo khoảng cách và dữ liệu chẩn đoán mặt biển.
+- Giữ định dạng bản lưu. Dữ liệu hoạt động ven biển là trường tùy chọn. Xem tài liệu kỹ thuật để biết phạm vi còn cần nghiệm thu.
+
 ## V4.1.0 — Massive World Expansion
 
 - Mở rộng miền tọa độ lên 1.152 × 1.152 m, 40 phân khu mới, địa hình độ cao, đồ thị đường và bốn cửa ngõ giữ nguyên An Lạc.

@@ -7,7 +7,7 @@
 | Phiên bản | Trạng thái |
 |---|---|
 | V4.1.0 — Massive World Expansion | Có mã nguồn, nghiệm thu một phần |
-| V4.2.0 — Ocean & Coastal Life | Chưa triển khai |
+| V4.2.0 — Ocean & Coastal Life | Có mã nguồn, nghiệm thu một phần |
 | V4.3.0 — Seaport & Maritime Logistics | Chưa triển khai |
 | V4.4.0 — International Airport & Aviation | Chưa triển khai |
 
@@ -47,11 +47,12 @@
 | V4.19.0 — Dynamic Nature, Weather & World Events | Chưa triển khai |
 | V5.0.0 — Open World Life Simulation | Chưa triển khai |
 
-M7 có 1/4 mốc đã có mã nguồn và 0/4 mốc đã nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai ở mỗi milestone.
+M7 có 2/4 mốc đã có mã nguồn và 0/4 mốc đã nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai ở mỗi milestone.
 
-## Kế tiếp: V4.2.0 — Ocean & Coastal Life
+## Kế tiếp — V4.3.0 — Seaport & Maritime Logistics
 
-- Dùng cao độ mặt nước, bản đồ ven biển và ID đảo của V4.1.0. Mở đường bờ, bãi tắm và các địa điểm ven biển có giờ hoạt động.
-- Dựng mặt biển, sóng và chuyển tiếp cát/nước, với tải vùng theo vị trí. Tách di chuyển trên cạn, bơi và các vùng ô tô không được đi vào.
-- Kiểm tra hành trình từ An Lạc đến bãi biển, chuyển sang bơi và trở lại bờ. Kiểm thử tải vùng, lưu ở ven biển và tiếp tục bản lưu cũ.
-- Nghiệm thu các phát sinh V4.1.0 trên thiết bị thật. Vận tải biển thuộc V4.3.0, hàng không thuộc V4.4.0 và Metro thuộc V4.5.0–V4.6.0.
+- Xây dựng cảng hàng, bến khách, bãi container, nhà kho và kết nối với đường bộ. Kế thừa cao độ nước, quy hoạch cảng, môi trường ven biển và vị trí đảo từ V4.1.0–V4.2.0.
+- Xây dựng định tuyến hàng hải nhận biết độ sâu, luồng tàu, điểm tránh chướng ngại và khả năng tiếp cận cầu bến. Tích hợp tàu hàng, tàu container, tàu cá, phà, ca nô và du thuyền theo vai trò.
+- Mỗi chuyến có điểm xuất phát, điểm đến, giờ khởi hành, hành trình, thao tác cập bến và rời bến. Với tàu hàng cần kiểm tra từ ghi nhận lô hàng tới bốc dỡ và chuyển giao cho xe đầu kéo. Với tàu khách cần kiểm tra NPC đi đến bến, chờ, lên tàu, xuống đúng bến rồi tiếp tục hành trình.
+- Mô phỏng vị trí làm việc, lịch ca và chi phí cơ bản tại cảng. Giữ hoạt động khi camera rời khu vực và khôi phục vị trí, chuyến đi, giao dịch từ bản lưu. Chuỗi cung ứng toàn vùng tiếp tục ở V4.8.0.
+- Kiểm thử điều phối khi hai tàu cùng đến bến, cập bến trong thời tiết xấu, tải vùng giữa hành trình, lưu khi đang đi phà và chạy hồi quy đầy đủ.

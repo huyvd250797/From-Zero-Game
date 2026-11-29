@@ -1,3 +1,11 @@
+# From Zero V4.2.0 — Ocean & Coastal Life
+
+Chạy `npm ci` rồi `npm run dev`. Trong bản đồ, tìm **Bãi biển An Hải**, **Bãi biển Bình Minh** hoặc **Vịnh Ngọc**. Chọn **Đi đến địa điểm** để tới điểm dừng ven biển và dùng menu tại địa điểm để mở hoạt động. Thử xuống nước bằng cách đi bộ ở khu vực bãi tắm khi cờ xanh hoặc vàng.
+
+- [Kiến trúc, phạm vi và cách nghiệm thu](docs/OCEAN-COASTAL-420.md)
+- [Kết quả kiểm thử V4.2.0](docs/qa/V4.2.0-RESULTS.txt)
+- [Roadmap tới V5.0.0](docs/ROADMAP-V5.md)
+
 # From Zero V4.1.0 — Massive World Expansion
 
 Bản mã nguồn mở rộng vùng đô thị An Lạc ở mốc 1/4 của M7. Chạy `npm ci` và `npm run dev`, sau đó mở bản đồ trong game để tìm **Trạm đèo**, **Chợ nông sản** hoặc điểm dừng ven biển.

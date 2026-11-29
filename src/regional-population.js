@@ -1,3 +1,4 @@
+import {coastalVisit,beachVisitPosition} from './coastal-visitors.js';
 import {regionalSites,regionalDistricts,groundHeight} from './regional-world.js';
 import {regionalRoute} from './regional-navigation.js';
 import {places} from './world.js';
@@ -30,6 +31,12 @@ export function regionalRoster(){
  }));
  return roster;
 }
+const visitorCache=new Map();let visitorDay=-1;
+function visitorPlan(person,minutes){
+ const day=Math.floor(minutes/1440);if(day!==visitorDay){visitorCache.clear();visitorDay=day;}
+ if(!visitorCache.has(person.id))visitorCache.set(person.id,coastalVisit(person,minutes));
+ return visitorCache.get(person.id);
+}
 const journeys=new Map(),cacheLimit=384;
 export const regionalJourneyCacheSize=()=>journeys.size;
 const tripKey=(home,work,vehicle)=>[home.id,work.id,vehicle].join(':');
@@ -58,20 +65,25 @@ function sampleRoute(route,progress,reverse){
 }
 export function regionalResident(person,minutes){
  const minute=((minutes%1440)+1440)%1440,daily=residentEconomy(person,minutes);
- const leave=person.shift,returnAt=leave+570;
+ const visit=visitorPlan(person,minutes),work=visit?.site||person.work;
+ const leave=visit?.leave??person.shift,returnAt=visit?.returnAt??leave+570;
  if(minute<leave)return {id:person.id,place:person.home.id,inside:true,status:'Ở nhà',...daily};
- const route=commute(person.home,person.work,person.vehicle);
+ const route=commute(person.home,work,person.vehicle);
  // Motion is sampled from a persistent schedule, even when nothing is rendered.
  const speed=person.vehicle?11:2.5;
  const duration=Math.min(210,route.length/Math.max(.01,speed*config.realSecondsPerMinute));
  if(!route.length)return {id:person.id,place:person.home.id,inside:true,status:'Ở nhà',...daily};
  const going=minute<leave+duration,returning=minute>=returnAt&&minute<returnAt+duration;
  const atHome=minute>=returnAt+duration;
+ if(visit&&!going&&!returning&&!atHome){
+  const beach=beachVisitPosition({...visit,absolute:minutes},minute,leave+duration);
+  return {id:person.id,npc:person,inside:false,ambient:true,active:true,coastal:true,vehicleId:null,mode:beach.moving?'walk':'idle',walkRate:1,...beach,...daily};
+ }
  if(!going&&!returning)return {id:person.id,place:atHome?person.home.id:person.work.id,inside:true,status:atHome?'Ở nhà':person.role==='Học sinh'?'Đi học':'Đang làm việc',...daily};
  const offset=minute-(returning?returnAt:leave);
  const travel=sampleRoute(route,offset/duration,returning);
  return {id:person.id,npc:person,...travel,inside:false,moving:true,ambient:true,active:true,vehicleId:person.vehicle,
-  mode:person.vehicle?'ride':'walk',walkRate:1,status:returning?'Về nhà':person.role==='Học sinh'?'Đi học':'Đi làm',...daily};
+  mode:person.vehicle?'ride':'walk',walkRate:1,status:returning?'Về nhà':visit?'Đi biển':person.role==='Học sinh'?'Đi học':'Đi làm',...daily};
 }
 export function visibleRegionalResidents(minutes,renderer,budget=20){
  const radius=Math.hypot(renderer.width,renderer.height)/Math.max(renderer.unit,1)+120;
@@ -81,10 +93,11 @@ export function visibleRegionalResidents(minutes,renderer,budget=20){
  for(const person of regionalRoster()){
   const district=districts.get(person.home.district);
   const dx=Math.max(0,district.minX-x,x-district.maxX),dz=Math.max(0,district.minZ-z,z-district.maxZ);
-  if(Math.hypot(dx,dz)>radius&&distance(person.work,{x,z})>radius)continue;
-  const elapsed=minute-person.shift;
-  if(elapsed<0||elapsed>210&&elapsed<570||elapsed>780)continue;
-  if(!journeys.has(tripKey(person.home,person.work,person.vehicle))&&prepare--<=0)continue;
+  const visit=visitorPlan(person,minutes);
+  if(Math.hypot(dx,dz)>radius&&distance(visit?.site||person.work,{x,z})>radius)continue;
+  const elapsed=minute-(visit?.leave??person.shift);
+  if(elapsed<0||!visit&&elapsed>210&&elapsed<570||minute>(visit?visit.returnAt+210:person.shift+780))continue;
+  if(!journeys.has(tripKey(person.home,visit?.site||person.work,person.vehicle))&&prepare--<=0)continue;
   const row=regionalResident(person,minutes);
   if(row.inside)continue;
   const p=renderer.project(row.pos.x,groundHeight(row.pos.x,row.pos.z)+1,row.pos.z);

@@ -1,3 +1,5 @@
+import {BEACHES,flag} from './coastal-water.js';
+import {coastline} from './regional-world.js';
 import {WORLD,inCore,regionalDistricts,regionalPlaces,regionalRoads,terrainMaterial,worldPlan} from './regional-world.js';
 import {RING_ACCESS} from './road-standards.js';
 import {BUS_LINES,busServices,scheduledBuses} from './mobility.js';
@@ -43,9 +45,19 @@ function worldBackground(w,h){
 }
 
 export function drawCityMap(c,state,path,renderer,selected='',busLayer='',view=null){const g=c.getContext('2d'),w=c.width,h=c.height,expanded=!!view?.regional||!inCore(state.pos.x,state.pos.z),span=expanded?WORLD.span:SIZE,origin=expanded?WORLD.min:0,sx=w/span,sz=h/span;g.clearRect(0,0,w,h);g.save();if(view){g.translate(w/2,h/2);g.scale(view.zoom,view.zoom);g.translate(-view.x*sx,-view.z*sz);}g.translate(-origin*sx,-origin*sz);g.drawImage(expanded?worldBackground(w,h):background(w,h),origin*sx,origin*sz);if(selected){const d=[...districts,...regionalDistricts].find(d=>d.id===selected);if(d){g.strokeStyle='#fff5bc';g.lineWidth=2;g.strokeRect(d.minX*sx+1,d.minZ*sz+1,(d.maxX-d.minX)*sx-2,(d.maxZ-d.minZ)*sz-2)}}
+ if(expanded){
+  const risk=flag(renderer.weather||{});
+  g.strokeStyle={red:'#df5656',yellow:'#e5b649',green:'#5be8a9'}[risk];
+  g.lineWidth=1.7;
+  for(const b of BEACHES){
+   g.beginPath();
+   for(let z=b.z-b.band;z<=b.z+b.band;z+=4){const x=coastline(z)+3;z===b.z-b.band?g.moveTo(x*sx,z*sz):g.lineTo(x*sx,z*sz);}
+   g.stroke();
+  }
+ }
  if(busLayer){const lines=BUS_LINES.filter(l=>busLayer==='all'||l.id===busLayer);g.save();g.lineJoin='round';g.lineCap='round';for(const line of lines){for(const service of busServices().filter(s=>s.id===line.id)){g.strokeStyle=line.color;g.lineWidth=service.dir===1?2.8:1.5;g.setLineDash(service.dir===1?[]:[4,3]);for(const leg of service.legs){g.beginPath();g.moveTo(leg.a.x*sx,leg.a.z*sz);for(const p of leg.path)g.lineTo(p.x*sx,p.z*sz);g.stroke();}}}g.setLineDash([]);for(const s of busStations().filter(s=>s.lines.some(id=>lines.some(l=>l.id===id)))){g.fillStyle='#fff';g.strokeStyle='#173d45';g.lineWidth=1.5;g.beginPath();g.arc(s.center.x*sx,s.center.z*sz,4,0,Math.PI*2);g.fill();g.stroke();}for(const v of scheduledBuses(state.minutes).filter(v=>lines.some(l=>l.id===v.line))){g.fillStyle=v.color;g.strokeStyle='#fff';g.lineWidth=1;g.fillRect(v.pos.x*sx-3,v.pos.z*sz-3,6,6);g.strokeRect(v.pos.x*sx-3,v.pos.z*sz-3,6,6);}g.restore();}
  if(renderer.unit>0){const corners=[[0,0],[renderer.width,0],[renderer.width,renderer.height],[0,renderer.height]].map(([x,y])=>renderer.unproject(x,y));g.strokeStyle='#ffffffbb';g.lineWidth=1;g.beginPath();corners.forEach((p,i)=>i?g.lineTo(p.x*sx,p.z*sz):g.moveTo(p.x*sx,p.z*sz));g.closePath();g.stroke()}
- for(const p of expanded?[...places,...regionalPlaces]:places){if(view?.type&&mapCategory(p)!==view.type||view?.district&&p.district!==view.district||view?.query&&!p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').includes(view.query))continue;g.fillStyle='#f8d884';g.strokeStyle='#3e5149';g.lineWidth=.75;g.beginPath();g.arc(p.x*sx,p.z*sz,w>=300?3:1.8,0,Math.PI*2);g.fill();g.stroke();if(view&&(view.zoom>=1.8||view.type||view.query)){g.save();g.translate(p.x*sx,p.z*sz);g.scale(1/view.zoom,1/view.zoom);g.font='bold 11px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#fffdf5';g.strokeText(p.name,0,-7);g.fillStyle='#173b32';g.fillText(p.name,0,-7);g.restore();}}
+ for(const p of expanded?[...places,...regionalPlaces.map(p=>{const beach=BEACHES.find(b=>b.id===p.id);return beach?{...p,name:beach.name}:p;})]:places){if(view?.type&&mapCategory(p)!==view.type||view?.district&&p.district!==view.district||view?.query&&!p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').includes(view.query))continue;g.fillStyle='#f8d884';g.strokeStyle='#3e5149';g.lineWidth=.75;g.beginPath();g.arc(p.x*sx,p.z*sz,w>=300?3:1.8,0,Math.PI*2);g.fill();g.stroke();if(view&&(view.zoom>=1.8||view.type||view.query)){g.save();g.translate(p.x*sx,p.z*sz);g.scale(1/view.zoom,1/view.zoom);g.font='bold 11px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#fffdf5';g.strokeText(p.name,0,-7);g.fillStyle='#173b32';g.fillText(p.name,0,-7);g.restore();}}
  const incident=state.cityServices?.fire?.active,fire=incident&&places.find(p=>p.id===incident.site);if(fire){g.beginPath();g.arc(fire.x*sx,fire.z*sz,w>=300?7:4,0,Math.PI*2);g.fillStyle='#c63e36';g.fill();g.strokeStyle='#fff0c7';g.lineWidth=2;g.stroke();}
  const home=places.find(p=>p.id===currentHomePlace(state));if(home&&!view?.type){g.beginPath();g.arc(home.x*sx,home.z*sz,w>=300?7:4,0,Math.PI*2);g.fillStyle='#137d53';g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();if(w>=300){g.fillStyle='#fff';g.font='bold 10px system-ui';g.textAlign='center';g.fillText('⌂',home.x*sx,home.z*sz+3);}}
  const biz=state.business?.active,venue=biz&&places.find(p=>p.id===businessPlace(biz.type));if(venue&&!view?.type){const size=w>=300?12:7,x=venue.x*sx-size/2,z=venue.z*sz-size/2;g.fillStyle='#9d5d1d';g.strokeStyle='#fff';g.lineWidth=1.5;g.fillRect(x,z,size,size);g.strokeRect(x,z,size,size);}

@@ -1,5 +1,7 @@
-import {WORLD,CORE_SIZE,inCore,coordinateNoise,terrainHeight,terrainMaterial,roadRows,roadHeight,regionalRoadAt,regionalSiteRows,regionalSites,portals,pedestrianPortals,pedestrianHeight} from './regional-world.js';
-import {drawArchitecture,urbanTree} from './city-architecture.js';
+import {BEACHES} from './coastal-water.js';
+import {naturalTree} from './coastal-nature.js';
+import {WORLD,CORE_SIZE,coastline,inCore,coordinateNoise,terrainHeight,terrainMaterial,roadRows,roadHeight,regionalRoadAt,regionalSiteRows,regionalSites,portals,pedestrianPortals,pedestrianHeight} from './regional-world.js';
+import {drawArchitecture} from './city-architecture.js';
 
 const colors={water:[.18,.41,.54],sand:[.73,.68,.49],rock:[.48,.47,.43],forest:[.30,.43,.30],field:[.56,.59,.32],earth:[.53,.54,.42],grass:[.42,.55,.36]};
 const asphalt=[.23,.27,.31],shoulder=[.46,.48,.42];
@@ -38,11 +40,18 @@ const meshHeight=(x,z)=>Math.max(-.015,terrainHeight(x,z));
 function tint(color,k){return color.map(v=>v*k);}
 function groundTint(x,z){
  const h=terrainHeight(x,z),key=terrainMaterial(x,z,h);
- if(key==='water')return tint(colors.water,.85+Math.max(0,.15+h*.011));
- if(key==='sand')return tint(colors.sand,.94+.06*Math.sin(z/13));
- if(key==='field')return tint(colors.field,.91+.08*Math.sin((x+z*.18)/4));
- const a=colors[key],b=colors.grass,t=.28+.13*Math.sin(x/14)*Math.cos(z/17);
- return a.map((n,i)=>n+(b[i]-n)*t);
+ const variation=.89+.10*Math.sin(x*.73+Math.sin(z*.26))+.06*Math.cos(z*1.7+x*.4);
+ if(x>coastline(z)-22&&x>532){
+  const sand=Math.min(1,Math.max(0,(3.3-h)/1.8));
+  const wet=Math.min(1,Math.max(0,(.48-h)/.93));
+  const color=colors.grass.map((n,i)=>n*(1-sand)+colors.sand[i]*sand);
+  return tint(color,variation*(1-.32*wet));
+ }
+ if(key==='water')return tint([.20,.38,.40],.82+Math.max(0,.16+h*.016));
+ if(key==='field')return tint(colors.field,variation*(.87+.13*Math.sin((x+z*.18)/3)));
+ const mix=Math.min(.76,Math.max(.06,(h-20)/12));
+ const base=colors[key];
+ return base.map((v,i)=>(v*(1-mix)+colors.rock[i]*mix)*variation);
 }
 function drawRoad(m,road,c){
  const vertical=road.vertical,axis=vertical?'z':'x',cross=vertical?'x':'z';
@@ -109,11 +118,15 @@ export function drawPortalRoads(m,c){drawWalkways(m,c);
   if(r?.portal===p.id)drawRoad(m,r,c);
  }
 }
-export function drawRegionalChunk(m,c,low,{streetTrees=null}={}){
+export function drawRegionalChunk(m,c,low,{streetTrees=null,ocean=false}={}){
  const coarse=c.coarse,step=coarse?8:4;
  for(let z=c.z;z<c.z+c.d;z+=step)for(let x=c.x;x<c.x+c.w;x+=step){
-  const h=(a,b)=>[a,meshHeight(a,b),b];
-  m.quad(h(x,z),h(x+step,z),h(x+step,z+step),h(x,z+step),groundTint(x+step/2,z+step/2));
+  const vertex=(a,b)=>{
+   const h=ocean&&a>coastline(b)-8?terrainHeight(a,b):meshHeight(a,b);
+   return [a,h,b,...groundTint(a,b)];
+  };
+  const a=vertex(x,z),b=vertex(x+step,z),c=vertex(x+step,z+step),d=vertex(x,z+step);
+  m.v.push(...a,...b,...c,...a,...c,...d);
  }
  // Index cells are smaller than an overview tile. Deduplicate roads at the cell boundary.
  const roads=new Set();
@@ -121,6 +134,16 @@ export function drawRegionalChunk(m,c,low,{streetTrees=null}={}){
  for(const r of roads)drawRoad(m,r,c);
  drawWalkways(m,c);
  if(coarse)return;
+ for(const beach of BEACHES){
+  for(const off of [-11,0,11]){
+   const z=beach.z+off,x=coastline(z)-11;
+   if(x<c.x||x>=c.x+c.w||z<c.z||z>=c.z+c.d)continue;
+   const y=terrainHeight(x,z);
+   m.box(x,y,z,.12,2.65,.12,'#a38461');
+   m.cone(x,y+2.4,z,1.36,.45,off===0?'#ca613c':'#dac386',low?7:12);
+   m.box(x-.55,y+.23,z+.83,1.1,.13,.54,'#b49768');
+  }
+ }
  for(const site of c.sites){
   const base=terrainHeight(site.x,site.z);
   const x=site.door[0],z=site.door[1],d=Math.hypot(x-site.access.x,z-site.access.z);
@@ -139,13 +162,13 @@ export function drawRegionalChunk(m,c,low,{streetTrees=null}={}){
   else m.box(site.x,.03,site.z,site.w,.08,site.d,site.planned?'#85867d':'#88a37e');
   for(let i=begin+1;i<m.v.length;i+=6)m.v[i]+=base;
  }
- for(let j=0;j<(low?3:7);j++){
+ for(let j=0;j<(low?5:15);j++){
   const x=c.x+3+coordinateNoise(c.x+j,c.z,31)*26,z=c.z+3+coordinateNoise(c.x,c.z+j,37)*26;
   const key=terrainMaterial(x,z),y=terrainHeight(x,z);
-  if(!['forest','grass','field'].includes(key)||regionalRoadAt(x,z,2.5)||
+  if(!['forest','grass','field','earth','sand'].includes(key)||y<.65||regionalRoadAt(x,z,2.5)||
      regionalSiteRows(x,z).some(p=>Math.hypot(p.x-x,p.z-z)<8))continue;
-  const type=j%3;
+  const type=x>coastline(z)-39?3:low?4+Math.floor(coordinateNoise(c.x,c.z,92)*4):4+j%4;
   if(streetTrees)streetTrees.push({x,y,z,type});
-  else {const begin=m.v.length;urbanTree(m,x,z,type,low);for(let i=begin+1;i<m.v.length;i+=6)m.v[i]+=y;}
+  else {const begin=m.v.length;naturalTree(m,x,z,type,low);for(let i=begin+1;i<m.v.length;i+=6)m.v[i]+=y;}
  }
 }
