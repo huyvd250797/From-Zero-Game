@@ -12,3 +12,18 @@ test('sustained slow frame times below 1 Hz boundary lower adaptive resolution',
 test('untextured dynamic conversion matches full conversion without UV allocations',()=>{const d=makeChunk(chunks[0],false),a=meshArrays(d,{grouped:false}),b=meshArrays(d,{grouped:false,withUV:false});assert.equal(b.uv,null);for(const k of ['position','normal','color','index','groups','count'])assert.deepEqual(b[k],a[k]);});
 test('traffic snapshot remains independent and deterministic at fractional times',()=>{const a=trafficSnapshot(33.123),b=trafficSnapshot(33.123);assert.deepEqual(a,b);a[0].pos.x=-999;assert.notEqual(trafficSnapshot(33.123)[0].pos.x,-999);assert(b.every(v=>Number.isFinite(v.pos.x)&&Number.isFinite(v.speed)));});
 test('dynamic renderer skips NPC source when separate actors are enabled',()=>{const r=new Renderer(null,{defer:true});r.width=390;r.height=844;r.unit=12;r.camera={x:21,z:36,yaw:38,zoom:3};r.npcFrame={*[Symbol.iterator](){throw Error('duplicate NPC pass');}};assert(r.dynamicGeometry(fresh(),[],{mode:'idle'},1,{separateActors:true}).length>0);});
+
+test('dynamic geometry can reuse capacity without changing positions, normals, colors or winding',()=>{
+ const raw=makeChunk(chunks[0],false),size=raw.length/6;
+ const buffers={stream:new Float32Array(size*10),position:new Float32Array(size*3),
+  normal:new Float32Array(size*3),color:new Float32Array(size*3),index:new Uint32Array(size)};
+ for(const data of [raw,raw.subarray(0,180),raw.subarray(0,0),raw]){
+  const expected=meshArrays(data,{grouped:false,ao:true,withUV:false});
+  const actual=meshArrays(data,{grouped:false,ao:true,withUV:false,buffers});
+  for(const key of ['position','normal','color','index']){
+   assert.equal(actual[key],buffers[key]);
+   assert.deepEqual(actual[key].subarray(0,expected[key].length),expected[key]);
+  }
+  assert.deepEqual(actual.groups,expected.groups);
+ }
+});

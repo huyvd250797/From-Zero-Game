@@ -1,6 +1,6 @@
 # From Zero — Roadmap V4.0.0
 
-Baseline V3.0.0 Advanced Life Simulation. Main releases only; intermediate patches do not count. Status reflects source implementation, not production acceptance. Expanded roadmap from V3.16.0: 23/24 (95.8%), 1 remaining. This counts source releases, not complete feature acceptance. The original 16-release roadmap is 15/16 (93.75%).
+Baseline V3.0.0 Advanced Life Simulation. Main releases only. Source implementation is complete across 16/16 original and 24/24 expanded milestones. Production and device acceptance are tracked separately.
 
 ## M1 — Premium Experience & Digital Life (4/4)
 - [x] V3.1.0 — Premium Identity & UX
@@ -34,9 +34,9 @@ Baseline V3.0.0 Advanced Life Simulation. Main releases only; intermediate patch
 - [x] V3.21.0 — Military & National Defense
 - [x] V3.22.0 — Education & School Life
 
-## M6 — Living City & Official Release (1/2)
+## M6 — Living City & Official Release (2/2)
 - [x] V3.23.0 — Living City Integration (source implemented; device/Vercel acceptance pending)
-- [ ] V4.0.0 — Realistic Life Simulation
+- [x] V4.0.0 — Realistic Life Simulation (source implemented; device/Vercel acceptance pending)
 
 
 Patch V3.11.1 — Deployment & Regression Fix: no new main release; progress remains 11/16 (68.75%) at the time of the patch. Before expansion, main roadmap reached 15/16 (93.75%).

@@ -1,3 +1,12 @@
+# From Zero V4.0.0 — Realistic Life Simulation
+
+Bản phát hành hoàn tất roadmap V4.0.0. Thành phố dùng mặt đường liền ở giao lộ và ở các góc vòng cao tốc, với vạch sơn bám theo khoảng cách dọc đường. Cao tốc An Lạc cho phép ô tô phù hợp chạy tối đa 120 km/h. Lối nhập và thoát giữ 40 km/h.
+
+Ultra đặt mục tiêu 60 FPS với bộ hiệu ứng đầy đủ mặc định, trên cả thiết bị cảm ứng và desktop. Bộ xử lý hình học động dùng lại vùng nhớ và giữ nguyên dữ liệu gửi sang WebGL. Chế độ Eco vẫn dành cho người chơi muốn ưu tiên pin.
+
+- [Kiểm thử V4.0.0](docs/qa/V4.0.0-RESULTS.txt)
+- [Roadmap](ROADMAP.md)
+
 # From Zero V3.23.4 — Fleet Visual Fidelity
 
 Nâng cấp đồ họa cho cả 23 mẫu và biến thể. Cụm đèn có viền lắp và mặt lens riêng, bánh có mặt lốp liền với hông lốp, kính và các chi tiết trên xe dịch vụ được chỉnh theo thân. Mở **Phương tiện & giao thông → Danh mục xe 3D** để xem ở các chế độ Studio, Ban đêm và Bề mặt ướt.

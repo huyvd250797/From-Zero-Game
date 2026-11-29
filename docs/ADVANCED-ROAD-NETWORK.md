@@ -1,5 +1,7 @@
 # V3.6.0 — Advanced Road Network
 
+Trong V4.0.0, vòng cao tốc An Lạc hiện hành có giới hạn 120 km/h và các nhánh nhập/thoát giữ 40 km/h. Phần dưới ghi lại bố cục ở thời điểm V3.6.0.
+
 Baseline: V3.5.3. Layout marker 8; save schema 1. The river profile, four bridges, five roundabouts, 28 residential clusters and 60 interaction IDs remain. Road widening and the eastern corridor require replanning 70 parcels, including five interaction doors (clinic, tech_hub, east_cafe, campus_shop, phuan_apartment). Legacy layout 7 door anchors are recognized during migration; invalidated positions are relocated to safe ground. Ownership and financial data are unchanged.
 
 ## Network

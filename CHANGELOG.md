@@ -1,3 +1,10 @@
+## V4.0.0 — Realistic Life Simulation
+
+- Nối góc vòng cao tốc, giữ đủ các dải nhựa trên phố và đồng bộ nhịp vạch kẻ qua ranh giới vùng tải. Giữ vùng nhường đường, vạch dừng, cầu và vị trí đường theo bản đồ gốc.
+- Đổi cao tốc An Lạc lên 120 km/h trong biển báo, luật, lái xe và ước tính hành trình. Lối nhập/thoát giữ 40 km/h và các nhóm xe được phép lên cao tốc giữ nguyên.
+- Ultra giữ chất lượng hình ảnh mặc định và mục tiêu 60 FPS khi Eco tắt. Dùng lại vùng nhớ hình học động, chỉ mục đoạn đường và kết quả cắt vùng theo camera để giảm CPU và cấp phát.
+- Tiếp tục dùng định dạng bản lưu V3.23.4.
+
 ## V3.23.4 — Fleet Visual Fidelity
 
 - Dựng lại lens, viền và chi tiết quang học cho toàn bộ đội xe. Đồng bộ vị trí ánh sáng với cụm đèn, kể cả khi thân bị móp.

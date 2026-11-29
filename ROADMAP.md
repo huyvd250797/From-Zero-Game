@@ -1,5 +1,6 @@
 # From Zero — Roadmap đến V4.0.0
 
-Roadmap mở rộng đạt **23/24 bản chính có source**. Mốc kế tiếp trong roadmap chính là V4.0.0. V3.23.4 — Fleet Visual Fidelity là bản bổ sung hiện tại, đang chờ nghiệm thu trên thiết bị thật và Vercel.
+Đã có mã nguồn cho **16/16 mốc gốc** và **24/24 mốc mở rộng**. V4.0.0 — Realistic Life Simulation là bản phát hành hiện tại. Nghiệm thu thiết bị thật và Vercel còn mở.
 
-Danh sách theo milestone, tên phiên bản và lịch sử bản bổ sung được cập nhật trong [roadmap V4.0.0](docs/ROADMAP-V4.md). Roadmap gốc đạt **15/16** mốc có source.
+- [Danh sách theo milestone và lịch sử bản bổ sung](docs/ROADMAP-V4.md)
+- [Kết quả kiểm thử V4.0.0](docs/qa/V4.0.0-RESULTS.txt)

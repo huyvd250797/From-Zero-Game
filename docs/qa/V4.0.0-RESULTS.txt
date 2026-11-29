@@ -1,0 +1,34 @@
+FROM ZERO V4.0.0 — REALISTIC LIFE SIMULATION
+
+Bản nền V3.23.4 — Fleet Visual Fidelity. Định dạng save và bố cục 9.
+Kiểm tra mẫu save V3.23.4 ở ngày 98 có Civic và 432.904 đ. Bản
+mới đọc lại đúng dữ liệu so với bộ kiểm tra của bản nền.
+
+MẶT ĐƯỜNG VÀ VẠCH KẺ
+Rà cả bốn góc vòng cao tốc bằng điểm lấy mẫu phủ mặt nhựa, sau đó
+kiểm tra các dải nhựa theo chiều dài đường đô thị qua 144 vùng
+tải. Phủ cả góc còn thiếu của nút giao tây bắc. Duy trì cầu, nhánh
+cao tốc, đường cắt có chủ ý và nhịp vạch theo tọa độ đường.
+Kiểm thử quyền vào cao tốc, giới hạn 40 km/h của nhánh nhập/thoát,
+đường đến 60 địa điểm và Civic đạt 120 km/h trên đoạn thẳng trống.
+
+HIỆU NĂNG
+Tái sử dụng vùng nhớ vị trí, pháp tuyến, màu và chỉ mục. Phép đo
+riêng phần chuyển lưới trên cùng đầu vào khoảng 2.433 tam giác mỗi
+khung xác nhận dữ liệu đầu ra khớp từng phần tử và tránh cấp phát
+khoảng 584 kB mảng mỗi khung trong vòng lặp đã làm nóng.
+Ultra giữ mục tiêu 60 FPS và toàn bộ thiết lập mặc định khi tắt
+Eco. FPS thực tế còn phụ thuộc thiết bị. Nghiệm thu Safari trên
+iPhone thật và triển khai Vercel còn mở.
+
+BUILD
+PASS 1.014/1.014 hồi quy và 28/28 kiểm thử tích hợp Three.js.
+PASS 229 tài nguyên khớp SHA-256 và trả đúng nội dung qua HTTP.
+PASS 206 tệp src khớp từng byte với bản production.
+
+TRÌNH DUYỆT
+PASS Chromium production WebGL 2, 390 × 720 CSS px, DPR 2.
+     Canvas 780 × 1440, Ultra, bóng 4096, AO, bloom và FXAA.
+     Đã mở menu V4.0.0 và xem ảnh nút giao tây bắc.
+     Phép đo ngắn trên SwiftShader đạt 6 FPS, thấp hơn mục tiêu.
+     Chưa đo FPS hoặc độ trễ điều khiển trên iPhone thật.
