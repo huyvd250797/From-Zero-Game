@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+import {fresh} from './src/game.js';
+import {newMetro,metroTick,metroIssues} from './src/metro.js';
+import {undergroundEngine,undergroundTick} from './src/underground.js';
+const start=performance.now(),s=fresh('Long run seed default',undefined,330);s.metro=newMetro(330);s.underground=undergroundEngine.newMetro(330);
+let departures=0;const seen=new Map();
+for(let i=0;i<30*1440;i++){
+ s.minutes++;metroTick(s);undergroundTick(s);
+ for(const [m,e] of [[s.metro,{metroIssues}],[s.underground,undergroundEngine]]){
+  if(i%60===0)assert.deepEqual(e.metroIssues(m),[]);
+  for(const t of m.fleet)if(t.departureId&&seen.get(t.id)!==t.departureId){
+   const h=m.history.find(e=>e.kind==='departure'&&e.note.id===t.departureId);assert(h);seen.set(t.id,t.departureId);departures++;assert(h.note.onboardNpcCount*5>h.note.seatCapacity*3||h.note.elapsedGameMinutes>=20);
+  }
+  assert(m.history.length<=60);assert((m.npcs||[]).length<=8);
+ }
+ if(i+1===30*1440||i+1===365*1440){console.log(JSON.stringify({days:(i+1)/1440,elapsedMs:performance.now()-start,departures,lines:[s.metro,s.underground].map(m=>({completed:m.completed,boarded:m.boarded,refunds:m.refunds,history:m.history.length,fleet:m.fleet.map(t=>({id:t.id,phase:t.phase,cycles:t.cycles}))}))}));fs.writeFileSync('sim470-final30-checkpoint.json',JSON.stringify({at:s.minutes,elapsedMs:performance.now()-start}));}
+}

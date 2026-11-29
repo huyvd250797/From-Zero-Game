@@ -3,6 +3,8 @@ import {createMetroEngine} from './metro.js';
 export const undergroundEngine=createMetroEngine(layout);
 export function undergroundCall(state,method,...args){
  const original=state.metro;
+ const owner=method==='buyMetroTicket'?args[2]??'player':args[0]??'player';
+ if(['buyMetroTicket','enterMetro'].includes(method)&&owner==='player'&&original?.journey)return false;
  state.metro=state.underground;
  try{return undergroundEngine[method](state,...args);}finally{state.underground=state.metro;state.metro=original;}
 }

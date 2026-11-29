@@ -1,3 +1,4 @@
+import {transitCitizen} from './transit-citizens.js';
 import {coastalVisit,beachVisitPosition} from './coastal-visitors.js';
 import {regionalSites,regionalDistricts,groundHeight} from './regional-world.js';
 import {regionalRoute} from './regional-navigation.js';
@@ -64,6 +65,7 @@ function sampleRoute(route,progress,reverse){
  return {pos:{x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},yaw:Math.atan2(b.x-a.x,b.z-a.z)+(reverse?Math.PI:0),vehicleDistance:reverse?route.length-s:s};
 }
 export function regionalResident(person,minutes){
+ const owned=transitCitizen(person.id);if(owned)return owned;
  const minute=((minutes%1440)+1440)%1440,daily=residentEconomy(person,minutes);
  const visit=visitorPlan(person,minutes),work=visit?.site||person.work;
  const leave=visit?.leave??person.shift,returnAt=visit?.returnAt??leave+570;

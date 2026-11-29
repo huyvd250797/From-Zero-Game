@@ -108,7 +108,7 @@ this.underground.root.visible=undergroundView;
 let hiddenSurface=[];
 if(undergroundView){
  this.underground.update({...state,metro:state.underground},this,t);
- hiddenSurface=this.scene.children.filter(o=>o!==this.underground.root&&o!==this.characters.actors.get('player')?.rig.root&&!o.isLight&&o.visible).map(o=>[o,o.visible]);
+ hiddenSurface=this.scene.children.filter(o=>o!==this.underground.root&&![...this.characters.actors.values()].some(a=>a.rig.root===o&&o.position.y<0)&&!o.isLight&&o.visible).map(o=>[o,o.visible]);
  for(const [o] of hiddenSurface)o.visible=false;
  this.ambient.intensity=2.2;this.sun.intensity=.15;
 }else this.underground.root.visible=false;

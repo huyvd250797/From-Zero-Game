@@ -1,3 +1,7 @@
+# From Zero V4.7.0 — Unified Public Transportation
+
+Bản nâng cấp **PARTIAL**. Xem [báo cáo16mục](docs/RELEASE-V4.7.0.md), [kiến trúc/hạn chế/save](docs/TRANSIT-470.md) và [AC/IT](docs/qa/V4.7.0-AC-IT.md). Không cần chạy migration mới.
+
 # From Zero V4.6.0 — Underground Metro & Multilevel World
 
 Bản triển khai một phần. Đọc [phạm vi, cách chạy và giới hạn](docs/UNDERGROUND-460.md) trước khi thử.

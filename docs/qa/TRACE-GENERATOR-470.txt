@@ -1,0 +1,14 @@
+import fs from 'node:fs';import {fresh,validate} from './src/game.js';import {newMetro,metroTick,metroReport,metroPassengerPose} from './src/metro.js';import {dispatchStatus} from './src/metro-dispatch.js';
+const rows=[];
+for(const [count,wait] of [[60,19],[61,19],[35,20],[0,20]]){
+ const manifest=Array.from({length:count},(_,i)=>'FIXTURE_NPC_'+i),t={id:'FIXTURE-100-SEATS',manifest,waitStartedAt:1430};
+ rows.push({fixture:true,...dispatchStatus(t,manifest.map(owner=>({owner,trainId:t.id,stage:'aboard'})),1430+wait,100)});
+}
+const s=fresh('Real journey trace',undefined,399);s.metro=newMetro(399);let prev='';
+for(let i=0;i<3300;i++){
+ s.minutes++;metroTick(s);const n=s.metro.npc;if(!n)continue;
+ const stage=n.journey?.stage||n.stage;if(stage===prev)continue;prev=stage;
+ const t=s.metro.fleet.find(t=>t.id===n.journey?.trainId);
+ rows.push({fixture:false,npcId:n.id,gameMinute:s.minutes,physicalSeconds:s.metro.motion,stage,position:metroPassengerPose(s,n.id)||n.pos,origin:n.homeId,destination:n.workId,ticket:n.ticket?.id??null,train:t?.id??null,manifest:t?.manifest??[],dispatch:t?metroReport(s.metro).fleet.find(v=>v.id===t.id).dispatch:null,saveValid:!!validate(JSON.parse(JSON.stringify(s)))});
+}
+fs.writeFileSync('trace470.json',JSON.stringify(rows,null,2));console.log(JSON.stringify({rows:rows.length,realNpc:s.metro.npc.id,stages:[...new Set(rows.filter(r=>!r.fixture).map(r=>r.stage))]}));

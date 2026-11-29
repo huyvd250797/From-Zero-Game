@@ -2,7 +2,7 @@ import {roadNetwork,roadPoint,walkable,buildings,SIZE} from './world.js';
 import {groundHeight,regionalRoads,roadProjection,regionalSites} from './regional-world.js';
 
 export const METRO=Object.freeze({id:'M1',name:'M1 · Trung tâm – Sân bay',color:'#278ed6',open:330,close:1380,
- capacity:72,cars:3,carLength:3.25,coupler:.22,length:10.19,maxSpeed:2.8,acceleration:.85,
+ capacity:72,seatCapacity:72,standingCapacity:0,worldUnitsPerMeter:.15,cars:3,carLength:3.25,coupler:.22,length:10.19,maxSpeed:2.1,acceleration:.135,
  blockLength:24,dwell:22,graphVersion:1,metersPerMinute:60});
 const artery=roadNetwork.find(r=>r.id==='ROD_X_144');
 const center=z=>z<SIZE?roadPoint(artery,z).x:144;

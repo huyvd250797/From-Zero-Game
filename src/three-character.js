@@ -53,10 +53,10 @@ export class CharacterScene{constructor(scene){this.scene=scene;this.actors=new 
   }
   rig.root.position.y=(crossing&&crossing!=='aboard'&&crossing!=='boatMooring'?pierHeight(point.x,point.z)??tide(state.minutes)+deck:tide(state.minutes)+deck)+.08;
  }
- const metro=id==='player'?(undergroundPose(state,renderer.airFraction??0)||metroPassengerPose(state,'player',renderer.airFraction??0)):npcFrame?.metro?metroPassengerPose(state,id,renderer.airFraction??0):null;
+ const metro=id==='player'?(undergroundPose(state,renderer.airFraction??0)||metroPassengerPose(state,'player',renderer.airFraction??0)):npcFrame?.metro&&npcFrame.pos?.layer?npcFrame.pos:null;
  if(metro){
   rig.root.position.set(metro.x,metro.y+.04,metro.z);rig.root.rotation.y=metro.yaw||0;
-  const stage=(id==='player'?(state.underground?.journey||state.metro.journey):state.metro.npc.journey)?.stage;
+  const stage=(id==='player'?(state.underground?.journey||state.metro.journey):[state.metro?.npc,...(state.metro?.npcs||[]),state.underground?.npc,...(state.underground?.npcs||[])].find(n=>n?.id===id)?.journey)?.stage;
   rig.player.play(stage==='aboard'?'sit':stage==='waiting'?'idle':'walk',.2);rig.player.update(dt);
   return;
  }

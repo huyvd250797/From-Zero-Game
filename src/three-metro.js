@@ -6,7 +6,7 @@ import * as defaultEngine from './metro.js';
 export function createMetroScene(layout=defaultLayout,engine=defaultEngine){
 const {METRO,RAIL,STATIONS,DEPOT,PIERS,railPose,stationWalk}=layout;
 const {trainPose,metroPassengerPose}=engine;
-const C={body:0xe3e9e7,blue:0x197fcb,dark:0x1d303c,glass:0x2c596e,steel:0x647887,
+const C={body:0xe3e9e7,blue:METRO.id==='M2'?0xe38a32:0x197fcb,dark:0x1d303c,glass:0x2c596e,steel:0x647887,
  concrete:0xb5c0bb,deck:0xbec9c4,yellow:0xf1d379,red:0xef4846,light:0xf4f4d0};
 function mergeGroup(group,geometries,key){
  group.updateMatrixWorld(true);
@@ -84,7 +84,7 @@ class MetroScene{
   for(let s=start;s<end;s+=2){
    const a=railPose(s),b=railPose(Math.min(s+2,end));
    this.beam(group,C.concrete,{...a,y:a.y-.55},{...b,y:b.y-.55},2.6,.6);
-   if(METRO.id==='M2')for(const side of [-1,1]){
+   if(METRO.id==='M2'&&!STATIONS.some(s=>Math.abs(s.x-a.x)<11&&Math.abs(s.z-a.z)<6))for(const side of [-1,1]){
     const edge=p=>({x:p.x+Math.cos(p.yaw)*side*1.3,y:p.y+1.15,z:p.z-Math.sin(p.yaw)*side*1.3});
     this.beam(group,C.concrete,edge(a),edge(b),.17,2.5);
     this.box(group,C.light,a.x,a.y+1.8,a.z,.1,.08,.4,'light');
@@ -125,6 +125,9 @@ class MetroScene{
   const canopy=this.mesh(roof,'roof-'+s.kind,()=>roofMesh(7.5,s.kind==='airport'?20:18,16),C.body,s.x,y+3.05,s.z,1,1,1,'metal');
   canopy.castShadow=true;
   for(const z of [-7,0,7])this.beam(roof,C.blue,{x:s.x-3.45,y:y+3.1,z:s.z+z},{x:s.x+3.45,y:y+3.1,z:s.z+z},.13);
+  if(METRO.id==='M2')for(const group of [g,roof,inside])for(const mesh of group.children){
+   const x=mesh.position.x-s.x,z=mesh.position.z-s.z;mesh.position.x=s.x+z;mesh.position.z=s.z-x;mesh.rotateY(Math.PI/2);
+  }
   const path=stationWalk(s,1);
   for(let i=1;i<path.length-1;i++){
    const a=path[i-1],b=path[i];

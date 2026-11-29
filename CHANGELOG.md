@@ -1,3 +1,10 @@
+# V4.7.0 — Unified Public Transportation
+
+- Sửa train motion timebase và demand dispatch strict60%/20phút cho M1/M2.
+- Tám cư dân roster thật, slot, trace, save timer và UI.
+- M2 cabin Y/hướng ga/màu cam; network read-through và preview Metro+walk.
+- Toàn bộ mạng đa phương thức còn PARTIAL; xem docs/TRANSIT-470.md.
+
 ## V4.6.0 — Underground Metro & Multilevel World
 
 - M2, volume B1/B2, camera floor view và dùng chung engine M1.

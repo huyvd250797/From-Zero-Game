@@ -11,7 +11,7 @@ test('M2 uses the shared engine and preserves M1 state during an end to end paid
  assert(undergroundCall(s,'buyMetroTicket',STATIONS[0].id,STATIONS[5].id));
  assert(!undergroundCall(s,'buyMetroTicket',STATIONS[0].id,STATIONS[5].id));
  assert(undergroundCall(s,'enterMetro'));
- for(let i=0;i<50;i++){s.minutes++;undergroundTick(s);assert.deepEqual(undergroundEngine.metroIssues(s.underground),[]);assert(validate(s));}
+ for(let i=0;i<900;i++){s.minutes++;undergroundTick(s);assert.deepEqual(undergroundEngine.metroIssues(s.underground),[]);assert(validate(s));}
  assert.equal(s.underground.journey,null);assert.deepEqual(s.pos,STATIONS[5].entry);
  assert.equal(s.cash,cash-13000);assert.deepEqual(s.metro,old);
 });

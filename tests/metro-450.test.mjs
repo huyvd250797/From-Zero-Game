@@ -14,7 +14,7 @@ test('rail is continuous, stations have valid entrances and piers avoid roads/bu
 });
 test('fleet serves both directions, keeps IDs and returns to depot for maintenance',()=>{
  const s=make(328),ids=s.metro.fleet.map(t=>t.id),states=new Set(),history=new Set();
- for(let i=0;i<1130;i++){
+ for(let i=0;i<2200;i++){
   next(s);
   assert.deepEqual(metroIssues(s.metro),[]);
   for(const t of s.metro.fleet)states.add(t.phase);
@@ -31,7 +31,7 @@ test('ticket has a single ledger charge and passenger completes station walk, ri
  assert(!buyMetroTicket(s,STATIONS[0].id,STATIONS[7].id));
  assert.equal(s.cash,cash-fare);assert(enterMetro(s));assert(!enterMetro(s));
  const seen=new Set();
- for(let i=0;i<55&&s.metro.journey;i++){
+ for(let i=0;i<1100&&s.metro.journey;i++){
   next(s);
   const j=s.metro.journey;
   if(j){
@@ -77,7 +77,7 @@ test('fractional world clock advances rail between minutes and reload preserves 
 test('existing resident makes a return journey with the same identity and bounded monetary budget',async()=>{
  const {metroCitizen}=await import('../src/metro.js');
  const s=make(399),stages=new Set();
- for(let i=0;i<420;i++){
+ for(let i=0;i<3100;i++){
   next(s);
   if(s.metro.npc){
    assert(Number.isFinite(s.metro.npc.pos.x)&&Number.isFinite(s.metro.npc.pos.z));
@@ -87,15 +87,16 @@ test('existing resident makes a return journey with the same identity and bounde
  assert(metroCitizen());
  for(const stage of ['from-home','waiting','aboard','working','home'])assert(stages.has(stage),stage);
  assert.equal(s.metro.npc.id,metroCitizen().id);
- assert.equal(s.metro.completed,2);
- assert(s.metro.npc.cash<metroCitizen().cash);
+ assert(s.metro.completed>=2);
+ const {residentEconomy}=await import('../src/regional-population.js');
+ assert.equal(s.metro.npc.cash,residentEconomy(metroCitizen(),s.minutes).cash-s.metro.npc.transportSpent);
 });
 test('Metro to ALX leaves owned bicycle at origin and allows the existing flight booking entry point',async()=>{
  const {newAviation,bookFlight}=await import('../src/aviation.js');
  const s=make(350);s.bikeDue=s.minutes+129600;s.bike=true;s.transport.bikePos={...s.pos};s.cash=900000;
  const parked=structuredClone(s.transport);
  assert(buyMetroTicket(s,STATIONS[0].id,STATIONS[7].id));assert(enterMetro(s));
- for(let i=0;i<45&&s.metro.journey;i++)next(s);
+ for(let i=0;i<1100&&s.metro.journey;i++)next(s);
  assert.equal(s.metro.journey,null);assert.deepEqual(s.pos,STATIONS[7].entry);
  assert.deepEqual(s.transport,parked);
  s.aviation=newAviation(s.minutes);
@@ -107,7 +108,7 @@ test('a resident starts each new day from the original station and keeps fare sp
  for(let i=0;i<3100;i++){
   next(s);
   const n=s.metro.npc;if(!n)continue;
-  assert.equal(n.transportSpent||0,s.metro.paid-s.metro.refunds);prior=n.transportSpent||0;
+  assert.equal([s.metro.npc,...s.metro.npcs||[]].filter(Boolean).reduce((sum,p)=>sum+(p.transportSpent||0),0),s.metro.paid-s.metro.refunds);prior=n.transportSpent||0;
   if(n.journey&&n.day!==lastDay){
    const a=n.journey.accessOrigin,b=STATIONS.find(p=>p.id===n.journey.origin).entry;
    assert(Math.hypot(a.x-b.x,a.z-b.z)<3);lastDay=n.day;days++;
@@ -122,7 +123,7 @@ test('every intermediate passenger transition survives a save at one-second worl
  assert(buyMetroTicket(s,STATIONS[0].id,STATIONS[1].id));assert(enterMetro(s));
  const stages=new Set();
  const started=s.minutes*60;
- for(let second=started;second<started+1800&&s.metro.journey;second++){
+ for(let second=started;second<started+30000&&s.metro.journey;second++){
   s.minutes=Math.floor(second/60);metroTick(s,second/60);
   const stage=s.metro.journey?.stage;
   if(stage&&!stages.has(stage)){
