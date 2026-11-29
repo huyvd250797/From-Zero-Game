@@ -1,3 +1,25 @@
+# From Zero V4.3.0 — Seaport & Maritime Logistics
+
+Bản phát triển V4.3.0 theo hai hành trình ưu tiên. Cảng An Lạc vận hành tàu hàng, cẩu, container, xe và kho. Phà An Hải đi hai chiều giữa đất liền và đảo Bình Minh. Tàu cá và ca nô cá nhân chạy trên cùng hệ thống mặt nước.
+
+| Việc cần thử | Cách vào |
+|---|---|
+| Tàu hàng và cẩu container | Mở World Map, tìm **Cảng quốc tế An Lạc**, chọn **Đi đến địa điểm**. Xem nhật ký ở cảng hoặc World Inspector. Chọn camera top-down và kéo về cầu cảng để quan sát cẩu. |
+| Đi đảo Bình Minh | Tìm **Bến phà An Hải**, đến cổng, mua vé một lượt hoặc khứ hồi, chờ phà neo và bấm **Lên phà**. Lượt về dùng vé còn lại tại **Bến đảo Bình Minh**. |
+| Ca nô và tàu cá | Tìm **Bến du thuyền Vịnh Ngọc** để mua ca nô, lên bến và điều khiển. Tìm **Cảng cá Bình Minh** để mua cá sau khi tàu đánh bắt trở về. |
+
+## Chạy và kiểm tra
+
+1. Giải nén ZIP, mở thư mục `From-Zero` bằng Node.js 20 trở lên. Môi trường kiểm thử dùng Node.js 24.22.3.
+2. Chạy `npm ci`, sau đó `npm run dev`. Mở địa chỉ máy chủ in trong terminal.
+3. Chạy `npm run build` để chạy full regression, kiểm thử tích hợp Three.js và tạo `dist/`. Dùng `npm run verify:release`, `npm run smoke:http` và `npm run preview` để xác minh kết quả.
+4. Vercel dùng thư mục dự án `From-Zero`, lệnh build `npm run build`, thư mục output `dist`. Dự án dùng Three.js r180 từ lockfile và không cần thêm biến môi trường để chạy game.
+5. Bản lưu cũ mở trực tiếp. Hãy xuất một bản sao lưu từ menu trước khi nâng cấp. Khi quay về V4.2.0, dùng bản trước nâng cấp để khôi phục. Bản lưu V4.3.0 đang ở trên biển có tọa độ mới mà V4.2.0 có thể từ chối.
+
+- [Báo cáo kỹ thuật và phạm vi V4.3.0](docs/SEAPORT-430.md)
+- [Kiểm thử và kết quả build](docs/qa/V4.3.0-RESULTS.txt)
+- [Roadmap V5.0.0](docs/ROADMAP-V5.md)
+
 # From Zero V4.2.0 — Ocean & Coastal Life
 
 Chạy `npm ci` rồi `npm run dev`. Trong bản đồ, tìm **Bãi biển An Hải**, **Bãi biển Bình Minh** hoặc **Vịnh Ngọc**. Chọn **Đi đến địa điểm** để tới điểm dừng ven biển và dùng menu tại địa điểm để mở hoạt động. Thử xuống nước bằng cách đi bộ ở khu vực bãi tắm khi cờ xanh hoặc vàng.

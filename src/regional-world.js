@@ -125,6 +125,7 @@ for(const z of zAxes)for(let i=1;i<xAxes.length;i++){
  if(z>=0&&z<=384&&a<384&&b>0)continue;
  road({x:a,z},{x:b,z},z===-32||z===416?'highway':z===-192||z===608?'arterial':'local');
 }
+road({x:512,z:-192},{x:550,z:-192},'port');
 for(const p of portals)road(p.city,p.outer,'local',p.id);
 const reached=new Set(),frontier=portals.map(p=>nodeRows.get(pointKey(p.city.x,p.city.z))).filter(Boolean);
 for(let i=0;i<frontier.length;i++){
@@ -200,7 +201,7 @@ const servicePlan={
 const sites=[];
 for(const district of regionalDistricts){
  const {minX,maxX,minZ,maxZ,type}=district;
- const candidates=regionalRoads.filter(r=>!r.portal&&!r.bridge&&!r.tunnel&&r.kind!=='highway');
+ const candidates=regionalRoads.filter(r=>!r.portal&&r.kind!=='port'&&!r.bridge&&!r.tunnel&&r.kind!=='highway');
  for(let slot=0;slot<4;slot++){
   let selected=null,score=Infinity;
   const aim={x:minX+45+(slot%2)*96,z:minZ+32+Math.floor(slot/2)*63};

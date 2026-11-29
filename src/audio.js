@@ -1,3 +1,4 @@
+import {PORTS} from './maritime-chart.js';
 import {coastalSound} from './coastal-water.js';
 import {COLLECTION} from './vehicle-collection.js';
 // Offline, original procedural soundscape. No microphone, network, or save mutation.
@@ -49,6 +50,16 @@ export class SoundEngine{
  due(key,seconds){const t=this.ctx.currentTime;if(t<(this.next[key]??0))return false;this.next[key]=t+seconds;return true;}
  update(input){if(!this.ready||this.ctx.currentTime<this.previewUntil)return;const scene=input.scene||'silent';if(scene!==this.lastScene){this.silence();this.lastScene=scene;}if(scene==='silent')return;const mix=soundscape(input);for(const [key,l] of Object.entries(this.loops))this.ramp(l.gain.gain,mix[key],.25);const speed=clamp((input.speed||0)/30),profile=engineProfile(input.vehicle);if(this.engineId!==input.vehicle){this.engine.osc.type=profile[5];this.engineId=input.vehicle;}this.ramp(this.engine.gain.gain,mix.engine*profile[4],.12);this.ramp(this.engine.osc.frequency,profile[0]+speed*profile[1]+clamp(input.load||0)*profile[1]*.16,.12);this.ramp(this.engine.hum.frequency,2*(profile[0]+speed*profile[1]+clamp(input.load||0)*profile[1]*.16),.12);this.ramp(this.engine.filter.frequency,Math.max(profile[2]+speed*profile[3],profile[5]==='sine'?400:520),.12);
  if(this.steps.sample(input.pos,input.walking,input.running))this.cue(scene==='interior'?'stepIndoor':input.weather?.wetness>.4?'stepWet':'step',input.running?1:.75);if(input.vehicle==='VEH_BIKE'&&speed>.02&&this.due('bike',.32))this.cue('bike',speed+.2,0,'vehicles');
+ if(scene==='world'&&input.ships){
+  const vessel=nearestAudible(input.pos,input.ships.filter(b=>b.speed>1&&b.phase!=='offmap'),input.yaw,130,1)[0];
+  if(vessel&&this.due('ship-motor',.48)){
+   const large=vessel.actor.kind==='cargo';
+   this.voice('vehicles',{freq:large?41:78,end:large?47:94,duration:.58,volume:vessel.gain*.12,type:'triangle',pan:vessel.pan});
+   this.voice('ambient',{freq:330,end:220,duration:.49,volume:vessel.gain*.052,noise:true,pan:vessel.pan});
+  }
+  const work=input.crane&&spatialMix(input.pos,PORTS.cargo.water,input.yaw,90);
+  if(work&&work.gain>.02&&this.due('port-crane',.8))this.voice('ambient',{freq:218,end:158,duration:.31,volume:work.gain*.10,type:'triangle',pan:work.pan});
+ }
  if(mix.surf>.045&&this.due('shore-break',2.3))this.voice('ambient',{freq:490,end:160,duration:1.4,volume:mix.surf*.26,noise:true});
  if(mix.birds>.05&&this.due('bird',4.3))this.voice('ambient',{freq:2300,end:3350,duration:.23,volume:.10*mix.birds,pan:.45});if(mix.crickets>.05&&this.due('cricket',1.4))this.voice('ambient',{freq:4100,end:3900,duration:.18,volume:.055*mix.crickets,pan:-.5});
  const nearby=scene==='world'?nearestAudible(input.pos,(input.traffic||[]).filter(a=>a?.id!=='VEH_BIKE'),input.yaw,32,2):[];for(const [i,e] of (this.nearEngines||[]).entries()){const n=nearby[i],actor=n?.actor,id=actor?.id==='BUS'?'bus':actor?.id==='TAXI'?'taxi':actor?.id,velocity=clamp((Number(actor?.speed)||0)/30),pr=engineProfile(id),audible=actor&&id!=='VEH_BIKE';this.ramp(e.gain.gain,audible?(.13+velocity*.38)*n.gain:0,.22);if(audible){e.osc.type=pr[5];this.ramp(e.osc.frequency,pr[0]+velocity*pr[1],.18);this.ramp(e.filter.frequency,Math.max(pr[2]+velocity*pr[3],pr[5]==='sine'?400:520),.18);if(e.pan)this.ramp(e.pan.pan,this.prefs.spatial?n.pan:0,.2);}}

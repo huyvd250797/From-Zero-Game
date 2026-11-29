@@ -1,3 +1,5 @@
+import {aboardVessel} from './maritime.js';
+import {pierHeight} from './maritime-chart.js';
 import {immersion,tide} from './coastal-water.js';
 import {pedestrianHeight} from './regional-world.js';
 import {characterScale} from './human-mesh.js';
@@ -37,8 +39,18 @@ export function applyAvatarMotion(rig,motion,age) {
 
 export class CharacterScene{constructor(scene){this.scene=scene;this.actors=new Map();this.last=null;this.wasActive=false;if(typeof window!=='undefined')loadAvatarTemplates();}
  remove(id){const a=this.actors.get(id);if(a){this.scene.remove(a.rig.root);a.rig.dispose();this.actors.delete(id);}}
- update(state,motion={},renderer){const now=performance.now(),active=renderer.presentationActive!==false,dt=this.last===null||!active||!this.wasActive?0:Math.min(.25,Math.max(0,(now-this.last)/1000));this.last=now;this.wasActive=active;const seen=new Set();const update=(id,pos,appearance,age,low,yaw,mode,npcFrame=null,descriptor=null)=>{seen.add(id);const key=JSON.stringify(appearance)+':'+appearanceAgeKey(age)+':'+low+':'+templates.has(templateKey(appearance,low));let a=this.actors.get(id);if(a?.key!==key){this.remove(id);const rig=createAvatarRig(appearance,age,low);a={key,rig,low};this.actors.set(id,a);this.scene.add(rig.root);}a.lastSeen=now;const {rig}=a;rig.root.visible=true;const point=descriptor?.characterPos||pos;rig.root.position.set(point.x,pedestrianHeight(point.x,point.z)+.08,point.z);rig.root.rotation.y=descriptor?.characterYaw??yaw??0;rig.root.scale.setScalar(characterScale(age));
- const wet=npcFrame?.vehicleId?0:immersion(point,state.minutes);
+ update(state,motion={},renderer){const now=performance.now(),active=renderer.presentationActive!==false,dt=this.last===null||!active||!this.wasActive?0:Math.min(.25,Math.max(0,(now-this.last)/1000));this.last=now;this.wasActive=active;const seen=new Set();const update=(id,pos,appearance,age,low,yaw,mode,npcFrame=null,descriptor=null)=>{seen.add(id);const key=JSON.stringify(appearance)+':'+appearanceAgeKey(age)+':'+low+':'+templates.has(templateKey(appearance,low));let a=this.actors.get(id);if(a?.key!==key){this.remove(id);const rig=createAvatarRig(appearance,age,low);a={key,rig,low};this.actors.set(id,a);this.scene.add(rig.root);}a.lastSeen=now;const {rig}=a;rig.root.visible=true;const point=(id==='player'&&aboardVessel(state.maritime)?pos:descriptor?.characterPos)||pos;rig.root.position.set(point.x,pedestrianHeight(point.x,point.z)+.08,point.z);rig.root.rotation.y=descriptor?.characterYaw??yaw??0;rig.root.scale.setScalar(characterScale(age));
+ const aboard=id==='player'?aboardVessel(state.maritime):npcFrame?.marineAboard?state.maritime?.ships.ferry:null;
+ const crossing=id==='player'?state.maritime?.passenger?.phase:npcFrame?.marinePhase;
+ if(aboard){
+  const deck=aboard.kind==='ferry'?1.15:.65;
+  if((crossing==='aboard'||!crossing)&&aboard.kind==='ferry'){
+   const offset=id==='player'?-1.57:1.57;
+   rig.root.position.x+=Math.cos(aboard.yaw)*offset;rig.root.position.z-=Math.sin(aboard.yaw)*offset;
+  }
+  rig.root.position.y=(crossing&&crossing!=='aboard'&&crossing!=='boatMooring'?pierHeight(point.x,point.z)??tide(state.minutes)+deck:tide(state.minutes)+deck)+.08;
+ }
+ const wet=aboard||npcFrame?.vehicleId?0:immersion(point,state.minutes);
  rig.root.rotation.x=0;
  if(wet>.54){
   const wave=now*.005,stroke=Math.sin(wave);

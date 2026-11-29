@@ -8,7 +8,7 @@
 |---|---|
 | V4.1.0 — Massive World Expansion | Có mã nguồn, nghiệm thu một phần |
 | V4.2.0 — Ocean & Coastal Life | Có mã nguồn, nghiệm thu một phần |
-| V4.3.0 — Seaport & Maritime Logistics | Chưa triển khai |
+| V4.3.0 — Seaport & Maritime Logistics | Có mã nguồn, nghiệm thu một phần |
 | V4.4.0 — International Airport & Aviation | Chưa triển khai |
 
 ## M8 — Advanced Mass Transit & Economy
@@ -47,12 +47,11 @@
 | V4.19.0 — Dynamic Nature, Weather & World Events | Chưa triển khai |
 | V5.0.0 — Open World Life Simulation | Chưa triển khai |
 
-M7 có 2/4 mốc đã có mã nguồn và 0/4 mốc đã nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai ở mỗi milestone.
+M7 có 3/4 mốc đã có mã nguồn và 0/4 mốc đã nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai mỗi milestone.
 
-## Kế tiếp — V4.3.0 — Seaport & Maritime Logistics
+## Kế tiếp — V4.4.0 — International Airport & Aviation
 
-- Xây dựng cảng hàng, bến khách, bãi container, nhà kho và kết nối với đường bộ. Kế thừa cao độ nước, quy hoạch cảng, môi trường ven biển và vị trí đảo từ V4.1.0–V4.2.0.
-- Xây dựng định tuyến hàng hải nhận biết độ sâu, luồng tàu, điểm tránh chướng ngại và khả năng tiếp cận cầu bến. Tích hợp tàu hàng, tàu container, tàu cá, phà, ca nô và du thuyền theo vai trò.
-- Mỗi chuyến có điểm xuất phát, điểm đến, giờ khởi hành, hành trình, thao tác cập bến và rời bến. Với tàu hàng cần kiểm tra từ ghi nhận lô hàng tới bốc dỡ và chuyển giao cho xe đầu kéo. Với tàu khách cần kiểm tra NPC đi đến bến, chờ, lên tàu, xuống đúng bến rồi tiếp tục hành trình.
-- Mô phỏng vị trí làm việc, lịch ca và chi phí cơ bản tại cảng. Giữ hoạt động khi camera rời khu vực và khôi phục vị trí, chuyến đi, giao dịch từ bản lưu. Chuỗi cung ứng toàn vùng tiếp tục ở V4.8.0.
-- Kiểm thử điều phối khi hai tàu cùng đến bến, cập bến trong thời tiết xấu, tải vùng giữa hành trình, lưu khi đang đi phà và chạy hồi quy đầy đủ.
+- Dùng quỹ đất sân bay V4.1.0. Xây nhà ga quốc tế, đường băng, đường lăn, sân đỗ, gate và kết nối đường bộ. Tách phạm vi từng cao độ cho AI taxiway và phương tiện dịch vụ mặt đất.
+- Chuyến bay có số hiệu, sân bay đi/đến, lịch, chỗ đỗ, quy trình boarding, taxi, cất cánh và hạ cánh. Chia sẻ kiến trúc đặt chỗ, hành trình thật và trạng thái tách khỏi renderer đã dùng trong vận tải biển.
+- Người chơi và NPC đi tới nhà ga, mua/kiểm tra vé, vào gate đúng chuyến, lên máy bay, xuống tại điểm đích. Giữ vé, ghế và hành trình khi reload. Tích hợp hàng hóa hàng không, xe dịch vụ và nghề sân bay theo lát cắt hoàn chỉnh.
+- Nghiệm thu đường lăn bị chiếm, gate đổi, thời tiết làm trễ chuyến, lưu khi đang boarding và bay, tải vùng trên PC/Mobile và full regression. Giữ định hướng camera top-down.

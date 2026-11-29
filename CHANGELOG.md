@@ -1,3 +1,11 @@
+## V4.3.0 — Seaport & Maritime Logistics
+
+- Thêm cảng hàng, phà An Hải–đảo Bình Minh, cảng cá và bến Vịnh Ngọc. Thêm nhánh đường phục vụ cảng từ đường vùng hiện có.
+- Mô phỏng tàu trên tuyến đã kiểm tra thân tàu, độ sâu, thủy triều. Điều phối đoạn luồng gần đảo cho phà và tàu cá. Tàu giữ ID khi qua chuyến và khi rời vùng nhìn.
+- Container giữ slot boong/bãi. Cẩu và xe giao nhận theo thời gian mô phỏng. Có giao nhập kho, xuất chuyến sau và số liệu cân đối tồn kho.
+- Thêm bán vé, hành trình phà cho người chơi và một cư dân hiện có, điều khiển ca nô, hỗ trợ nhiên liệu trên nước và mua hải sản đã cập bến.
+- Thêm tàu, hạ tầng và vệt nước trong renderer Three.js, âm thanh theo nguồn, lớp hàng hải World Map và World Inspector. Lưu dữ liệu trong nhánh tùy chọn tương thích bản cũ.
+
 ## V4.2.0 — Ocean & Coastal Life
 
 - Mặt biển Three.js có sóng liên tục, bọt ven bờ, thủy triều, màu theo độ sâu, gợn khi nhân vật lội hoặc bơi và ánh sáng theo giờ, thời tiết.

@@ -1,0 +1,20 @@
+FROM ZERO V4.3.0 — SEAPORT & MARITIME LOGISTICS
+Ngày kiểm tra 29/11/2026
+
+Môi trường: Linux, Node.js 24.22.3, npm, Chromium headless dùng ANGLE/SwiftShader. Three.js 0.180.0.
+ZIP baseline: FromZero-V4.2.0-Ocean-and-Coastal-Life(1).zip. SHA-256 26586ec3b249b5e17742c139bfb49ceaa8e12b1efe09421881d0c9111cd45a67.
+Baseline: ZIP hợp lệ, npm ci, production build PASS, 1.026 unit, 28 Three.js integration, 240 tài nguyên.
+
+Snapshot V4.3.0
+- npm ci thành công theo lockfile.
+- npm run build chạy full unit: 1.032 PASS, 0 FAIL, 0 SKIP. Three.js Runtime Integration: 28 PASS, 0 FAIL, 0 SKIP.
+- Startup Retry PASS với tên test “failed loading displays error and retry, a retry does not delete data”.
+- Build production, version branding, Master Data compile, JavaScript syntax, vendor graph, SHA-256 assets, npm run verify:release và npm run smoke:http PASS. 245 tài nguyên production, 17 tệp module Three.js.
+- Professional Vehicle Integrity PASS theo catalog tùy chọn, 0/9 bộ chuyên nghiệp đã cài. Giữ 27 GLB cũ. Hình tàu tạo procedural.
+- Kiểm tra bản lưu: 26 fixture V4.2.0 hợp lệ và dữ liệu đối chiếu giống nhau; 143 hồ sơ địa điểm vùng giữ nguyên. Kiểm tra cả đường xe và đường đi bộ từ điểm xuất phát An Lạc đến 4 cảng/bến đất liền. Kiểm tra lưu khi đang đi phà, cẩu đang làm việc, xe đang chở hàng và dùng ca nô.
+- Mô phỏng riêng hàng hải 30 và 365 ngày: chạy không renderer. Không phát hiện mất hàng, trùng slot hoặc kẹt tàu ở cấu hình mặc định. Sau 365 ngày đã giao 46.880 đơn vị vào kho, xuất 29.210 đơn vị, tối đa 18 container cùng tồn tại. Đây là số liệu mô phỏng với một tàu hàng, một phà, một tàu cá và một cứu hộ, không phải công suất tải cao.
+- Chưa có kết quả benchmark FPS, pin, nhiệt độ hoặc phiên chơi 60 phút trên thiết bị thật. Không công bố đạt 24/30/45/60 FPS. Chưa deploy Vercel.
+- Native Preview build và smoke khởi động/đọc bản lưu PASS, 228 tài nguyên. Bản preview dùng WebGL Native; render hàng hải được kiểm tra trên bản production Three.js.
+- Chromium production PASS: lớp World Map tìm thấy cảng; mua vé khứ hồi trừ 52.000 đ một lần; lên phà và lưu tự động sau khi tới đảo và quay về An Hải. Service worker PWA đã active.
+- Render production PASS: cảnh cẩu đang vận hành ban ngày/đêm, tàu ở bến phà, WebGL error 0. Cảnh cảng Desktop 1.000 × 660 có 216 draw calls, 54.206 triangles. Cảnh bến phà ở viewport Mobile 390 × 780 có 175 draw calls, 30.611 triangles. Hai cảnh khác nhau, chỉ dùng làm số liệu quan sát của từng fixture. Có kiểm tra dispose geometry khi hủy renderer.
+- Toàn bộ chuỗi build, verify, HTTP smoke và Native Preview thoát 0. Smoke production Chromium và smoke Native Chromium thoát 0.

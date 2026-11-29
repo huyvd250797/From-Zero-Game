@@ -16,7 +16,8 @@ import {businessTick} from './business.js';
 import {bankingTick} from './banking.js';
 import {familyTick,familyHousingOK,familySize,childAge} from './family.js';
 import {wearCondition} from './vehicle-damage.js';
-import {vehicleTick} from './transport.js';
+import {maritimeTick} from './maritime.js';
+import {roadRoute,vehicleTick} from './transport.js';
 import {housingTick} from './housing.js';
 import {pruneDetails} from './personal-finance.js';
 import {careerMidnight} from './career.js';
@@ -54,7 +55,7 @@ export function advanceTime(s,minutes,{resting=false,sleeping=false}={}){
   for(const r of catalogs.Needs_Rules){const k=needKeys[r.attribute];if(k&&s.minutes%r.intervalMinutes===0&&!(resting&&k==='energy'))s[k]=clamp(s[k]+r.delta);}
   if(s.minutes%60===0){const critical=['energy','hunger','hygiene','hydration'].filter(k=>s[k]<config.criticalNeedThreshold).length;if(critical){s.health=clamp(s.health-critical*2);s.happy=clamp(s.happy-critical);s.stress=clamp(s.stress+critical*2);}else if(s.hunger>=45&&s.energy>=40&&s.hygiene>=40){s.stress=clamp(s.stress-1);if(resting)s.health=clamp(s.health+1);}if(s.stress>=85){s.health=clamp(s.health-1);s.happy=clamp(s.happy-1);}}
   if(s.rentUntil&&s.minutes===s.rentUntil){const rent=livingQuote(s,baseRent);if(s.autoRent&&s.cash>=rent&&cashChange(s,-rent,'EXP_RENT','Gia hạn phòng trọ')){s.rentUntil+=config.rentMinutes;log(s,`Gia hạn phòng trọ: −${rent.toLocaleString('vi-VN')}đ.`);}else{log(s,s.autoRent?'Không đủ tiền gia hạn phòng trọ. Bạn đã mất chỗ ở.':'Hết hạn phòng trọ.');}}
-  const serving=militaryActive(s);militaryTick(s);if(serving&&!militaryActive(s))log(s,s.cityServices.military.history[0].reason==='completed'?'Đã hoàn thành nghĩa vụ quân sự mô phỏng.':'Dừng phục vụ vì sức khỏe.');fireTick(s);housingTick(s);vehicleTick(s);familyTick(s);bankingTick(s);businessTick(s);
+  const serving=militaryActive(s);militaryTick(s);if(serving&&!militaryActive(s))log(s,s.cityServices.military.history[0].reason==='completed'?'Đã hoàn thành nghĩa vụ quân sự mô phỏng.':'Dừng phục vụ vì sức khỏe.');fireTick(s);housingTick(s);vehicleTick(s);familyTick(s);bankingTick(s);businessTick(s);maritimeTick(s,roadRoute);
   if(s.bike&&s.bikeDue>0&&s.minutes===s.bikeDue){s.bikeDue+=bikeMaintenance.intervalDays*1440;s.maintenanceDebt+=livingQuote(s,bikeMaintenance.cost);log(s,`Đến hạn bảo dưỡng xe đạp: ${livingQuote(s,bikeMaintenance.cost).toLocaleString('vi-VN')}đ.`);settleDebt(s);}
   if(s.minutes%1440===0){pruneFinance(s);pruneDetails(s);}
   legalTick(s);custodyMinute(s);if(militaryActive(s)&&incarcerated(s)){finishMilitary(s,'custody');log(s,'Kết thúc phục vụ do chấp hành án.');}storyTick(s);agingTick(s);
