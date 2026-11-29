@@ -1,4 +1,4 @@
-import {METRO,RAIL,STATIONS,DEPOT,station,railPose,carPose,blocksFor,fareFor,directionFor,stationWalk} from './metro-layout.js';
+import * as defaultLayout from './metro-layout.js';
 import {trackPoint} from './aviation.js';
 import {cashChange} from './survival-state.js';
 import {regionalRoster,residentEconomy} from './regional-population.js';
@@ -7,17 +7,20 @@ import {planRoute} from './navigation.js';
 import {inCore,groundHeight} from './regional-world.js';
 import {climateAt} from './dynamic-climate.js';
 
+
+export function createMetroEngine(layout){
+const {METRO,RAIL,STATIONS,DEPOT,station,railPose,carPose,blocksFor,fareFor,directionFor,stationWalk}=layout;
 const circle=s=>((s%RAIL.length)+RAIL.length)%RAIL.length;
 const gap=(s,target)=>circle(target-s);
-const slots=[0,1,2,3].map(i=>({x:124+i*4,y:10,z:6}));
-const depotPath=t=>[slots[t.slot],{x:slots[t.slot].x,y:10,z:10},{x:144,y:10,z:10},railPose(0)];
-export const METRO_PHASES=['depot','dispatch','running','dwelling','closing','held','returning','maintenance'];
+const slots=Array.isArray(DEPOT.slots)?DEPOT.slots:[0,1,2,3].map(i=>({x:124+i*4,y:10,z:6}));
+const depotPath=t=>DEPOT.path?DEPOT.path(t.slot):[slots[t.slot],{x:slots[t.slot].x,y:10,z:10},{x:144,y:10,z:10},railPose(0)];
+const METRO_PHASES=['depot','dispatch','running','dwelling','closing','held','returning','maintenance'];
 const stopList=STATIONS.map(s=>({station:s.id,dir:1,s:s.platforms[0].stop}))
  .concat([...STATIONS].reverse().map(s=>({station:s.id,dir:-1,s:s.platforms[1].stop})));
-const initial=s=>({id:'ALM-'+String(s+1).padStart(2,'0'),slot:s,phase:'depot',s:0,speed:0,
+const initial=s=>({id:(METRO.id==='M1'?'ALM-':METRO.id+'-ALM-')+String(s+1).padStart(2,'0'),slot:s,phase:'depot',s:0,speed:0,
  target:0,doors:0,until:0,since:0,due:0,reason:null,distance:0,cycles:0,condition:100,
  actual:null,trip:0,manifest:[],returning:false});
-export function newMetro(at){
+function newMetro(at){
  return {version:1,at,second:Math.round(at*60),fleet:slots.map((_,i)=>initial(i)),blocks:{},depotOwner:null,
  nextDeparture:at*60,serial:1,ticket:null,journey:null,npc:null,paid:0,refunds:0,
  completed:0,boarded:0,operatingCost:0,revenue:0,history:[],incident:null};
@@ -56,7 +59,7 @@ function nextTrain(m,origin,dir){
    return {train:t,remaining:gap(t.s,destination)};
   }).sort((a,b)=>a.remaining-b.remaining)[0]??null;
 }
-export function metroETA(m,origin,dir){
+function metroETA(m,origin,dir){
  const next=m&&nextTrain(m,origin,dir);
  if(!next)return null;
  const t=next.train,stop=stopList[t.target];
@@ -68,7 +71,7 @@ export function metroETA(m,origin,dir){
  return {trainId:t.id,minutes:(remaining/METRO.maxSpeed+dwell+Math.max(0,t.until-m.second))/60,
  held:t.phase==='held',reason:t.reason};
 }
-export function buyMetroTicket(s,origin,destination,owner='player'){
+function buyMetroTicket(s,origin,destination,owner='player'){
  const m=s.metro,from=station(origin),to=station(destination),person=personState(s,owner);
  if(!m||!from||!to||from===to||!person||person.ticket||m.journey&&owner==='player'||!serviceOpen(m.at))return false;
  if(owner!=='player'&&Math.hypot(person.pos.x-from.entry.x,person.pos.z-from.entry.z)>3)return false;
@@ -83,7 +86,7 @@ export function buyMetroTicket(s,origin,destination,owner='player'){
  m.paid+=fare;m.revenue+=fare;
  return true;
 }
-export function enterMetro(s,owner='player'){
+function enterMetro(s,owner='player'){
  const m=s.metro,person=personState(s,owner),ticket=person?.ticket;
  if(!ticket||person.journey||ticket.state!=='issued'||ticket.expires<m.at||!serviceOpen(m.at))return false;
  const from=station(ticket.origin);
@@ -94,7 +97,7 @@ export function enterMetro(s,owner='player'){
  ticket.state='entered';
  return true;
 }
-export function refundMetro(s,owner='player'){
+function refundMetro(s,owner='player'){
  const m=s.metro,person=personState(s,owner),ticket=person?.ticket;
  if(!ticket||person.journey||!['issued','expired'].includes(ticket.state))return false;
  if(owner==='player'&&!cashChange(s,ticket.fare,'INC_TEMP','Metro · Hoàn vé '+ticket.id))return false;
@@ -102,13 +105,13 @@ export function refundMetro(s,owner='player'){
  m.refunds+=ticket.fare;person.ticket=null;
  return true;
 }
-export function leaveAtNextStation(s){
+function leaveAtNextStation(s){
  const j=s.metro?.journey,t=j&&s.metro.fleet.find(t=>t.id===j.trainId);
  if(!j||j.stage!=='aboard'||!t)return false;
  j.destination=stopList[t.target].station;
  return true;
 }
-export function trainPose(t,m,fraction=0,index=0){
+function trainPose(t,m,fraction=0,index=0){
  if(t.phase==='depot'||t.phase==='maintenance')return {...slots[t.slot],z:6-index*(METRO.carLength+METRO.coupler),yaw:0,layer:'rail'};
  if(t.phase==='dispatch'||t.phase==='returning'){
   const path=t.phase==='dispatch'?depotPath(t):depotPath(t).slice().reverse();
@@ -125,7 +128,7 @@ export function trainPose(t,m,fraction=0,index=0){
  }
  return carPose({...t,s:t.s+Math.min(gap(t.s,stopList[t.target].s),Math.max(0,m.at*60-m.second)*t.speed)},index);
 }
-export function metroPassengerPose(s,owner='player',fraction=0){
+function metroPassengerPose(s,owner='player',fraction=0){
  const m=s.metro,person=personState(s,owner),j=person?.journey;
  if(!j)return null;
  const elapsed=m.at*60-j.since;
@@ -186,6 +189,7 @@ function passengers(s){
 }
 let npcPlan;
 function residentPlan(){
+ if(METRO.id!=='M1')return null;
  if(npcPlan!==undefined)return npcPlan;
  const route=(a,b)=>inCore(a.x,a.z)&&inCore(b.x,b.z)?planRoute(a,b,'walk')?.path:regionalRoute(a,b,'walk')?.path;
  const point=p=>({x:p.door?.[0]??p.x,z:p.door?.[1]??p.z});
@@ -203,7 +207,7 @@ function residentPlan(){
  }
  return npcPlan=null;
 }
-export const metroCitizen=()=>residentPlan()?.person??null;
+const metroCitizen=()=>residentPlan()?.person??null;
 const pathMinutes=path=>path.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p.x-path[i].x,p.z-path[i].z),0)/1.4/60;
 function npcTick(s){
  const m=s.metro,plan=residentPlan();
@@ -252,7 +256,7 @@ function npcTick(s){
   n.day=day;n.returning=false;n.pos={...plan.home};set('from-home');
  }
 }
-export function metroResident(s,fraction=0){
+function metroResident(s,fraction=0){
  const n=s.metro?.npc,plan=n&&residentPlan();
  if(!plan||!n||n.stage==='home'||n.stage==='working')return null;
  const pose=metroPassengerPose(s,n.id,fraction)||n.pos;
@@ -320,7 +324,7 @@ function tickSecond(s,weather){
  for(const t of m.fleet)if(['running','held'].includes(t.phase))reserve(m.blocks,t,t.speed*t.speed/(2*METRO.acceleration)+3);
  if(m.incident&&m.incident.until<=minute){event(m,'recovered',null,m.incident.reason);m.incident=null;}
 }
-export function metroTick(s,minute=s.minutes){
+function metroTick(s,minute=s.minutes){
  const m=s.metro;
  if(!m)return;
  if(!Number.isFinite(minute)||minute<s.minutes||minute>=s.minutes+1||minute<m.at)return;
@@ -331,12 +335,12 @@ export function metroTick(s,minute=s.minutes){
  m.at=minute;
  if(m.ticket?.state==='issued'&&m.ticket.expires<m.at)m.ticket.state='expired';
 }
-export function holdMetro(s,minutes=5){
+function holdMetro(s,minutes=5){
  if(!s.metro||s.metro.incident||!Number.isFinite(minutes)||minutes<1||minutes>15)return false;
  s.metro.incident={until:s.minutes+minutes,reason:'Kiểm tra kỹ thuật mô phỏng'};
  return true;
 }
-export function metroIssues(m){
+function metroIssues(m){
  if(!m)return [];
  const result=[],ids=new Set(),occupied={};
  for(const t of m.fleet){
@@ -359,7 +363,7 @@ export function metroIssues(m){
  }
  return [...new Set(result)];
 }
-export function validMetro(s){
+function validMetro(s){
  const m=s.metro;
  if(m===undefined)return true;
  if(!m||m.version!==1||!Array.isArray(m.fleet)||m.fleet.length!==4||!Array.isArray(m.history)||m.history.length>60||
@@ -369,7 +373,7 @@ export function validMetro(s){
  if(m.npc&&(!regionalRoster().some(p=>p.id===m.npc.id)||!Number.isFinite(m.npc.cash)||m.npc.cash<0||
   !Number.isSafeInteger(m.npc.transportSpent||0)||!m.npc.pos||![m.npc.pos.x,m.npc.pos.z].every(Number.isFinite)||
   !['from-home','buying','at-destination','working','to-station','home','walking-home'].includes(m.npc.stage)))return false;
- const names=['ALM-01','ALM-02','ALM-03','ALM-04'];
+ const names=slots.map((_,i)=>(METRO.id==='M1'?'ALM-':METRO.id+'-ALM-')+String(i+1).padStart(2,'0'));
  if(m.fleet.some((t,i)=>!t||t.id!==names[i]||t.slot!==i||!Array.isArray(t.manifest)||
   !Number.isInteger(t.target)||t.target<0||t.target>=stopList.length||![t.speed,t.s,t.until,t.since,t.distance,t.condition,t.trip].every(Number.isFinite)))return false;
  for(const p of [m,m.npc].filter(Boolean)){
@@ -382,8 +386,8 @@ export function validMetro(s){
  }
  return metroIssues(m).length===0;
 }
-export const metroPositionValid=s=>!!s.metro?.journey&&!!metroPassengerPose(s);
-export function metroReport(m){
+const metroPositionValid=s=>!!s.metro?.journey&&!!metroPassengerPose(s);
+function metroReport(m){
  if(!m)return null;
  return {route:METRO.id,stations:STATIONS.length,trains:m.fleet.length,at:m.at,
  states:Object.fromEntries(METRO_PHASES.map(phase=>[phase,m.fleet.filter(t=>t.phase===phase).length])),
@@ -394,3 +398,7 @@ export function metroReport(m){
  direction:stopList[t.target].dir,passengers:t.manifest.length,condition:t.condition,reason:t.reason})),
  issues:metroIssues(m)};
 }
+
+return {METRO_PHASES,newMetro,metroETA,buyMetroTicket,enterMetro,refundMetro,leaveAtNextStation,trainPose,metroPassengerPose,metroCitizen,metroResident,metroTick,holdMetro,metroIssues,validMetro,metroPositionValid,metroReport};
+}
+export const {METRO_PHASES,newMetro,metroETA,buyMetroTicket,enterMetro,refundMetro,leaveAtNextStation,trainPose,metroPassengerPose,metroCitizen,metroResident,metroTick,holdMetro,metroIssues,validMetro,metroPositionValid,metroReport}=createMetroEngine(defaultLayout);

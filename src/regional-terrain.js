@@ -159,7 +159,7 @@ export function drawRegionalChunk(m,c,low,{streetTrees=null,ocean=false}={}){
    m.quad(point(t,-1.2),point(t,1.2),point(b,1.2),point(b,-1.2),shoulder);
   }
   const begin=m.v.length;
-  if(site.h)drawArchitecture(m,site,low);
+  if(site.h&&site.interactive)drawArchitecture(m,site,low);
   else m.box(site.x,.03,site.z,site.w,.08,site.d,site.planned?'#85867d':'#88a37e');
   for(let i=begin+1;i<m.v.length;i+=6)m.v[i]+=base;
  }

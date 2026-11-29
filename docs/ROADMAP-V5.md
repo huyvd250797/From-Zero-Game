@@ -18,7 +18,7 @@ V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữ
 | Phiên bản | Trạng thái |
 |---|---|
 | V4.5.0 — Elevated Metro System | Có source M1, nghiệm thu một phần |
-| V4.6.0 — Underground Metro & Multilevel World | Chưa triển khai |
+| V4.6.0 — Underground Metro & Multilevel World | Source một phần, đang kiểm thử |
 | V4.7.0 — Unified Public Transportation | Chưa triển khai |
 | V4.8.0 — Real Economy & Supply Chain | Chưa triển khai |
 
@@ -51,8 +51,8 @@ V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữ
 
 M7 có 4/4 mốc có mã nguồn và 0/4 mốc nghiệm thu đầy đủ. M8 có 1/4 mốc có source, 0/4 nghiệm thu đầy đủ. M9–M11 có 0/4 triển khai. Còn 15 mốc chính sau V4.5.0. Tiến độ nghiệm thu đầy đủ chưa đạt 25%.
 
-## Kế tiếp — V4.6.0 — Underground Metro & Multilevel World
+## Kế tiếp — V4.7.0 — Unified Public Transportation
 
-Kế thừa registry, ray, vé và hành trình M1 để thêm tuyến ngầm, đường hầm, nhà ga ngầm và chuyển tầng. Liên kết graph mặt đất–sảnh–platform, camera cắt lớp, va chạm cao độ và streaming nội thất. Giữ vé, trainId, block và vị trí khi save/reload. Kiểm hành trình xuống ga và chuyển sang tuyến trên cao.
+Kế thừa M1/M2, bus, phà, taxi và đường đi bộ để xây journey planner nhiều chặng, điểm trung chuyển, vé liên thông, lịch và capacity. Bổ sung reroute khi lỡ chuyến, hướng dẫn từng chặng và kết nối sân bay. Các phần nền tảng V4.6.0 đang nghiệm thu một phần được theo dõi riêng, chưa đánh dấu hoàn thành.
 
-Liên thông Metro, bus và phà toàn diện thuộc V4.7.0 — Unified Public Transportation.
+Còn 14 mốc chính sau V4.6.0. Vị trí 6/20 không phải 30% nghiệm thu thực tế.

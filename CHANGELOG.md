@@ -1,3 +1,9 @@
+## V4.6.0 — Underground Metro & Multilevel World
+
+- M2, volume B1/B2, camera floor view và dùng chung engine M1.
+- Lược kiến trúc công trình không tương tác, giữ dữ liệu navigation/NPC.
+- Các P0 còn thiếu được ghi trong tài liệu, chưa nghiệm thu đầy đủ.
+
 ## V4.5.0 — Elevated Metro System
 
 - M1 hai chiều, 8 ga, 4 đoàn 3 toa giữ ID qua nhiều chuyến.

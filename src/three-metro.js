@@ -1,7 +1,11 @@
 import * as T from 'three';
-import {METRO,RAIL,STATIONS,DEPOT,PIERS,railPose,stationWalk} from './metro-layout.js';
-import {trainPose,metroPassengerPose} from './metro.js';
+import * as defaultLayout from './metro-layout.js';
+import * as defaultEngine from './metro.js';
 
+
+export function createMetroScene(layout=defaultLayout,engine=defaultEngine){
+const {METRO,RAIL,STATIONS,DEPOT,PIERS,railPose,stationWalk}=layout;
+const {trainPose,metroPassengerPose}=engine;
 const C={body:0xe3e9e7,blue:0x197fcb,dark:0x1d303c,glass:0x2c596e,steel:0x647887,
  concrete:0xb5c0bb,deck:0xbec9c4,yellow:0xf1d379,red:0xef4846,light:0xf4f4d0};
 function mergeGroup(group,geometries,key){
@@ -43,7 +47,7 @@ function roofMesh(width,length,segments){
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(f);g.computeVertexNormals();return g;
 }
-export class MetroScene{
+class MetroScene{
  constructor(scene){
   this.root=new T.Group();scene.add(this.root);this.scene=scene;
   this.geometry=new Map();this.materials=new Map();this.cache=new Map();this.models=new Map();this.trains=new Map();this.signs=[];
@@ -80,6 +84,11 @@ export class MetroScene{
   for(let s=start;s<end;s+=2){
    const a=railPose(s),b=railPose(Math.min(s+2,end));
    this.beam(group,C.concrete,{...a,y:a.y-.55},{...b,y:b.y-.55},2.6,.6);
+   if(METRO.id==='M2')for(const side of [-1,1]){
+    const edge=p=>({x:p.x+Math.cos(p.yaw)*side*1.3,y:p.y+1.15,z:p.z-Math.sin(p.yaw)*side*1.3});
+    this.beam(group,C.concrete,edge(a),edge(b),.17,2.5);
+    this.box(group,C.light,a.x,a.y+1.8,a.z,.1,.08,.4,'light');
+   }
    for(const side of [-1,1]){
     const normal=p=>({x:p.x+Math.cos(p.yaw)*side*.47,y:p.y+.06,z:p.z-Math.sin(p.yaw)*side*.47});
     this.beam(group,C.steel,normal(a),normal(b),.085);
@@ -290,3 +299,7 @@ export class MetroScene{
   this.root.clear();this.cache.clear();this.models.clear();this.trains.clear();this.geometry.clear();this.materials.clear();this.signs=[];
  }
 }
+
+return MetroScene;
+}
+export const MetroScene=createMetroScene();
