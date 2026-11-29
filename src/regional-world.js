@@ -296,10 +296,12 @@ export function regionalLaneGraph(){
 
 export function actorElevation(actor){
  const p=actor.pos;
+ if(['rail','station'].includes(actor.layer||p.layer)&&Number.isFinite(p.y))return p.y;
  return (actor.kind==='pedestrian'||actor.id==='pedestrian'?pedestrianHeight:groundHeight)(p.x,p.z);
 }
 export function separatedByElevation(a,b){
  if(!a?.pos||!b?.pos)return false;
+ if(['rail','station'].includes(a.layer||a.pos.layer)||['rail','station'].includes(b.layer||b.pos.layer))return Math.abs(actorElevation(a)-actorElevation(b))>2.9;
  if(a.kind!=='pedestrian'&&b.kind!=='pedestrian'&&a.id!=='pedestrian'&&b.id!=='pedestrian'&&inCore(a.pos.x,a.pos.z)&&inCore(b.pos.x,b.pos.z))return false;
  return Math.abs(actorElevation(a)-actorElevation(b))>2.9;
 }

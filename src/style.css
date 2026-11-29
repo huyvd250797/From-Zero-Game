@@ -178,3 +178,9 @@ body.cockpit-active #labels{visibility:hidden;pointer-events:none} .cabin-previe
 /* The atlas shares the gameplay camera and leaves input on the world canvas. */
 #world-overview{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .overview-active #labels{visibility:hidden}
+
+.metro-line{display:grid;gap:0;margin:12px 0;border-left:3px solid #298ed7;padding-left:12px}
+.metro-stop{text-align:left;background:transparent;border:0;color:inherit;padding:8px 10px}
+.metro-stop.current{background:#278ed633}
+.metro-stop.destination{box-shadow:inset 3px 0 #d9bd78}
+.metro-hud{max-width:min(430px,calc(100vw - 40px));padding:8px 12px;border:1px solid #70bde4;border-radius:12px;background:#12332ee8;color:#f4f3dc;font-size:12px;white-space:normal}

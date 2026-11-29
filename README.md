@@ -1,3 +1,26 @@
+# From Zero V4.5.0 — Elevated Metro System
+
+Thêm tuyến M1 trên cao từ trung tâm An Lạc đến sân bay ALX với tám ga, bốn đoàn ba toa, vé lượt và hành trình lên/xuống. Tiếp tục dùng camera top-down, atlas và streaming V4.4.1.
+
+1. Giải nén, mở thư mục From-Zero, cài Node.js 20 trở lên.
+2. Chạy npm ci rồi npm run dev, mở địa chỉ được in ra.
+3. World Map → lọc Ga Metro → chọn ga → Đi đến địa điểm. Xuống xe trước khi mua vé.
+4. Tại lối vào dùng Tương tác → chọn ga đích → Mua vé Metro → Qua cổng và lên sân ga.
+5. Đóng cửa sổ để thời gian tiếp tục. Nhân vật tự xuống tại đích. Ga sân bay có nút vào nhà ga Hoa Sen.
+6. Menu Metro M1 có sơ đồ, ETA và theo dõi đoàn tàu. Về bản thân đưa camera về nhân vật.
+
+Không cần chạy migration mới. Xuất save trước nâng cấp. Khi rollback, dùng bản lưu trước nâng cấp hoặc đưa nhân vật về mặt đất bằng V4.5.0 trước.
+
+- [Phạm vi và kiến trúc](docs/METRO-450.md)
+- [Báo cáo 16 mục](docs/RELEASE-V4.5.0.md)
+- [AC/TC](docs/qa/V4.5.0-AC-TC.md)
+- [Kết quả QA](docs/qa/V4.5.0-RESULTS.txt)
+- [Roadmap](docs/ROADMAP-V5.md)
+
+Build bằng npm run build, kiểm tra npm run verify:release và npm run smoke:http. Vercel dùng root From-Zero, output dist và vercel.json hiện có. Bản bàn giao chưa push GitHub hoặc deploy.
+
+Nếu cài dependency lỗi, kiểm tra Node và npm registry rồi chạy lại npm ci. Nếu startup lỗi tài nguyên, giữ save và dùng retry. Khi gửi lỗi, kèm log build đầy đủ và mã thoát.
+
 # From Zero V4.4.1 — Camera & World Rendering Performance
 
 Trong màn chơi, chụm hai ngón tay hoặc cuộn chuột để đổi zoom quanh điểm đang nhìn. Nút **Toàn cảnh** mở chế độ atlas vùng An Lạc. Nút **Về bản thân** đưa camera trở lại cảnh 3D. Atlas hiển thị địa hình, luồng đường bộ và đường thủy, ALX, tàu/máy bay có vị trí trong bản đồ và chỉ dẫn đường đang bật.

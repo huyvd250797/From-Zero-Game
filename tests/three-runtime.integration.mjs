@@ -120,3 +120,23 @@ test('actual Three avatar applies the same distance-driven pose used by the fall
  assert(rig.mesh.skeleton.boneMatrices.every(Number.isFinite));
  rig.dispose();
 });
+
+test('Metro uses finite real Three geometry, three distinct LODs, shared train assets and releases ownership',async()=>{
+ const {MetroScene}=await import('../src/three-metro.js');
+ const {STATIONS}=await import('../src/metro-layout.js');
+ const scene=new T.Scene(),metro=new MetroScene(scene),counts=[];
+ for(const lod of [0,1,2]){
+  const model=metro.makeTrain(lod);
+  let count=0;
+  model.body.traverse(o=>{if(o.isMesh)count+=o.geometry.attributes.position.count/3;});
+  counts.push(count);
+ }
+ assert(counts[0]>counts[1]&&counts[1]>counts[2]);
+ for(const s of STATIONS)metro.makeStation(s,1);
+ metro.makeTrack(4);metro.makeDepot();
+ const a=metro.instantiateTrain(0),b=metro.instantiateTrain(0);
+ assert.equal(a.cars[0].car.children[0].children[0].geometry,b.cars[0].car.children[0].children[0].geometry);
+ for(const geometry of metro.geometry.values())for(const n of geometry.attributes.position.array)assert(Number.isFinite(n));
+ let released=0;for(const g of metro.geometry.values())g.addEventListener('dispose',()=>released++);
+ metro.dispose();assert(released>20);assert.equal(metro.geometry.size,0);assert.equal(scene.children.length,0);
+});

@@ -1,3 +1,5 @@
+import {RAIL,STATIONS} from './metro-layout.js';
+import {trainPose} from './metro.js';
 import {WORLD,regionalDistricts,regionalRoads,terrainHeight,terrainMaterial} from './regional-world.js';
 import {SIZE,river,roadNetwork,roadPoint,sites,urbanPlan} from './world.js';
 import {ALX,AIRFIELD} from './airport-layout.js';
@@ -50,6 +52,7 @@ function infrastructure(ctx) {
   }
  }
  for(const r of regionalRoads)stroke(ctx,[r.a,r.b],r.kind==='highway'?'#c2a875':r.bridge?'#c3c4b7':'#4e5857',Math.max(.9,r.width*SCALE*.66));
+ stroke(ctx,RAIL.points,'#53b8f0',2.4);
  const r=AIRFIELD.runway;
  stroke(ctx,[{x:r.x1,z:r.z},{x:r.x2,z:r.z}],'#dce0dc',r.width*SCALE);
  stroke(ctx,[{x:r.x1,z:AIRFIELD.taxiZ},{x:r.x2,z:AIRFIELD.taxiZ}],'#4f635d',2.6);
@@ -122,6 +125,8 @@ export class WorldOverview {
   };
   for(const ship of Object.values(state.maritime?.ships||{}))if(ship.phase!=='offmap')mark(ship.pos,null,'#d2f6f2',2.5);
   for(const plane of state.aviation?.planes||[])if(!['offworld','hold','parked'].includes(plane.phase))mark(aircraftPose(plane,state.aviation),null,'#ffd58a',2.5);
+  for(const t of state.metro?.fleet||[]){if(['depot','maintenance'].includes(t.phase))continue;mark(trainPose(t,state.metro),null,'#ffda7e',3);}
+  for(const s of STATIONS)mark(s,null,'#79ceff',2);
   mark(state.pos,'Bạn','#ffffff',5.5);
   mark(ALX,'ALX','#f8d88a',4.5);
   mark({x:SIZE/2,z:SIZE/2},'An Lạc','#fcf0cf',0);

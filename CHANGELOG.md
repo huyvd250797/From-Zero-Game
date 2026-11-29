@@ -1,3 +1,12 @@
+## V4.5.0 — Elevated Metro System
+
+- M1 hai chiều, 8 ga, 4 đoàn 3 toa giữ ID qua nhiều chuyến.
+- Ray cung, cao độ và block dùng chung cho simulation/render. Có dừng ga, cửa và depot.
+- Vé lượt, lên sân ga, chờ, boarding, xuống ga, hoàn vé, lưu/tải và HUD.
+- Kết nối ALX, một cư dân đi làm bằng Metro, giữ xe tại điểm xuất phát.
+- Model procedural có LOD/cache, ngày đêm và âm thanh tổng hợp.
+- Thêm World Map/atlas/Inspector. Nghề Metro, tích hợp đa phương thức và nghiệm thu thiết bị còn mở.
+
 ## V4.4.1 — Camera & World Rendering Performance
 
 - Pinch và cuộn chuột giữ điểm neo dưới cử chỉ. Pinch hỗ trợ dời tâm và xoay đồng thời.

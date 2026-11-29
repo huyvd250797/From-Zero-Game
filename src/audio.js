@@ -50,6 +50,20 @@ export class SoundEngine{
  due(key,seconds){const t=this.ctx.currentTime;if(t<(this.next[key]??0))return false;this.next[key]=t+seconds;return true;}
  update(input){if(!this.ready||this.ctx.currentTime<this.previewUntil)return;const scene=input.scene||'silent';if(scene!==this.lastScene){this.silence();this.lastScene=scene;}if(scene==='silent')return;const mix=soundscape(input);for(const [key,l] of Object.entries(this.loops))this.ramp(l.gain.gain,mix[key],.25);const speed=clamp((input.speed||0)/30),profile=engineProfile(input.vehicle);if(this.engineId!==input.vehicle){this.engine.osc.type=profile[5];this.engineId=input.vehicle;}this.ramp(this.engine.gain.gain,mix.engine*profile[4],.12);this.ramp(this.engine.osc.frequency,profile[0]+speed*profile[1]+clamp(input.load||0)*profile[1]*.16,.12);this.ramp(this.engine.hum.frequency,2*(profile[0]+speed*profile[1]+clamp(input.load||0)*profile[1]*.16),.12);this.ramp(this.engine.filter.frequency,Math.max(profile[2]+speed*profile[3],profile[5]==='sine'?400:520),.12);
  if(this.steps.sample(input.pos,input.walking,input.running))this.cue(scene==='interior'?'stepIndoor':input.weather?.wetness>.4?'stepWet':'step',input.running?1:.75);if(input.vehicle==='VEH_BIKE'&&speed>.02&&this.due('bike',.32))this.cue('bike',speed+.2,0,'vehicles');
+ if(scene==='world'&&input.metro){
+  const nearest=nearestAudible(input.pos,input.metro,input.yaw,55,1)[0];
+  if(nearest){
+   const t=nearest.actor;
+   if(t.speed>.1&&this.due('metro-motor',.4))this.voice('vehicles',{freq:95+t.speed*90,end:90+t.speed*85,duration:.48,volume:nearest.gain*.09,type:'sine',pan:nearest.pan});
+   const event=t.id+':'+t.phase+':'+t.doors;
+   if(this.metroDoorEvent!==event){
+    this.metroDoorEvent=event;
+    if(t.phase==='dwelling'&&t.doors&&this.due('metro-doors',4)){
+     this.voice('ambient',{freq:660,end:880,duration:.24,volume:nearest.gain*.08,type:'sine',pan:nearest.pan});
+    }
+   }
+  }else this.metroDoorEvent=null;
+ }
  if(scene==='world'&&input.aircraft){
   const nearest=nearestAudible(input.pos,input.aircraft,input.yaw,160,1)[0];
   if(nearest&&this.due('aircraft-engine',.55)){

@@ -17,7 +17,7 @@ V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữ
 
 | Phiên bản | Trạng thái |
 |---|---|
-| V4.5.0 — Elevated Metro System | Chưa triển khai |
+| V4.5.0 — Elevated Metro System | Có source M1, nghiệm thu một phần |
 | V4.6.0 — Underground Metro & Multilevel World | Chưa triển khai |
 | V4.7.0 — Unified Public Transportation | Chưa triển khai |
 | V4.8.0 — Real Economy & Supply Chain | Chưa triển khai |
@@ -49,11 +49,10 @@ V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữ
 | V4.19.0 — Dynamic Nature, Weather & World Events | Chưa triển khai |
 | V5.0.0 — Open World Life Simulation | Chưa triển khai |
 
-M7 có 4/4 mốc có mã nguồn và 0/4 mốc nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai mỗi milestone.
+M7 có 4/4 mốc có mã nguồn và 0/4 mốc nghiệm thu đầy đủ. M8 có 1/4 mốc có source, 0/4 nghiệm thu đầy đủ. M9–M11 có 0/4 triển khai. Còn 15 mốc chính sau V4.5.0. Tiến độ nghiệm thu đầy đủ chưa đạt 25%.
 
-## Kế tiếp — V4.5.0 — Elevated Metro System
+## Kế tiếp — V4.6.0 — Underground Metro & Multilevel World
 
-- Dùng quỹ đất trung chuyển ALX để xây tuyến trên cao giữa sân bay, trung tâm và khu dân cư. Khai báo cao độ ray, cầu cạn, nhà ga và depot cùng lối tiếp cận từ đường phố.
-- Đoàn tàu có ID, lịch khởi hành, dừng theo ga, quay đầu và về depot. Điều phối block ray và thử hai tàu yêu cầu cùng đoạn.
-- Người chơi và NPC đến đúng ga, mua vé, lên/xuống, tiếp tục hành trình. Giữ vé và hành trình khi reload; kết nối cùng bản đồ và góc nhìn top-down.
-- Nghiệm thu giao cắt khác tầng với giao thông mặt đất, tài nguyên trên Mobile và hồi quy đường bộ, biển, hàng không. Để Metro ngầm cho V4.6.0 và tích hợp vé chuyển phương thức cho V4.7.0.
+Kế thừa registry, ray, vé và hành trình M1 để thêm tuyến ngầm, đường hầm, nhà ga ngầm và chuyển tầng. Liên kết graph mặt đất–sảnh–platform, camera cắt lớp, va chạm cao độ và streaming nội thất. Giữ vé, trainId, block và vị trí khi save/reload. Kiểm hành trình xuống ga và chuyển sang tuyến trên cao.
+
+Liên thông Metro, bus và phà toàn diện thuộc V4.7.0 — Unified Public Transportation.

@@ -1,3 +1,4 @@
+import {metroReport} from './metro.js';
 import {aviationReport} from "./aviation.js";
 import {maritimeReport} from './maritime.js';
 import {tide,waterMode,flag} from './coastal-water.js';
@@ -10,7 +11,7 @@ import {districtAt,routeCacheSize} from './world.js';
 export function worldReport(state,renderer,frames){
  const m=renderer.metrics||{};
  return {
-  version:'4.4.1', aviation:aviationReport(state.aviation)??null, seed:WORLD.seed,position:{...state.pos},district:districtAt(state.pos.x,state.pos.z)?.name??null,
+  version:'4.5.0',metro:metroReport(state.metro), aviation:aviationReport(state.aviation)??null, seed:WORLD.seed,position:{...state.pos},district:districtAt(state.pos.x,state.pos.z)?.name??null,
   world:{span:WORLD.span,regionalDistricts:regionalDistricts.length,regionalRoads:regionalRoads.length,regionalSites:regionalSites.length},
   performance:{viewMode:m.viewMode??'3d',fps:frames.fps,cpuMs:frames.ms,p95FrameMs:frames.p95,drawCalls:m.drawCalls??null,triangles:m.triangles??null,textures:m.textures??null},
   chunks:{total:(CORE_SIZE/32)**2+regionalChunkCount,visible:m.viewMode==='atlas'?null:m.visible??null,ready:m.viewMode==='atlas'?null:m.streamReady??null,builtThisFrame:m.viewMode==='atlas'?0:m.chunkBuilds??null,prepareMs:m.viewMode==='atlas'?null:m.prepareMs??null,cached:m.loaded??null,cacheCapacity:m.cacheLimit??null,queue:m.pending??null,prefetched:m.preloaded??null,released:m.releasedChunks??null},
