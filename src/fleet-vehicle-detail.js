@@ -1,4 +1,5 @@
-import {roundedShell,panel,detailBox,tube} from './fleet-shapes.js';
+import {roundedShell,panel,detailBox,tube,lampModule} from './fleet-shapes.js';
+import {lensPosition} from './vehicle-lights.js';
 import {vehicleDimensions} from './vehicle-design.js';
 
 const paint='paint',glass='glass',chrome='chrome',trim='trim',lamp='lamp';
@@ -52,8 +53,12 @@ export function drawTwoWheeler(mesh,id,color,lod,phase,steer,braking,night,light
     bar([.225,.378,-.22],[.225,.41,-.67],.066,.051,chrome,'#839099');
     if(roll)for(let i=0;i<4;i++)box(mesh,trim,0,.329+i*.038,.245,.329,.013,.041,'#3e4a52');
   }
-  box(mesh,lights&&night?'emissive':lamp,0,bike?.744:.738,bike?.599:.625,bike?.075:.238,bike?.042:.083,.033,lights?(night?'#fff0cc':'#d3e3ec'):'#353f44');
-  box(mesh,lights&&(braking||night)?'emissive':lamp,0,bike?.780:.717,bike?-.385:-.693,bike?.070:.226,bike?.035:.063,.039,lights?(braking?'#ff493b':night?'#e93429':'#9b2e32'):'#472930');
+  const [headX,headY,headZ]=lensPosition(id,1,0,police?'police':undefined);
+  const [tailX,tailY,tailZ]=lensPosition(id,-1,0);
+  lampModule(mesh,{x:headX,y:headY,z:headZ-.012,width:bike?.083:.247,height:bike?.053:.091,active:lights&&night,
+    color:lights?(night?'#fff0cc':'#b8cbd5'):'#353f44',lod});
+  lampModule(mesh,{x:tailX,y:tailY,z:tailZ+.012,width:bike?.076:.234,height:bike?.04:.070,active:lights&&(braking||night),
+    color:lights?(braking?'#ff493b':night?'#e93429':'#9b2e32'):'#472930',sign:-1,kind:'tail',lod});
 }
 
 export function drawTransitBus(mesh,v,color,lod,doorOpen) {
@@ -67,13 +72,16 @@ export function drawTransitBus(mesh,v,color,lod,doorOpen) {
   panel(mesh,glass,'#41647b',[-.643,windY,front+.020],[.641,windY,front+.020],[.579,roofY,front+.021],[-.579,roofY,front+.021]);
   panel(mesh,glass,'#334d61',[-.568,.92,back-.012],[.568,.92,back-.012],[.532,1.366,back-.019],[-.532,1.366,back-.019]);
   const stopDoorStart=d*.235, stopDoorEnd=d*.414;
+  const doors=[[stopDoorStart,stopDoorEnd],[-d*.115,d*.057]];
+  // Split the window bays at the door jambs, with a painted gap around each jamb.
+  const passengerBays=[[-.409,-.282],[-.268,-.133],[.075,.216]];
+  const driverBays=[[-.409,-.282],[-.268,-.137],[-.123,.005],[.019,.145],[.160,.285],[.302,.397]];
   for(const s of [-1,1]){
-    for(let i=0;i<6;i++){
-      const a=-d*.411+i*d*.137,b=a+d*.122;
-      if(s>0&&b>stopDoorStart)continue;
-      const side=s*x;
-      panel(mesh,glass,i===0?'#365567':window,[side,.92,a],[side,.92,b],[side,1.369,b],[side,1.369,a]);
-      if(near)panel(mesh,trim,'#222b35',[side,.91,a],[side,.921,a],[side,.921,b],[side,.91,b]);
+    const bays=s>0?passengerBays:driverBays;
+    for(const [a,b] of bays){
+      const side=s*x,start=a*d,end=b*d;
+      panel(mesh,glass,'#3a586c',[side,.94,start],[side,.94,end],[side,1.353,end],[side,1.353,start]);
+      if(near)panel(mesh,trim,'#202d36',[side,.915,start],[side,.915,end],[side,.928,end],[side,.928,start]);
     }
     box(mesh,trim,s*x,.434,0,.017,.067,d*.867,'#c0c9cb');
     box(mesh,trim,s*x,.446,-d*.16,.018,.028,d*.51,'#edf1ee');
@@ -87,13 +95,13 @@ export function drawTransitBus(mesh,v,color,lod,doorOpen) {
     }
   }
   // Two doors on the curb side. The boarding and alighting rows drive the open state.
-  for(const [a,b] of [[stopDoorStart,stopDoorEnd],[-d*.115,d*.057]]){
+  for(const [a,b] of doors){
     const side=x+.018, spread=(b-a)*.5, center=(a+b)/2;
     panel(mesh,trim,'#17282d',[side,.46,a],[side,.46,b],[side,1.38,b],[side,1.38,a]);
     const gap=doorOpen?spread*.77:.015;
     for(const s of [-1,1]){
       const inner=center+s*gap, outer=s>0?b-.014:a+.014;
-      panel(mesh,glass,'#466277',[side+.008,.495,inner],[side+.008,.495,outer],[side+.008,1.337,outer],[side+.008,1.337,inner]);
+      panel(mesh,glass,'#466277',[side+.012,.495,inner],[side+.012,.495,outer],[side+.012,1.337,outer],[side+.012,1.337,inner]);
       if(near)box(mesh,trim,side+.015,.607,(inner+outer)/2,.016,.036,Math.abs(outer-inner),'#d1b567');
     }
   }
@@ -125,7 +133,15 @@ export function drawTruck(mesh,v,color,lod) {
   box(mesh,trim,0,.446,front+.014,.76,.221,.043,'#263039');
   if(near)for(let j=0;j<4;j++)box(mesh,chrome,0,.47+j*.043,front+.042,.717,.008,.009,'#8997a1');
   for(const s of [-1,1]){
-    panel(mesh,glass,window,[s*.791,.958,d*.174],[s*.781,.966,d*.421],[s*.734,1.339,d*.390],[s*.761,1.38,d*.170]);
+    // Split the glazing at the widest part of the cab so each pane stays outside the paint.
+    const jambs=[[.172,.777,.94,1.398],[.37,.802,.949,1.392],[.423,.775,.951,1.339]];
+    const panes=[[.184,.786,.972,1.365],[.37,.811,.977,1.368],[.410,.790,.981,1.314]];
+    for(const [role,tint,stations] of [[trim,'#26343d',jambs],[glass,window,panes]]){
+      for(let i=1;i<stations.length;i++){
+        const [a,ax,ay,topA]=stations[i-1], [b,bx,by,topB]=stations[i];
+        panel(mesh,role,tint,[s*ax,ay,d*a],[s*bx,by,d*b],[s*bx,topB,d*b],[s*ax,topA,d*a]);
+      }
+    }
     box(mesh,trim,s*.797,.363,d*.155,.095,.061,.38,'#333f49');
     if(near){
       box(mesh,trim,s*.801,.873,d*.164,.022,.032,.12,'#252f35');
@@ -180,11 +196,15 @@ export function drawAmbulance(mesh,color,lod) {
   if(near)for(let i=0;i<3;i++)box(mesh,chrome,0,.512+i*.025,front+.025,w*.4,.005,.011,aluminum);
   for(const s of [-1,1]){
     const x=s*.680;
-    panel(mesh,glass,window,[x,.865,.048],[x,.866,d*.329],[s*.633,1.02,d*.336],[s*.631,1.296,d*.208],[x,1.311,.05]);
+    panel(mesh,glass,window,[x,.865,.048],[x,.866,d*.329],[x,1.02,d*.336],[x,1.296,d*.208],[x,1.311,.05]);
     panel(mesh,glass,window,[x,.951,-d*.417],[x,.951,-d*.169],[x,1.24,-d*.169],[x,1.24,-d*.417]);
     box(mesh,trim,x,.579,-.155,.015,.121,d*.835,'#b03642');
-    box(mesh,trim,x+s*.008,1.014,-d*.316,.017,.239,.055,'#ce3d49');
-    box(mesh,trim,x+s*.009,1.098,-d*.316,.017,.056,.239,'#ce3d49');
+    const mark=x+s*.013,center=-d*.316;
+    panel(mesh,trim,'#ce3d49',[mark,1.009,center-.025],[mark,1.009,center+.025],[mark,1.181,center+.025],[mark,1.181,center-.025]);
+    for(const side of [-1,1]){
+      const a=center+side*.025,b=center+side*.115;
+      panel(mesh,trim,'#ce3d49',[mark,1.069,a],[mark,1.069,b],[mark,1.121,b],[mark,1.121,a]);
+    }
     if(near){
       box(mesh,trim,x,.727,-d*.062,.014,.021,.118,'#46545d');
       box(mesh,chrome,x,.433,-d*.184,.014,.020,.88,'#a8b4b9');
@@ -203,7 +223,9 @@ export function drawFleetServiceKit(mesh,v,lod,time) {
   const near=lod<2,flash=Math.floor(time*4)%2===0;
   const kit=(x,y,z,ww,hh,depth,base,active,lit)=>{
     box(mesh,active?'emissive':lamp,x,y,z,ww,hh,depth,active?lit:base);
-    if(near)box(mesh,chrome,x,y+hh*.51,z,ww*.81,.008,depth*.68,active?lit:'#a4b8c2');
+    if(near)panel(mesh,chrome,active?lit:'#a4b8c2',
+    [x-ww*.405,y+hh*.53,z-depth*.30],[x+ww*.405,y+hh*.53,z-depth*.30],
+    [x+ww*.405,y+hh*.53,z+depth*.30],[x-ww*.405,y+hh*.53,z+depth*.30]);
   };
   if(kind==='tow'){
     box(mesh,trim,0,1.488,d*.29,.72,.036,.17,'#27343f');

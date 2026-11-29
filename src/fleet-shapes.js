@@ -15,9 +15,13 @@ export function roundedShell(mesh, stations, role, color, lod) {
   withSurface(mesh,role,()=>{
     for(let j=1;j<rings.length;j++)for(let k=0;k<rings[j].length;k++){
       const next=(k+1)%rings[j].length;
-      mesh.quad(rings[j-1][k],rings[j][k],rings[j][next],rings[j-1][next],col);
+      mesh.quad(rings[j-1][k],rings[j-1][next],rings[j][next],rings[j][k],col);
     }
-    for(const ring of [rings[0],rings.at(-1)])for(let i=1;i<ring.length-1;i++)mesh.tri(ring[0],ring[i],ring[i+1],col);
+    const rear=rings[0],front=rings.at(-1);
+    for(let i=1;i<front.length-1;i++){
+      mesh.tri(rear[0],rear[i+1],rear[i],col);
+      mesh.tri(front[0],front[i],front[i+1],col);
+    }
   });
 }
 
@@ -48,4 +52,36 @@ export function tube(mesh, start, end, r0, r1, role, color, lod) {
       if(i>=1&&i<count-1){mesh.tri(sample(start,r0,0),p,q,col);mesh.tri(sample(end,r1,0),s,t,col);}
     }
   });
+}
+
+// Nested contours use shared vertices at the seams. Each ring has its own
+// material and each optical face sits in front of the body and its bracket.
+export function lampModule(mesh, {x,y,z,width,height,sign=1,active=false,color,kind='head',lod=0}) {
+  const contour=(w,h,depth)=>{
+    const corners=lod===2?[[-1,-1],[1,-1],[1,1],[-1,1]]
+      :[[-.75,-1],[.75,-1],[1,-.57],[1,.57],[.75,1],[-.75,1],[-1,.57],[-1,-.57]];
+    return corners.map(([u,v])=>[x+u*w/2,y+v*h/2,z+sign*depth]);
+  };
+  const face=(role,tint,...p)=>panel(mesh,role,tint,...(sign<0?p.reverse():p));
+  const rim=contour(width,height,0), inset=contour(width*.85,height*.69,.012);
+  for(let i=0;i<rim.length;i++){
+    const j=(i+1)%rim.length;
+    face('trim','#19232b',rim[i],rim[j],inset[j],inset[i]);
+  }
+  face(active?'emissive':'lamp',color,...inset);
+  if(lod===2)return;
+  const railZ=z+sign*.013;
+  const railY=y-height*.185;
+  face('trim',kind==='tail'?'#592432':'#53636d',
+    [x-width*.365,railY,railZ],[x+width*.365,railY,railZ],
+    [x+width*.345,railY+height*.075,railZ],[x-width*.345,railY+height*.075,railZ]);
+  if(lod===0&&kind==='head'){
+    const y0=y+height*.062;
+    for(const u of [-.21,.21]){
+      const cx=x+width*u;
+      face(active?'emissive':'chrome',active?'#fff5d4':'#c5dce4',
+        [cx-width*.071,y0-height*.106,railZ],[cx+width*.071,y0-height*.106,railZ],
+        [cx+width*.056,y0+height*.102,railZ],[cx-width*.056,y0+height*.102,railZ]);
+    }
+  }
 }

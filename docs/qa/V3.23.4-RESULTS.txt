@@ -1,0 +1,26 @@
+FROM ZERO V3.23.4 — FLEET VISUAL FIDELITY
+
+Bản nền là V3.23.3. Danh mục có 23 mẫu và biến thể, gồm 15 mẫu
+sở hữu được, 2 phương tiện công cộng và 6 xe dịch vụ đô thị.
+
+Ngoại thất dùng chung giữa trong game và danh mục. Bộ đèn gồm
+viền vát và lens, với điểm sáng theo vị trí lắp và thân xe bị móp.
+Sửa mặt lốp, kính/cửa buýt, kính cabin xe tải và xe chữa cháy,
+mảng nhận diện xe cấp cứu và hình học thanh đèn ưu tiên. Tái
+tạo 27 GLB của bộ chín ô tô ở ba mức chi tiết.
+
+PASS So sánh với V3.23.3 xác nhận 23/23 xe có thay đổi hình học.
+PASS Build production với 1.009/1.009 hồi quy và 28/28 kiểm thử Three.js.
+PASS 229 tài nguyên khớp SHA-256 và được phục vụ qua HTTP.
+PASS 206 tệp trong src khớp từng byte với dist.
+PASS Kiểm tra material và ngân sách hình học ở ba mức chi tiết.
+PASS Đọc lại bản lưu V3.23.3 có Civic, sơn, nhiên liệu và số km.
+PASS Rà ảnh 23 mẫu trong 69 khung Studio, đêm và bề mặt ướt.
+     Sửa thêm kính cabin xe tải, cứu hỏa và cấp cứu sau khi rà.
+
+PASS Chromium trên bản production cục bộ, 23 mẫu ở 3 góc desktop
+     và 2 góc mobile mô phỏng 390 px/DPR 2. Thử cửa buýt, đèn
+     ưu tiên xe cấp cứu, WebGL 2 và Three.js trong cảnh xe chữa cháy.
+
+Các mẫu dùng lưới 3D gốc của dự án, ở mức bán hiện thực.
+Safari trên iPhone thật và triển khai Vercel còn chờ nghiệm thu.

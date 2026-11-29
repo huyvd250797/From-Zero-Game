@@ -69,3 +69,7 @@ V3.18.5 — Professional 3D Modeling Pipeline: supplemental offline authoring/ex
 - V3.23.1 — Realistic Character & Motion Engine is a supplemental source release. It adds refined character geometry, distance-driven gait and boarding presentation. Main roadmap progress remains 23/24. Followed by supplemental V3.23.2. Next main release is V4.0.0.
 
 - V3.23.2 — Realistic Vehicle Graphics Overhaul is a supplemental source release. It upgrades 23 fleet variants and rebuilds 27 collection GLBs. Main roadmap progress remains 23/24. Next main release is V4.0.0.
+
+- V3.23.3 — Vehicle Mesh and Lighting Rebuild is a supplemental release before V4.0.0. Main progress remains 23/24.
+
+- V3.23.4 — Fleet Visual Fidelity updates all 23 fleet variants and their shared mesh and lighting paths. Main progress remains 23/24. Next main release is V4.0.0.

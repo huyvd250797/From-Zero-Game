@@ -1,3 +1,4 @@
+import {authorFascia} from './vehicle-fascia.js';
 import {PREMIUM_SEDANS} from './premium-sedan-design.js';
 import {PREMIUM_SUVS} from './premium-suv-design.js';
 // Original, individually authored coachwork. Reference generations: City RS 2023,
@@ -38,69 +39,24 @@ export function authorCoachwork(m,id,w,d,lod,refined=false){const p=D[id],suvDes
  const roofs=roofRows.map(([z,width,y])=>{const [,bw,belt]=at(z),xb=w*bw*.43,xt=w*width*.46;return {z:z*d,y,xb,xt,base:belt+.012};});
  const top=(a,s)=>[s*a.xt,a.y,a.z],base=(a,s)=>[s*a.xb,a.base,a.z];
  for(let i=0;i<roofs.length-1;i++){const a=roofs[i],b=roofs[i+1],end=refined&&near?(i<(hi?4:2)||i>=roofs.length-1-(hi?4:2)):i===0||i===roofs.length-2;const crown=(r,t)=>[r.xt*t,r.y+.035*(1-t*t),r.z];const glazed=premium?((a.z+b.z)/2/d<premium.rearGlassEnd||(a.z+b.z)/2/d>premium.windshieldStart):end;const steps=refined&&near?(hi?12:6):near?4:2;for(let k=0;k<steps;k++){const u=-1+2*k/steps,v=-1+2*(k+1)/steps;const panoramic=near&&suvDesign?.roofStyle==='panoramic'&&!glazed&&Math.max(Math.abs(u),Math.abs(v))<=.68&&Math.min(a.y,b.y)>Math.max(...p.roof.map(r=>r[2]))-.08;quad(glazed||panoramic?'glass':'paint',crown(a,u),crown(b,u),crown(b,v),crown(a,v));}for(const side of [-1,1]){if(premium){const edge=(r,t)=>{const lo=base(r,side),up=top(r,side);return lo.map((v,k)=>v+(up[k]-v)*t);};const aZ=a.z/d,bZ=b.z/d;const cuts=[aZ,bZ,...[premium.pillar-.012,premium.pillar+.012,premium.quarter-.010,premium.quarter+.010].filter(z=>z>aZ&&z<bZ)].sort((u,v)=>u-v);const mix=z=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k]+(b[k]-a[k])*(z-aZ)/(bZ-aZ)]));for(let j=0;j<cuts.length-1;j++){const l=mix(cuts[j]),r=mix(cuts[j+1]),mid=(cuts[j]+cuts[j+1])/2,post=Math.abs(mid-premium.pillar)<.012||Math.abs(mid-premium.quarter)<.010;if(near){quad('paint',edge(l,0),edge(r,0),edge(r,.09),edge(l,.09));quad(post?'trim':'glass',edge(l,.09),edge(r,.09),edge(r,.91),edge(l,.91));quad('paint',edge(l,.91),edge(r,.91),edge(r,1),edge(l,1));}else quad(post?'trim':'glass',edge(l,0),edge(r,0),edge(r,1),edge(l,1));}}else quad('glass',base(a,side),base(b,side),top(b,side),top(a,side));if(near&&!premium){const z=a.z,zz=b.z;quad('trim',[side*(a.xb+.003),a.base+.01,z],[side*(b.xb+.003),b.base+.01,zz],[side*(b.xb+.003),b.base+.033,zz],[side*(a.xb+.003),a.base+.033,z]);if(refined&&near?(i===(hi?4:2)||i===(hi?8:4)||i===roofs.length-1-(hi?4:2)):(i===2||i===1||i===roofs.length-2))quad('trim',base(a,side),[side*(a.xb+.002),a.base,z+.028],[side*(a.xt+.002),a.y,z+.028],top(a,side));}}}
- // Facias sit on a curved wraparound surface matching the front/rear silhouettes.
- // For the updated SUVs, wrap each fascia vertex onto the actual curved shell cross-section.
- const shellHalfWidth=(z,y)=>{const ring=section(z).slice(4);let max=0;for(let i=0;i<ring.length-1;i++){const a=ring[i],b=ring[i+1];if(y<Math.min(a[1],b[1])-1e-6||y>Math.max(a[1],b[1])+1e-6)continue;const t=Math.abs(a[1]-b[1])<1e-6?1:(y-a[1])/(b[1]-a[1]);max=Math.max(max,a[0]+(b[0]-a[0])*t);}return max;};
- const fasciaPoint=([x,y],sign,layer)=>{
-  const xx=x*w;
-  for(let i=0;i<=24;i++){
-   const z=.5-i*.004;
-   if(shellHalfWidth(sign*z,y)>=Math.abs(xx)-.007)return [xx,y,sign*(d*z+.015+layer)];
-  }
-  return [xx,y,sign*(d*.471+.009+layer)];
- };
- const face=(role,pts,sign,layer=0)=>poly(role,pts.map(pt=>fasciaPoint(pt,sign,layer)));
- const mir=(role,pts,sign,layer=0)=>{for(const side of [-1,1])face(role,pts.map(([x,y])=>[x*side,y]),sign,layer);};
- const line=(role,pts,sign,th=.018,layer=.006)=>{for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i];face(role,[[a,b-th/2],[c,e-th/2],[c,e+th/2],[a,b+th/2]],sign,layer);}};
- if(p.grille.length)face('trim',p.grille,1);face('trim',p.lower,1);
- mir('head',p.head,1,.009);mir('tail',p.tail,-1,.009);
- // Front-end signatures and rear lighting deliberately differ at the same scale and paint colour.
- switch(p.style){
- case 'city': line('trim',[[-.44,.55],[-.17,.53],[.17,.53],[.44,.55]],1,.025);mir('chrome',[[.32,.37],[.46,.41],[.45,.28],[.34,.27]],1,.004);line('trim',[[-.36,.60],[.36,.60]],-1,.022);break;
- case 'civic':line('trim',[[-.40,.52],[.40,.52]],1,.018);mir('trim',[[.37,.36],[.45,.38],[.43,.24],[.38,.25]],1);mir('chrome',[[.23,.49],[.39,.51],[.40,.50],[.23,.475]],1,.016);mir('trim',[[.32,.475],[.42,.49],[.42,.47],[.35,.46]],-1,.014);break;
- case 'k3':for(const s of [-1,1]){line('head',[[s*.19,.49],[s*.30,.49],[s*.42,.535],[s*.45,.50]],1,.015,.016);line('chrome',[[s*.24,.50],[s*.36,.50]],1,.007,.020);}line('tail',[[-.42,.51],[.42,.51]],-1,.012,.016);break;
- case 'k5':for(const s of [-1,1])line('head',[[s*.19,.46],[s*.29,.47],[s*.36,.43],[s*.43,.51],[s*.46,.50]],1,.018,.022);line('tail',[[-.44,.48],[.44,.48]],-1,.018,.016);break;
- case 'vios':line('chrome',[[-.38,.49],[-.16,.43],[.16,.43],[.38,.49]],1,.012,.016);mir('trim',[[.32,.33],[.40,.37],[.40,.25],[.34,.24]],1);break;
- case 'fortuner':for(let i=0;i<4;i++)line('chrome',[[-.24+i*.012,.69-i*.06],[.24-i*.012,.69-i*.06]],1,.022,.010);mir('trim',[[.33,.61],[.46,.63],[.44,.35],[.36,.35]],1);line('chrome',[[-.39,.77],[.39,.77]],-1,.023);break;
- case 'vf6':case 'vf7':case 'vf8':{const h=p.style==='vf6'?.61:p.style==='vf7'?.65:.70,tip=p.style==='vf7'?.085:.065;for(const sign of [-1,1]){const y=sign===1?h:h+.06;const half=sign===1?suvDesign?.signature:suvDesign?.rearSignature;const points=half?[...half,...half.slice(0,-1).reverse().map(([x,y])=>[-x,y])]:[[-.46,y+.025],[-.13,y+.005],[0,y-tip],[.13,y+.005],[.46,y+.025]];line(sign===1?'head':'tail',points,sign,p.style==='vf7'?.014:.020,.018);}if(p.style==='vf6')mir('trim',[[.29,.54],[.46,.59],[.47,.36],[.34,.36]],1,.001);if(p.style==='vf7')mir('trim',[[.25,.61],[.46,.66],[.47,.36],[.37,.32]],1,.001);if(p.style==='vf8')mir('trim',[[.19,.62],[.47,.68],[.45,.47],[.24,.47]],1,.001);break;}}
- if(suvDesign){const bumper=p.style==='fortuner'?[[-.37,.35],[.37,.35],[.32,.23],[-.32,.23]]:p.style==='vf7'?[[-.40,.34],[-.30,.28],[.30,.28],[.40,.34],[.34,.23],[-.34,.23]]:p.style==='vf8'?[[-.34,.34],[.34,.34],[.30,.23],[-.30,.23]]:[[-.27,.33],[.27,.33],[.32,.24],[-.32,.24]];face('trim',bumper,-1,.006);if(near&&p.style==='fortuner')line('chrome',[[-.30,.29],[.30,.29]],-1,.013,.014);}
+ authorFascia(emit,p,w,d,at(.5),at(-.5),lod);
  if(near&&suvDesign){for(const side of [-1,1]){for(let i=0;i<zs.length-1;i++){const a=section(zs[i]),b=section(zs[i+1]),j=side<0?0:8,k=side<0?1:7;const edge=(r,t)=>r[j].map((v,n)=>v+(r[k][n]-v)*t+(n===0?side*.002:0));quad('trim',edge(a,0),edge(b,0),edge(b,.22),edge(a,.22));}}}
  if(near){for(const side of [-1,1]){ // body side shoulder, wheel arch moulding and handles
  const s=side;if(!premium)for(const z of [-.32,.32])for(let i=0;i<8;i++){const a=Math.PI*i/8,b=Math.PI*(i+1)/8;const f=(r,t)=>{const zz=z+r/d*Math.cos(t),[,width]=at(zz);return [s*w*width*.497,.28+r*Math.sin(t),zz*d]};quad(suv?'trim':'paint',f(.34,a),f(.34,b),f(.365,b),f(.365,a));}
  for(const z of [-.15,.09]){const [,width,belt]=at(z),x=s*w*width*(premium?.493:.481);quad('chrome',[x,belt-.08,z*d-.07],[x,belt-.08,z*d+.07],[x,belt-.06,z*d+.07],[x,belt-.06,z*d-.07]);}
  const mirrorZ=premium?Math.min(.16,premium.windshieldStart+.045):.17,z=mirrorZ*d,x=s*w*(premium?.412:.40),y=at(mirrorZ)[2]+(premium?.028:.09);const t=(u,v,k)=>[x+s*u*(premium?.78:1),y+v,z+k];quad('trim',t(0,0,-.04),t(.12,0,-.02),t(.12,.025,.04),t(0,.025,.03));const a=t(.10,.012,-.055),b=t(.23,.018,-.042),c=t(.24,.075,.015),e=t(.12,.082,.055),A=t(.10,.050,-.065),B=t(.23,.058,-.048);quad('paint',a,b,c,e);quad('paint',A,B,c,e);quad('trim',a,A,e,t(.10,.012,.04));quad('glass',a,b,B,A);
+ quad('trim',t(0,0,-.036),t(0,.030,-.035),A,a);
+ quad('trim',t(0,0,.030),t(.10,.012,.04),e,t(0,.035,.031));
  }if(hi){for(const side of [-1,1])for(const z of [-.17,.09]){const [,width,belt]=at(z),x=side*w*width*(premium?.496:.48);quad('trim',[x,belt-.02,z*d],[x,belt-.02,z*d+.008],[x,.24,z*d+.008],[x,.24,z*d]);}}}
- // Lamp lenses wrap into the front/rear fenders; visible also from the game overhead camera.
- for(const sign of [-1,1])for(const side of [-1,1]){const pts=sign===1?p.head:p.tail;const hiY=Math.max(...pts.map(q=>q[1])),loY=Math.min(...pts.map(q=>q[1]));const outer=Math.max(...pts.map(q=>q[0]));const q=at(sign*.44),x0=w*q[1]*.5;const edgeX=side*w*outer,z=suvDesign?fasciaPoint([side*outer,(hiY+loY)/2],sign,.009)[2]:sign*(d*.5+.015);const zz=sign*d*.435;const sideY=Math.min(q[2]-.008,hiY-.012);quad(sign===1?'head':'tail',[edgeX,loY+.01,z],[edgeX,hiY-.008,z],[side*(x0+.006),sideY,zz],[side*(x0+.008),sideY-Math.max(.035,(hiY-loY)*.56),zz]);}
- if(near){for(const sign of [-1,1]){const y=sign===1?.27:.26;mir('trim',[[.33,y+.025],[.44,y+.025],[.43,y-.025],[.35,y-.025]],sign,.006);}if(suv&&(!suvDesign||suvDesign.roofStyle==='rails')){for(const side of [-1,1]){const rr=roofs.slice(1,-1);for(let i=0;i<rr.length-1;i++){const a=rr[i],b=rr[i+1];quad('trim',[side*a.xt*.84,a.y+.044,a.z],[side*b.xt*.84,b.y+.044,b.z],[side*b.xt*.72,b.y+.044,b.z],[side*a.xt*.72,a.y+.044,a.z]);}}}}
+ if(near){if(suv&&(!suvDesign||suvDesign.roofStyle==='rails')){for(const side of [-1,1]){const rr=roofs.slice(1,-1);for(let i=0;i<rr.length-1;i++){const a=rr[i],b=rr[i+1];quad('trim',[side*a.xt*.84,a.y+.044,a.z],[side*b.xt*.84,b.y+.044,b.z],[side*b.xt*.72,b.y+.044,b.z],[side*a.xt*.72,a.y+.044,a.z]);}}}}
  if(refined&&near){
- // Model-specific fascia inserts, separate lens strips and dark gaps; no brand badge copied.
- const lines={city:3,civic:2,k3:4,k5:5,vios:6,fortuner:5,vf6:2,vf7:3,vf8:4}[p.style];
- const xmin=Math.min(...p.lower.map(a=>a[0])),xmax=Math.max(...p.lower.map(a=>a[0])),ymin=Math.min(...p.lower.map(a=>a[1])),ymax=Math.max(...p.lower.map(a=>a[1]));
- for(let i=1;i<=lines;i++){const y=ymin+(ymax-ymin)*i/(lines+1),span=(xmax-xmin)*((premium?.60:.65)+.10*i/lines)/2;line(premium?'trim':'chrome',[[-span,y],[span,y]],1,.007,.012);}
- for(const side of [-1,1]){const [hx,hy]=p.head.reduce((a,b)=>[a[0]+b[0]/p.head.length,a[1]+b[1]/p.head.length],[0,0]);const span=p.style==='vf6'?.035:p.style==='vf7'?.05:.075;line('chrome',[[side*(hx-span),hy+.009],[side*(hx+span),hy+.009]],1,.007,.016);
- const [tx,ty]=p.tail.reduce((a,b)=>[a[0]+b[0]/p.tail.length,a[1]+b[1]/p.tail.length],[0,0]);line('trim',[[side*(tx-.055),ty-.012],[side*(tx+.055),ty-.012]],-1,.006,.017);
+ for(const side of [-1,1]){
  // Character line on door shoulder, following the curved belt.
  const zz=[-.21,-.12,0,.12,.20];for(let j=0;j<zz.length-1;j++){const a=at(zz[j]),b=at(zz[j+1]),x=a[1]*w*.49,x2=b[1]*w*.49,dy=p.style==='civic'||p.style==='k5'?.055:.085;quad('trim',[side*x,a[2]-dy,a[0]*d],[side*x2,b[2]-dy,b[0]*d],[side*x2,b[2]-dy-.008,b[0]*d],[side*x,a[2]-dy-.008,a[0]*d]);}
  }
  if(hi&&(p.style==='city'||p.style==='civic'||p.style==='k5')){const z=-d*.445,top=at(-.445)[3]+(premium?.002:.03);quad('paint',[-w*.35,top,z-.09],[w*.35,top,z-.09],[w*.35,top+.025,z+.025],[-w*.35,top+.025,z+.025]);}
  }
  if(refined){
-  // Separate lower diffuser and lamp housings around each original sedan/SUV fascia.
-  for(const sign of [-1,1]){
-   const y=sign===-1?.215:.195,span=suv?.36:.32;
-   face('trim',[[-span,y+.055],[span,y+.055],[span*.86,y],[ -span*.86,y]],sign,.003);
-   if(near){
-    const light=sign===1?p.head:p.tail;
-    const surround=light.map(([x,y])=>[x+(x>.32?.008:-.010),y+(y>.5?.010:-.013)]);
-    mir('trim',surround,sign,.004);
-    const [x,y]=light.reduce((sum,v)=>[sum[0]+v[0]/light.length,sum[1]+v[1]/light.length],[0,0]);
-    for(const side of [-1,1])for(let k=0;k<(hi?3:1);k++){
-     const cx=side*(x+(k-(hi?1:0))*.039);
-     line(sign===1?'head':'tail',[[cx-side*.011,y+.009],[cx+side*.013,y+.012]],sign,.012,.025);
-    }
-   }
-  }
   if(near)for(const side of [-1,1]){
    // Wheel-arch return under the fender gives an actual lip visible from above.
    for(const center of [-.32,.32]){
@@ -114,15 +70,9 @@ export function authorCoachwork(m,id,w,d,lod,refined=false){const p=D[id],suvDes
      quad('trim',edge(a,0),edge(b,0),edge(b,1),edge(a,1));
     }
    }
-   // Dark lower glass border follows each windshield profile.
-   for(const i of [0,roofs.length-2]){
-    const a=roofs[i],b=roofs[i+1],z=i===0?.18:.73;
-    const corner=(u,t)=>[side*(a.xt+(b.xt-a.xt)*t)*u,a.y+(b.y-a.y)*t+.039+(1-u*u)*.034,a.z+(b.z-a.z)*t];
-    quad('trim',corner(.02,z),corner(.94,z),corner(.94,Math.min(1,z+.075)),corner(.02,Math.min(1,z+.075)));
-   }
+
   }
  }
- // License plate recesses, no fictional brand logo assets.
- for(const s of [-1,1])face('plate',[[-.11,.34],[.11,.34],[.11,.41],[-.11,.41]],s,.021);
+
 }
 export function coachworkColor(role,paint,night,braking,lights){if(role==='paint')return paint;if(role==='head')return rgb(lights?night?'#fff4bb':'#cadbe2':'#354047');if(role==='tail')return rgb(lights?braking?'#ff4737':night?'#ff3028':'#a63431':'#493033');return rgb(({glass:'#344f63',trim:'#20282c',chrome:'#b6c3c9',plate:'#e2e7de'})[role]||'#263138');}

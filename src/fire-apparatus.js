@@ -11,8 +11,6 @@ const trim = '#344047';
 export function drawFireApparatus(mesh, w, d, lod, beaconsActive, time) {
   const box = (role, ...args) => withSurface(mesh, role, () => mesh.box(...args));
   const nose = d * .49, rear = -d * .497;
-  const windscreen = rgb(78, 117, 140);
-  const darkGlass = rgb(48, 71, 85);
   roundedShell(mesh,[[d*.103,.725,.393,1.567,.089],[d*.16,.802,.366,1.615,.103],
     [d*.375,.809,.358,1.607,.090],[d*.464,.744,.366,1.540,.111],[nose,.691,.405,1.488,.093]],'paint',red,lod);
   roundedShell(mesh,[[d*.145,.748,1.565,1.615,.025],[d*.19,.779,1.573,1.629,.028],
@@ -31,7 +29,9 @@ export function drawFireApparatus(mesh, w, d, lod, beaconsActive, time) {
 
   for (const side of [-1,1]) {
     const edge = side*w*.491;
-    box('glass',side*w*.483,1.08,d*.30,.023,.42,d*.27,'#45677a');
+    const glassSide=side*.821;
+    panel(mesh,'glass','#45677a',[glassSide,1.08,d*.173],[glassSide,1.09,d*.374],[glassSide,1.12,d*.426],
+      [glassSide,1.446,d*.416],[glassSide,1.488,d*.372],[glassSide,1.49,d*.173]);
     box('trim',side*w*.51,.78,d*.34,.038,.028,.19,trim);
     box('chrome',side*w*.52,.35,d*.31,.15,.065,.53,metal);
     box('trim',edge,.66,-d*.15,.038,.80,d*.59,trim);
@@ -58,10 +58,6 @@ export function drawFireApparatus(mesh, w, d, lod, beaconsActive, time) {
       box('glass',side*w*.57,1.17,d*.37,.098,.11,.08,'#86a3b1');
       tube(mesh,[side*.397,1.105,nose+.036],[side*.111,1.232,nose+.046],.010,.007,'trim','#27373f',lod);
       tube(mesh,[side*.697,1.652,-d*.398],[side*.697,1.652,d*.081],.018,.018,'chrome',metal,lod);
-      const x = side*w*.51, z = d*.46;
-      mesh.quad([x,1.10,z-.18],[x,1.10,z-.27],[x,1.45,z-.57],[x,1.45,z-.46],windscreen);
-      mesh.quad([side*.07,1.13,nose+.015],[side*.65,1.13,nose+.015],
-        [side*.60,1.21,nose+.015],[side*.12,1.21,nose+.015],darkGlass);
     }
   }
   const rungs = lod === 2 ? 4 : 10;

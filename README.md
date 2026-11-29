@@ -1,3 +1,19 @@
+# From Zero V3.23.4 — Fleet Visual Fidelity
+
+Nâng cấp đồ họa cho cả 23 mẫu và biến thể. Cụm đèn có viền lắp và mặt lens riêng, bánh có mặt lốp liền với hông lốp, kính và các chi tiết trên xe dịch vụ được chỉnh theo thân. Mở **Phương tiện & giao thông → Danh mục xe 3D** để xem ở các chế độ Studio, Ban đêm và Bề mặt ướt.
+
+- [Kết quả kiểm thử V3.23.4](docs/qa/V3.23.4-RESULTS.txt)
+- [Cài, build và tái tạo GLB](docs/REALISTIC-VEHICLES-3232.md)
+- [Roadmap](ROADMAP.md)
+
+# From Zero V3.23.3 — Vehicle Mesh and Lighting Rebuild
+
+Bản sửa ngoại thất từ V3.23.2. Thiết kế lại cụm đèn, mặt ca-lăng và bệ biển số cho 9 ô tô trong bộ sưu tập, gồm Civic và VF 6. Tái tạo 27 GLB cùng lưới dự phòng theo ba mức chi tiết. Danh mục vẫn có 23 phương tiện và dùng canvas độ phân giải cao hơn.
+
+- [Kiểm thử V3.23.3](docs/qa/V3.23.3-RESULTS.txt)
+- [Cài, build hoặc tái tạo GLB](docs/REALISTIC-VEHICLES-3232.md)
+- [Roadmap](ROADMAP.md)
+
 # From Zero V3.23.2 — Realistic Vehicle Graphics Overhaul
 
 Phiên bản bổ sung trước V4.0.0. Nâng cấp ngoại thất 23 mẫu và biến thể phương tiện. Vào **Phương tiện & giao thông → Danh mục xe 3D** để xoay xe và xem ở chế độ studio, ban đêm hoặc bề mặt ướt.

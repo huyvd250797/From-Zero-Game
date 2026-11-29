@@ -1,3 +1,16 @@
+## V3.23.4 — Fleet Visual Fidelity
+
+- Dựng lại lens, viền và chi tiết quang học cho toàn bộ đội xe. Đồng bộ vị trí ánh sáng với cụm đèn, kể cả khi thân bị móp.
+- Tái tạo 27 GLB từ chín mẫu ô tô ở ba mức chi tiết. Cập nhật lưới dự phòng và vật liệu trong danh mục xe 3D.
+- Sửa mặt lốp, kính buýt và xe tải, khoang cửa buýt, mảng nhận diện xe cấp cứu và thanh đèn ưu tiên. Làm mượt pháp tuyến trên bề mặt cong và giữ cạnh tại ranh giới vật liệu.
+
+## V3.23.3 — Vehicle Mesh and Lighting Rebuild
+
+- Dựng cụm đèn viền vát trên mặt lắp độc lập và bỏ các dải chồng lên lens. Tách dải LED, đèn chính, hốc gió, viền và bệ biển số.
+- Sửa tọa độ biển số trong game, điều chỉnh chân gương và bỏ dải nổi gây nhiễu ở chân kính.
+- Tăng độ phân giải hình xem trước theo thiết bị. Ẩn các nút điều khiển dành riêng cho bus và xe ưu tiên khi xem ô tô dân dụng.
+- Tái tạo bộ GLB và lưới dự phòng, giữ định dạng save.
+
 ## V3.23.2 — Realistic Vehicle Graphics Overhaul
 
 - Nâng cấp thân xe, kính, vành, lốp và đèn ngoài cho 23 mẫu/biến thể, từ xe đạp tới xe buýt và xe dịch vụ.

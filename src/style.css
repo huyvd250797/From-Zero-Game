@@ -172,3 +172,5 @@ body.cockpit-active #labels{visibility:hidden;pointer-events:none} .cabin-previe
 .fleet-gallery-switches{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .fleet-gallery-switches label:not([hidden]){display:inline-flex;align-items:center;gap:5px}
 .fleet-gallery-footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+
+.fleet-gallery-switches label[hidden]{display:none!important}

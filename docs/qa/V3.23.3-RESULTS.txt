@@ -1,0 +1,22 @@
+FROM ZERO V3.23.3 — VEHICLE MESH AND LIGHTING REBUILD
+
+Bản nền: ZIP V3.23.2 do Boss gửi. Hai ảnh đối chiếu là Civic và VF 6.
+Lỗi: đèn, viền và chi tiết cản được dán thành các tam giác cắt qua vỏ
+cong khi chúng có độ sâu tính riêng cho từng đỉnh. Canvas cố định làm
+khuyết rìa hiện rõ hơn trên màn hình mật độ điểm ảnh cao.
+
+Giải pháp: cụm mặt lắp với độ sâu xác định, bezel hình học tách khỏi
+lens, dải LED có mặt nối, bệ biển số riêng, bỏ các dải mặt cắt cũ.
+Kiểm tra 9 bộ hình học ở 3 LOD trên cả GLB và lưới dự phòng.
+Tại showroom, độ phân giải bám theo chiều rộng hiển thị và DPR tối
+đa 2,5. Tùy chọn riêng bus và xe ưu tiên được ẩn theo biến thể.
+Bản lưu V3.23.2 tương thích trực tiếp.
+
+PASS Build production, 1.006/1.006 hồi quy, 28/28 kiểm thử Three.js.
+PASS 229 tài nguyên kiểm tra SHA-256 và HTTP.
+PASS Chromium source: 23 biến thể, đèn ưu tiên, cửa bus và chế độ đêm.
+PASS Chromium production: 23 biến thể, đầu và đuôi Civic/VF 6 tại
+     hai góc xoay 327° và 145° trên khung mobile. Đã xem ảnh kết quả.
+PASS Canvas mobile có mật độ điểm ảnh cao hơn và nút riêng được ẩn đúng.
+PASS 206 tệp source assets khớp từng byte với dist.
+Nghiệm thu Safari trên iPhone thật và Vercel còn mở. Mô hình gốc bán hiện thực.
