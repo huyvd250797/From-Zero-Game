@@ -1,0 +1,130 @@
+FROM ZERO V4.4.1 — CAMERA & WORLD RENDERING PERFORMANCE
+Ngày kiểm thử 29/11/2026. Node.js v24.22.3, Linux x64.
+Baseline ZIP CRC hợp lệ, SHA-256 048128c86e9bab0bfa00c850053fe8748ca234cd633398db01f935937394b909.
+Master Data trùng 61 tệp với ZIP đính kèm.
+Source đối chiếu production dist trùng 227 tệp src.
+
+| Hạng mục | Kết quả | Bằng chứng |
+|---|---|---|
+| Camera giữ neo, chống đổi chế độ liên tục | PASS | world-view-streaming.test.mjs và Chromium CDP hai ngón |
+| Atlas và quay lại 3D qua hai chu kỳ | PASS | Chromium production PWA, ảnh runtime |
+| Giới hạn tạo chunk và cache | PASS | Kiểm scheduler qua nhảy camera, LOD và loại bỏ cache |
+| Hiển thị đồ họa ban đêm | PASS trong cảnh thử | Runtime PWA với viewport mobile, đèn xe/đường và HUD xuất hiện |
+| Save cũ và rollback | PASS trong fixture | 24 trạng thái thật, giữ nguyên vé, tiền, hành lý và phà đang chạy |
+| Nhiệt, pin, buổi chơi 60 phút, FPS trên iPhone thật | Chưa nghiệm thu | Không có iPhone/GPU thực trong môi trường kiểm thử |
+| Triển khai Vercel | Chưa triển khai | Kiểm thử production chạy cục bộ |
+
+Quy trình cuối
+- npm ci theo lockfile. npm run build thoát 0, gồm full unit regression, integration Three.js r180 và integrity.
+- npm run verify:release, npm run smoke:http, npm run build:native-preview hoàn tất. Native Preview là một gate riêng.
+- Một fixture viewport kiểm trực tiếp cú pháp của trình xử lý pinch cũ. Fixture được cập nhật để vẫn kiểm viewport/browser guard và xác nhận handler pinch mới nhận tâm cử chỉ. Kiểm toán học giữ neo và thử cử chỉ thật qua CDP được chạy thêm.
+- Chromium chạy production startup, đọc save, atlas, pinch trên viewport Mobile, cuộn con trỏ trên Desktop, HUD, về 3D, service worker active. Không ghi nhận exception hoặc shader error trong lượt thử. Native Preview kiểm riêng.
+
+Phép đo tham khảo
+Chromium headless, ANGLE/SwiftShader, màn hình mô phỏng 390×780 CSS px, DPR 2. Một lần đo cho mỗi production build. Fixture cùng tiền, giờ 20:00, vị trí tạo game. Đo khoảng cách giữa callback requestAnimationFrame trong khoảng 4,5 giây từ nút Toàn cảnh. Gồm giai đoạn chuyển camera. Không chụp ảnh trong cửa sổ lấy mẫu.
+- V4.4.0: {"samples": 36, "p50": 50, "p95": 883.2999999999993, "worst": 1499.8999999999996, "over100": 3}
+- V4.4.1: {"samples": 264, "p50": 16.69999999999709, "p95": 16.799999999999272, "worst": 60.399999999999636, "over100": 0}
+- Đơn vị p50/p95/worst là ms. over100 là số mẫu vượt 100 ms. Số mẫu có thể khác vì độ trễ trình duyệt và thời điểm hoàn thành yêu cầu từ CDP.
+- Không dùng kết quả bộ dựng phần mềm để khẳng định FPS hoặc độ trễ điều khiển trên thiết bị thật. Cùng một chunk có thể vẫn gây trễ xây geometry tùy dung lượng và thiết bị. P0 nghiệm thu vật lý thiết bị thật còn mở.
+
+Chi tiết release
+[BUILD PASS] Release branding
+[BUILD PASS] JavaScript syntax
+[BUILD PASS] Professional vehicle assets
+[BUILD PASS] Three.js dependency and module inventory (17 files)
+ℹ tests 1040
+ℹ pass 1040
+ℹ fail 0
+ℹ skipped 0
+[BUILD PASS] Unit regression tests
+ℹ tests 28
+ℹ pass 28
+ℹ fail 0
+ℹ skipped 0
+[BUILD PASS] Three.js runtime integration
+[BUILD PASS] Copied Three.js module graph
+From Zero v4.4.1 → dist/ · 250 files · 17 Three.js files · THREE.JS PRODUCTION
+[BUILD PASS] Release integrity
+BUILD_EXIT=0
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.4.1 verify:release
+> node scripts/verify-release.mjs
+
+PASS: 250 assets; exact SHA-256, HTML references and versioned paths.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.4.1 smoke:http
+> node scripts/smoke-http.mjs
+
+HTTP integrity PASS: 250 resources
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.4.1 build:native-preview
+> node scripts/build.mjs --native-preview
+
+[BUILD PASS] Release branding
+
+[BUILD] JavaScript syntax
+JavaScript syntax check passed
+[BUILD PASS] JavaScript syntax
+
+[BUILD] Professional vehicle assets
+Professional vehicle catalog verified: 0 / 9 installed (fallbacks retained).
+[BUILD PASS] Professional vehicle assets
+From Zero v4.4.1 → dist-native-preview/ · 233 files · 0 Three.js files · NATIVE PREVIEW ONLY (no production PWA)
+
+[BUILD] Release integrity
+PASS: 233 assets; exact SHA-256, HTML references and versioned paths.
+[BUILD PASS] Release integrity
+
+Baseline chromium
+Overview frame sample {"samples":36,"p50":50,"p95":883.2999999999993,"worst":1499.8999999999996,"over100":3}
+PASS PWA active
+PASS startup and rendering baseline
+run-qa441.sh: line 24: .2: command not found
+
+Production chromium
+Overview frame sample {"samples":264,"p50":16.69999999999709,"p95":16.799999999999272,"worst":60.399999999999636,"over100":0}
+PASS mobile touch, two atlas transitions, return to 3D and HUD
+PASS PWA active
+PASS startup and rendering dist
+
+Native chromium
+Overview frame sample {"samples":268,"p50":16.69999999999891,"p95":16.799999999999272,"worst":50,"over100":0}
+PASS mobile touch, two atlas transitions, return to 3D and HUD
+PASS startup and rendering native
+
+Desktop chromium
+Overview frame sample {"samples":248,"p50":16.700000000000728,"p95":33.29999999999927,"worst":150,"over100":1}
+PASS desktop wheel, two atlas transitions, return to 3D and HUD
+PASS PWA active
+PASS startup and rendering desktop
+
+Save fixtures
+PASS new life before use V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/1/terminal V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/2/terminal V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/3/terminal V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/4/terminal V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/3/wait V4.4.0 → V4.4.1 → V4.4.0
+PASS service/3/wait V4.4.0 → V4.4.1 → V4.4.0
+PASS boarding/3/boarding V4.4.0 → V4.4.1 → V4.4.0
+PASS boarding/2/boarding V4.4.0 → V4.4.1 → V4.4.0
+PASS boarding/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS taxiOut/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS takeoff/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS climb/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS offworld/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS hold/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS approach/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS landing/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS taxiIn/0/aboard V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/1/exit V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/2/exit V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/3/exit V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/4/exit V4.4.0 → V4.4.1 → V4.4.0
+PASS parked/0/end V4.4.0 → V4.4.1 → V4.4.0
+PASS ticket and passenger on ferry V4.4.0 → V4.4.1 → V4.4.0
+Checked fixtures 24

@@ -1,3 +1,4 @@
+import {passengerPose} from './aviation.js';
 import {aboardVessel} from './maritime.js';
 import {pierHeight} from './maritime-chart.js';
 import {immersion,tide} from './coastal-water.js';
@@ -50,6 +51,13 @@ export class CharacterScene{constructor(scene){this.scene=scene;this.actors=new 
   }
   rig.root.position.y=(crossing&&crossing!=='aboard'&&crossing!=='boatMooring'?pierHeight(point.x,point.z)??tide(state.minutes)+deck:tide(state.minutes)+deck)+.08;
  }
+ const flying=id==='player'?passengerPose(state,renderer.airFraction??0):null;
+ if(flying){
+  const seated=state.aviation.journey.stage==='aboard';
+  rig.root.visible=!seated;
+  if(!seated){rig.root.position.set(flying.x,flying.y+.04,flying.z);rig.root.rotation.y=flying.yaw;rig.player.play('walk',.2);rig.player.update(dt);}
+  return;
+ }
  const wet=aboard||npcFrame?.vehicleId?0:immersion(point,state.minutes);
  rig.root.rotation.x=0;
  if(wet>.54){
@@ -65,6 +73,7 @@ export class CharacterScene{constructor(scene){this.scene=scene;this.actors=new 
   return;
  }
  if(wet)rig.root.position.y-=wet*.23;
+ if(Number.isFinite(npcFrame?.airLevel))rig.root.position.y=npcFrame.airLevel+.04;
  if(descriptor?.distanceGait){applyAvatarMotion(rig,descriptor,age);return;}rig.player.play(mode,.18);if(npcFrame){rig.player.current?.setEffectiveTimeScale(npcFrame.active?(mode==='walk'?npcFrame.walkRate:mode==='ride'?(npcFrame.vehicleId==='VEH_MOTO'?0:1):1):0);rig.player.update(npcFrame.active?dt:0);if(npcFrame.umbrella&&!npcFrame.vehicleId){rig.bones.find(b=>b.name==='armR')?.rotation.set(-.24,0,0);rig.bones.find(b=>b.name==='forearmR')?.rotation.set(-1.45,0,0);}}else{rig.player.current?.setEffectiveTimeScale(mode==='ride'?(activeVehicle(state)?.id==='VEH_MOTO'?0:Math.min(2.5,Math.max(0,(motion.vehicle?.speed||0)/6))):1);rig.player.update(dt);}};
  if(!renderer.cockpitActive&&(motion.boarding||(!activeVehicle(state)||activeVehicle(state)?.id==='VEH_MOTO')&&!state.transitVisual))update('player',state.pos,avatarOf(state),calendar(state).age,chooseCharacterLOD(renderer.quality,renderer.camera.zoom,renderer.unit,this.actors.get('player')?.low),motion.yaw,(state.riding||activeVehicle(state)?.id==='VEH_MOTO')?'ride':MODES.includes(motion.mode)?motion.mode:'idle',null,motion);
  for(const n of renderer.npcFrame||npcWorld(state.minutes,state)){if(n.inside||renderer.mobileBudget&&n.ambient&&!n.coastal)continue;if(!n.characterMotion?.boarding&&n.vehicleId&&(n.busPassenger||isCabinVehicle(n.vehicleId)||!renderer.mobilityActors?.has(n.id)))continue;const p=renderer.project(n.pos.x,pedestrianHeight(n.pos.x,n.pos.z)+1,n.pos.z);if(p.x< -25||p.x>renderer.width+25||p.y< -25||p.y>renderer.height+25)continue;update(n.id,n.pos,npcAvatar(n.npc,npcWardrobe(n)),n.ambient?n.npc.age:npcAge(n.npc,state.minutes),chooseCharacterLOD(renderer.quality,renderer.camera.zoom,renderer.unit,this.actors.get(n.id)?.low),n.yaw,n.mode||(n.moving?'walk':'idle'),n.mode?n:null,n.characterMotion);}

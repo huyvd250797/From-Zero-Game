@@ -9,7 +9,9 @@
 | V4.1.0 — Massive World Expansion | Có mã nguồn, nghiệm thu một phần |
 | V4.2.0 — Ocean & Coastal Life | Có mã nguồn, nghiệm thu một phần |
 | V4.3.0 — Seaport & Maritime Logistics | Có mã nguồn, nghiệm thu một phần |
-| V4.4.0 — International Airport & Aviation | Chưa triển khai |
+| V4.4.0 — International Airport & Aviation | Có mã nguồn, nghiệm thu một phần |
+
+V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữa V4.4.0 và V4.5.0. Tiến độ 20 mốc vẫn tính theo bảng roadmap.
 
 ## M8 — Advanced Mass Transit & Economy
 
@@ -47,11 +49,11 @@
 | V4.19.0 — Dynamic Nature, Weather & World Events | Chưa triển khai |
 | V5.0.0 — Open World Life Simulation | Chưa triển khai |
 
-M7 có 3/4 mốc đã có mã nguồn và 0/4 mốc đã nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai mỗi milestone.
+M7 có 4/4 mốc có mã nguồn và 0/4 mốc nghiệm thu đầy đủ. M8–M11 có 0/4 mốc triển khai mỗi milestone.
 
-## Kế tiếp — V4.4.0 — International Airport & Aviation
+## Kế tiếp — V4.5.0 — Elevated Metro System
 
-- Dùng quỹ đất sân bay V4.1.0. Xây nhà ga quốc tế, đường băng, đường lăn, sân đỗ, gate và kết nối đường bộ. Tách phạm vi từng cao độ cho AI taxiway và phương tiện dịch vụ mặt đất.
-- Chuyến bay có số hiệu, sân bay đi/đến, lịch, chỗ đỗ, quy trình boarding, taxi, cất cánh và hạ cánh. Chia sẻ kiến trúc đặt chỗ, hành trình thật và trạng thái tách khỏi renderer đã dùng trong vận tải biển.
-- Người chơi và NPC đi tới nhà ga, mua/kiểm tra vé, vào gate đúng chuyến, lên máy bay, xuống tại điểm đích. Giữ vé, ghế và hành trình khi reload. Tích hợp hàng hóa hàng không, xe dịch vụ và nghề sân bay theo lát cắt hoàn chỉnh.
-- Nghiệm thu đường lăn bị chiếm, gate đổi, thời tiết làm trễ chuyến, lưu khi đang boarding và bay, tải vùng trên PC/Mobile và full regression. Giữ định hướng camera top-down.
+- Dùng quỹ đất trung chuyển ALX để xây tuyến trên cao giữa sân bay, trung tâm và khu dân cư. Khai báo cao độ ray, cầu cạn, nhà ga và depot cùng lối tiếp cận từ đường phố.
+- Đoàn tàu có ID, lịch khởi hành, dừng theo ga, quay đầu và về depot. Điều phối block ray và thử hai tàu yêu cầu cùng đoạn.
+- Người chơi và NPC đến đúng ga, mua vé, lên/xuống, tiếp tục hành trình. Giữ vé và hành trình khi reload; kết nối cùng bản đồ và góc nhìn top-down.
+- Nghiệm thu giao cắt khác tầng với giao thông mặt đất, tài nguyên trên Mobile và hồi quy đường bộ, biển, hàng không. Để Metro ngầm cho V4.6.0 và tích hợp vé chuyển phương thức cho V4.7.0.

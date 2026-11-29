@@ -1,3 +1,4 @@
+import {insideAirport} from "./airport-layout.js";
 import {BEACHES} from './coastal-water.js';
 import {naturalTree} from './coastal-nature.js';
 import {WORLD,CORE_SIZE,coastline,inCore,coordinateNoise,terrainHeight,terrainMaterial,roadRows,roadHeight,regionalRoadAt,regionalSiteRows,regionalSites,portals,pedestrianPortals,pedestrianHeight} from './regional-world.js';
@@ -27,7 +28,7 @@ function chunks(size){
 }
 export const regionalChunkCount=((WORLD.span/32)**2-(CORE_SIZE/32)**2);
 export function regionalChunksAround(camera,width,height,unit){
- const size=camera.zoom<.45?96:32;
+ const size=camera.zoom<.76?96:32;
  const radius=Math.min(WORLD.span,Math.hypot(width,height)/Math.max(1,unit)*.90+96);
  const rows=chunks(size),out=[];
  for(let z=Math.max(WORLD.min,Math.floor((camera.z-radius)/size)*size);z<Math.min(WORLD.max,camera.z+radius+size);z+=size)
@@ -165,6 +166,7 @@ export function drawRegionalChunk(m,c,low,{streetTrees=null,ocean=false}={}){
  for(let j=0;j<(low?5:15);j++){
   const x=c.x+3+coordinateNoise(c.x+j,c.z,31)*26,z=c.z+3+coordinateNoise(c.x,c.z+j,37)*26;
   const key=terrainMaterial(x,z),y=terrainHeight(x,z);
+  if(insideAirport(x,z))continue;
   if(!['forest','grass','field','earth','sand'].includes(key)||y<.65||regionalRoadAt(x,z,2.5)||
      regionalSiteRows(x,z).some(p=>Math.hypot(p.x-x,p.z-z)<8))continue;
   const type=x>coastline(z)-39?3:low?4+Math.floor(coordinateNoise(c.x,c.z,92)*4):4+j%4;

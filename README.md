@@ -1,3 +1,26 @@
+# From Zero V4.4.1 — Camera & World Rendering Performance
+
+Trong màn chơi, chụm hai ngón tay hoặc cuộn chuột để đổi zoom quanh điểm đang nhìn. Nút **Toàn cảnh** mở chế độ atlas vùng An Lạc. Nút **Về bản thân** đưa camera trở lại cảnh 3D. Atlas hiển thị địa hình, luồng đường bộ và đường thủy, ALX, tàu/máy bay có vị trí trong bản đồ và chỉ dẫn đường đang bật.
+
+- Chạy `npm ci`, `npm run dev` với Node.js 20 trở lên.
+- Production trên Vercel dùng `npm run build`, output `dist`, rồi kiểm tra bằng `npm run verify:release` và `npm run smoke:http`.
+- Bản lưu V4.4.0 dùng trực tiếp. Khi triển khai hoặc rollback, giữ nguyên origin và khóa lưu PWA. Xuất bản lưu trước khi đổi phiên bản.
+- [Kiến trúc camera, giới hạn tài nguyên và nghiệm thu](docs/CAMERA-WORLD-RENDERING-441.md)
+- [Báo cáo phát hành 16 mục](docs/RELEASE-V4.4.1.md)
+- [Kết quả release gate](docs/qa/V4.4.1-RESULTS.txt)
+- [Roadmap chính thức và mốc tiếp theo](docs/ROADMAP-V5.md)
+
+# From Zero V4.4.0 — International Airport & Aviation
+
+Sân bay hư cấu An Lạc (ALX) dùng nhà ga Hoa Sen, bốn tầng và đội bay hữu hạn. Mở **World Map**, tìm **Sân bay quốc tế An Lạc**, chọn **Đi đến địa điểm**. Tại cổng, dùng **Tương tác [E]**, mua vé khứ hồi Hải Minh và làm thủ tục. Người đi tự đi qua nhà ga đến gate; có thể xem tiến độ bằng **Tương tác** và dùng tốc độ thời gian hiện có để tiếp tục chuyến.
+
+- Node.js 20 trở lên. Chạy `npm ci`, `npm run dev` và mở địa chỉ được in ra.
+- Chạy `npm run build`, `npm run verify:release` và `npm run smoke:http`. Production dùng Three.js r180. Native Preview là chế độ kiểm tra riêng.
+- Vercel dùng root `From-Zero`, build `npm run build`, output `dist`. Xuất save từ menu trước nâng cấp. Khi rollback, dùng V4.3.0 cùng bản lưu đã xuất trước nâng cấp.
+- [Tài liệu kiến trúc, phạm vi và kiểm thử](docs/AVIATION-440.md)
+- [Kết quả release gate](docs/qa/V4.4.0-RESULTS.txt)
+- [Roadmap chính thức](docs/ROADMAP-V5.md)
+
 # From Zero V4.3.0 — Seaport & Maritime Logistics
 
 Bản phát triển V4.3.0 theo hai hành trình ưu tiên. Cảng An Lạc vận hành tàu hàng, cẩu, container, xe và kho. Phà An Hải đi hai chiều giữa đất liền và đảo Bình Minh. Tàu cá và ca nô cá nhân chạy trên cùng hệ thống mặt nước.

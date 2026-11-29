@@ -1,0 +1,28 @@
+FROM ZERO V4.4.0 — INTERNATIONAL AIRPORT & AVIATION
+QA ngày 29/11/2026, Linux, Node 24.22.3, Chromium headless ANGLE/SwiftShader
+
+Baseline V4.3.0 từ ZIP đính kèm
+- CRC hợp lệ. SHA-256 d1e618e1ba4f0572b72ad067ca8d483e534d1e5c157e570da7efbb53b34ee64e
+- npm ci và npm run build thoát 0, pipeline kiểm syntax, Three.js 0.180.0, full regression và integrity. Build 245 tài nguyên.
+- Mô-đun hàng hải trong baseline thực hiện phà và container. Chức năng nghề/cứu hộ đa hệ thống chưa đầy đủ theo tài liệu baseline.
+
+Tính năng V4.4.0
+- node --test tests/aviation-440.test.mjs xác minh 4 trường hợp: mua/hoàn đúng một lần, bảo toàn 4 tầng và hành lý qua lưu/tải, quyền runway độc quyền và ULD, điểm cuối các pha và cao độ.
+- 28 fixture V4.3.0 được chấp nhận và giữ dữ liệu, gồm phà đang đi và cẩu đang làm việc. 143 địa điểm vùng và 212 đường giữ nguyên. Kiểm tra đường đi bộ và ô tô đến (141,708) từ điểm xuất phát.
+- node scripts/simulate-aviation.mjs chạy 30 và 365 ngày. 365 ngày ghi 1.305 / 1.304 / 1.303 / 1.302 vòng theo máy bay, 10.416 đơn vị giao vào kho; history tối đa 30. Không phát hiện sai quyền runway, manifest hoặc cân đối cargo. Chuỗi liên tục có ít nhất một máy bay ở pha giữ ngoài vùng dài nhất 813 phút game, tính toàn đội; đây không phải số phút chờ của một chuyến cụ thể. Các chuyến vẫn quay vòng.
+- Hành trình khứ hồi dùng lịch 4 máy bay, một đường băng, một điểm đích hư cấu và quyền taxi/runway chung. Đây là tải mặc định, chưa stress đội bay lớn.
+- Phần chưa triển khai: nhân viên và nghề, nhiều hãng với sổ vận hành, bus mới, tách tầng đường xe, cứu hộ sân bay, máy bay điều khiển, hệ thống tránh va chạm và chuyển hướng tổng quát.
+- Không dùng kết quả SwiftShader để công bố mục tiêu 24/30/45/60 FPS. Âm thanh trên máy thật, thiết bị PC/Mobile, benchmark trước/sau và phiên chơi 60 phút chưa đo. Chưa deploy Vercel.
+
+Production Build cuối
+- npm run build đã chạy release branding, syntax, master compile, catalog asset, full unit regression, Three.js runtime, vendor graph và SHA-256.
+- Hồi quy 1.036 PASS, 0 FAIL, 0 SKIP. Three.js integration 28 PASS, 0 FAIL, 0 SKIP. Startup Retry PASS và giữ save.
+- Three.js r180, 17 tệp vendor, 248 tài nguyên production. npm run verify:release và npm run smoke:http xác minh đủ 248 tài nguyên.
+- Kiểm catalog GLB PASS với 27 GLB phương tiện baseline, 0/9 bộ xe chuyên nghiệp tùy chọn. ALX không có GLB tải ngoài. Mô hình mới là procedural.
+- Phát lại 260 phút sau tải bản lưu khi xe cargo đang làm việc cho trạng thái giống hệt mô phỏng không gián đoạn.
+- Native Preview build và integrity xác minh 231 tài nguyên. Native là chế độ riêng và không hiển thị mesh ALX Three.js.
+- Chromium production render WebGL error 0. Mock viewport Desktop 1100 × 680: tổng quan 332 draw calls/34.964 tam giác, p50 7,7 ms và p95 12,7 ms. Mặt tiền 227 draw calls/32.128 tam giác. Cutaway 176 draw calls/16.518 tam giác. Mobile viewport 390 × 780: 398 draw calls/76.659 tam giác, p50 5,8 ms và p95 11,7 ms. Các thời gian chỉ đo 5 lần render đồng bộ gọi gl.finish sau làm nóng, không phải FPS gameplay. Fixture Mobile và Desktop dùng camera khác nhau.
+- Kiểm tra dispose giải phóng 32 geometry ALX, bộ theo dõi geometry về 0. Không phát hiện lỗi shader/runtime trong cảnh kiểm tra.
+- Chromium production smoke PASS: khởi động, World Map tìm ALX, mua vé trên viewport Mobile, làm thủ tục, khứ hồi, nhận hành lý, tự lưu và PWA service worker active. Fixture UI bắt đầu tại cửa sân bay; tuyến từ nhà được kiểm tra riêng bằng navigation.
+- Chromium Native smoke PASS: khởi động và tiếp tục bản lưu.
+- Lệnh build, verify, HTTP, Native Preview và smoke runtime hoàn tất với mã thoát 0.

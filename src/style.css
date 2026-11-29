@@ -174,3 +174,7 @@ body.cockpit-active #labels{visibility:hidden;pointer-events:none} .cabin-previe
 .fleet-gallery-footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 
 .fleet-gallery-switches label[hidden]{display:none!important}
+
+/* The atlas shares the gameplay camera and leaves input on the world canvas. */
+#world-overview{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.overview-active #labels{visibility:hidden}

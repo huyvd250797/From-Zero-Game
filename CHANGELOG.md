@@ -1,3 +1,18 @@
+## V4.4.1 — Camera & World Rendering Performance
+
+- Pinch và cuộn chuột giữ điểm neo dưới cử chỉ. Pinch hỗ trợ dời tâm và xoay đồng thời.
+- Atlas 2.5D ở zoom xa có các phân khu, màu địa hình, đường, tuyến tàu và vị trí phương tiện trên biển/trong không phận. Giữ atlas đến khi cảnh 3D mục tiêu có đủ chunk hiển thị.
+- Giới hạn mỗi khung hình tạo tối đa một chunk ở từng renderer. Cache có trần cố định và giải phóng buffers/geometry qua renderer sở hữu chúng.
+- Giữ pipeline đồ họa 3D cận cảnh và vòng lặp tình huống giao thông. Không đổi schema, tài sản hoặc Master Data.
+
+## V4.4.0 — International Airport & Aviation
+
+- Bổ sung ALX trên đất sân bay quy hoạch, với mái sen ba cánh, quảng trường, bốn tầng cutaway, sân đỗ, đường lăn và một runway.
+- Thêm bốn máy bay procedural có ID, vòng tiếp nhiên liệu/bảo dưỡng, điều phối đường băng, quỹ đạo cất/hạ cánh, điểm ngoài bản đồ và thời tiết.
+- Vé khứ hồi Hải Minh, làm thủ tục, tuyến lên/xuống và hành lý của người chơi. Thêm hành trình sân bay cho một cư dân.
+- Thêm lô hàng nhập ULD, xe chở về kho, lớp bản đồ hàng không, theo dõi máy bay và chẩn đoán.
+- Save schema 1 thêm nhánh tùy chọn `aviation`. Các phần chưa nghiệm thu nằm trong tài liệu release.
+
 ## V4.3.0 — Seaport & Maritime Logistics
 
 - Thêm cảng hàng, phà An Hải–đảo Bình Minh, cảng cá và bến Vịnh Ngọc. Thêm nhánh đường phục vụ cảng từ đường vùng hiện có.
