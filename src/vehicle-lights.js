@@ -1,3 +1,4 @@
+import {groundHeight} from './regional-world.js';
 import {COACHWORK} from './vehicle-coachwork.js';
 import {lampLayout} from './vehicle-fascia.js';
 import {vehicleDimensions} from './vehicle-design.js';
@@ -35,7 +36,7 @@ export function vehicleLampPoints(v,yaw=v.yaw||0,visual={},night=0) {
     if(intensity<=.015)return;
     if(Math.abs(z)>.85&&y>.28){z*=depthScale;if(dent>.12)x*=1-dent*.045;}
     const lateral=x*rc-y*rs, height=Math.max(.015,x*rs+y*rc);
-    out.push({x:v.pos.x+lateral*c+z*s,y:height,z:v.pos.z-lateral*s+z*c,yaw,kind,intensity,vehicle:v.id});
+    out.push({x:v.pos.x+lateral*c+z*s,y:height+groundHeight(v.pos.x,v.pos.z),z:v.pos.z-lateral*s+z*c,yaw,kind,intensity,vehicle:v.id});
   };
   for(const side of bike?[0]:[-1,1]){
     const damage=condition<45&&side===-1?0:power;

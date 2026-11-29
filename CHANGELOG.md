@@ -1,3 +1,9 @@
+## V4.1.0 — Massive World Expansion
+
+- Mở rộng miền tọa độ lên 1.152 × 1.152 m, 40 phân khu mới, địa hình độ cao, đồ thị đường và bốn cửa ngõ giữ nguyên An Lạc.
+- Thêm tải vùng theo camera, lưới cận/viễn, điểm dừng tiếp năng lượng, hành trình cư dân liên vùng, bản đồ tìm kiếm và World Inspector.
+- Thêm tuyến quay về của dịch vụ và xác thực bản lưu ở vùng mới. Theo dõi phạm vi nghiệm thu trong tài liệu kỹ thuật.
+
 ## V4.0.0 — Realistic Life Simulation
 
 - Nối góc vòng cao tốc, giữ đủ các dải nhựa trên phố và đồng bộ nhịp vạch kẻ qua ranh giới vùng tải. Giữ vùng nhường đường, vạch dừng, cầu và vị trí đường theo bản đồ gốc.

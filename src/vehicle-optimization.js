@@ -1,3 +1,4 @@
+import {groundHeight} from './regional-world.js';
 // Presentation-only policies. No simulation actor is removed or modified.
 export function vehicleRenderBudget(mobile,quality,pixels=Infinity,pressure=0){
  const p=Math.max(0,Math.min(2,pressure|0));
@@ -21,7 +22,7 @@ export class VehicleLODHistory {
 }
 export function evictVehicleTemplates(cache,protectedKeys,limit,release){let removed=0;for(const [key,entry] of cache){if(cache.size<=Math.max(limit,protectedKeys.size))break;if(protectedKeys.has(key))continue;cache.delete(key);release(entry,key);removed++;}return removed;}
 // Conservative sphere / frustum test is supplied by the active Three camera.
-export function vehicleBounds(v,dimensions){const {w,d}=dimensions(v.id);return {x:v.pos.x,y:.8,z:v.pos.z,radius:Math.hypot(w*.7,d*.65,1.4)+.7};}
+export function vehicleBounds(v,dimensions){const {w,d}=dimensions(v.id);return {x:v.pos.x,y:.8+groundHeight(v.pos.x,v.pos.z),z:v.pos.z,radius:Math.hypot(w*.7,d*.65,1.4)+.7};}
 
 // Write tagged triangles straight into the persistent GPU upload arrays. Unlike the
 // general city conversion, vehicle surface tags already identify every material.

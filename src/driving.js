@@ -1,3 +1,4 @@
+import {gradeAt} from './regional-world.js';
 import {COLLECTION,collectionFootprint} from './vehicle-collection.js';
 // Transient presentation/control state: no changes to the canonical vehicle or save schema.
 import {clamp,sites,walkable} from './world.js';
@@ -26,7 +27,7 @@ export function driveStep(d,pos,path,input,dt,profile,limit=Infinity){
  if(d.gear===-1)wanted=Math.min(wanted,3);if(route&&path.length>1){let a=pos,heading=target,dist=0;for(const b of path.slice(0,12)){const len=distance(a,b);if(len<.02)continue;const h=Math.atan2(b.x-a.x,b.z-a.z),turn=Math.abs(yawDelta(heading,h));if(turn>.20){const corner=Math.min(profile.max*.36,Math.sqrt(Math.max(.15,profile.grip)*2.8*Math.max(.7,profile.radius)));wanted=Math.min(wanted,Math.sqrt(corner**2+2*profile.brake*Math.max(0,dist-.35)));}dist+=len;heading=h;a=b;if(dist>18)break;}}
  if(manual&&Math.abs(delta)>.55)wanted*=Math.max(.16,Math.cos(Math.min(Math.PI/2,Math.abs(delta))));
  const turnRate=route?Math.max(2,profile.turn*d.speed):Math.max(.7,Math.min(3.5,profile.turn*Math.max(1,d.speed)))*profile.grip;d.yaw=wrapYaw(d.yaw+clamp(delta,-turnRate*dt,turnRate*dt));d.steer=approach(d.steer,clamp(delta,-profile.steer,profile.steer),dt*4);d.roll=approach(d.roll,clamp(-d.steer*d.speed*.12,-1,1)*profile.roll,dt*2);d.indicator=Math.abs(delta)>.35?Math.sign(delta):0;
- const decel=!input.brake&&!manual&&!route?profile.brake*.18:profile.brake;const traction=Math.min(profile.accel,profile.power*1000/Math.max(1,profile.mass*Math.max(2,d.speed)))*(.55+.45*profile.grip);d.speed=approach(d.speed,wanted,(wanted<d.speed?decel:traction)*dt);let budget=Math.min(Math.max(0,limit),Math.max(0,(before+d.speed)*.5*dt));
+ const slope=gradeAt(pos.x,pos.z,d.yaw+(reverse?Math.PI:0));const decel=!input.brake&&!manual&&!route?profile.brake*.18:profile.brake;const traction=Math.min(profile.accel,profile.power*1000/Math.max(1,profile.mass*Math.max(2,d.speed)))*(.55+.45*profile.grip)*Math.max(.45,Math.min(1.3,1-slope*2));d.speed=approach(d.speed,wanted,(wanted<d.speed?decel:traction)*dt);let budget=Math.min(Math.max(0,limit),Math.max(0,(before+d.speed)*.5*dt));
  // Route movement keeps exact legacy waypoints and collision sweep; no overshoot.
  let moved=0,blocked=false,reached=false;
  if(route){const r=advanceRoute(pos,path,budget,profile.vehicle);moved=r.moved;blocked=r.blocked;reached=!path.length;if(reached)d.speed=0;}

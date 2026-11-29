@@ -1,3 +1,11 @@
+# From Zero V4.1.0 — Massive World Expansion
+
+Bản mã nguồn mở rộng vùng đô thị An Lạc ở mốc 1/4 của M7. Chạy `npm ci` và `npm run dev`, sau đó mở bản đồ trong game để tìm **Trạm đèo**, **Chợ nông sản** hoặc điểm dừng ven biển.
+
+- [Kiến trúc, cách thử và phạm vi](docs/WORLD-EXPANSION-410.md)
+- [Roadmap đến V5.0.0](docs/ROADMAP-V5.md)
+- [Kiểm thử V4.1.0](docs/qa/V4.1.0-RESULTS.txt)
+
 # From Zero V4.0.0 — Realistic Life Simulation
 
 Bản phát hành hoàn tất roadmap V4.0.0. Thành phố dùng mặt đường liền ở giao lộ và ở các góc vòng cao tốc, với vạch sơn bám theo khoảng cách dọc đường. Cao tốc An Lạc cho phép ô tô phù hợp chạy tối đa 120 km/h. Lối nhập và thoát giữ 40 km/h.

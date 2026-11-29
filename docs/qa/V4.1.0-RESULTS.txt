@@ -1,0 +1,43 @@
+FROM ZERO V4.1.0 — MASSIVE WORLD EXPANSION
+Bản nền V4.0.0. SHA-256 ZIP đầu vào
+68413ec1f174c03f737a61ac1ffddb6cfbf81887341bb9e7b15e2d17d53b7964
+
+Thế giới 1.152 × 1.152 m, 9× diện tích V4.0.0.
+18 phân khu An Lạc và 40 phân khu mới. Có 211 đoạn đường vùng
+mới, 143 khu đất / địa điểm mới và 1.296 chunk logic 32 m.
+Đối chiếu 329 địa điểm/công trình An Lạc và bản lưu có Civic:
+tọa độ gốc, tài sản, số dư, xe và danh mục công trình khớp.
+
+PASS 1.021/1.021 Full Unit Regression và 28/28 Three.js Runtime.
+PASS Production Build, Release Branding, JavaScript Syntax,
+     Professional Asset Integrity và bản dựng Native Preview.
+PASS 235 tài nguyên production qua SHA-256 và HTTP.
+PASS 218 tài nguyên Native Preview qua kiểm tra tính toàn vẹn.
+PASS Startup retry suite, gồm kiểm tra không xóa bản lưu.
+PASS Mô phỏng 30/365 ngày. Cả 303 cư dân vùng có chuyến đi ở
+     thời điểm lấy mẫu. Bốn hành trình khứ hồi đại diện phát sinh
+     từ An Lạc. Đã thử chạy vật lý qua cầu và hầm.
+PASS Cùng X/Z: người đi bộ ở cầu trên cao không va chạm nhầm ô tô.
+PASS Gọi công an ngoài An Lạc, đọc lại bản lưu và theo dõi xe về trạm.
+PASS Thử nạp năng lượng tại điểm dịch vụ vùng mới, có chi tiền.
+PASS Không chỉnh nội dung Master Data theo đối chiếu byte khi đóng gói.
+
+Giới hạn nghiệm thu
+- Safari/iPhone thật, 60 phút chơi liên tục, đo nhiệt/pin, Vercel
+  và stress test nhiều tầng phương tiện còn mở.
+- Hệ thống vùng mới chưa hoàn tất toàn bộ AC. Xem bảng phạm vi
+  và ma trận nghiệm thu trong docs/WORLD-EXPANSION-410.md.
+- Bản lưu V4.0.0 đọc trực tiếp, không cần migration thủ công.
+  Khi quay về V4.0.0 hãy dùng bản sao từ trước khi đi ra vùng mới
+  vì V4.0.0 chỉ nhận vị trí thuộc An Lạc.
+
+Chromium trên bản dựng production
+PASS WebGL 2 Three.js r180 tại khu vực mới, gl.getError() = 0.
+PASS Mở menu và cuộc đời mới, tìm 3 kết quả cho “Nông sản”,
+     ghim “Chợ nông sản · Nông nghiệp Tây 2” và GPS 560 m.
+PASS Chuyển từ cảnh Tây Bắc đến Nam trong viewport mobile mô phỏng.
+     73 chunk đang render, 74 mục cache, 72 mục đã giải phóng trong
+     lượt kiểm tra. Đây là số liệu một tuyến camera ngắn.
+     SwiftShader đạt khoảng 52 FPS, p95 50 ms ở preset Medium,
+     13 khoảng khung hình. Không đại diện FPS trên iPhone thật.
+PASS Native Preview WebGL 2 · Next-Gen dựng khu mới, gl.getError() = 0.
