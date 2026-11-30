@@ -1,0 +1,41 @@
+
+> from-zero@4.9.1 build
+> node scripts/build.mjs
+
+[BUILD PASS] Release branding
+
+[BUILD] JavaScript syntax
+JavaScript syntax check passed
+[BUILD PASS] JavaScript syntax
+
+[BUILD] Startup and release preflight
+[PASS] release branding accepts future consistent versions and rejects each stale file (17.096862ms)
+[PASS] regression summary excludes passing failed-loading scenario and retains failing test names (1.138806ms)
+[PASS] regression runner preserves exit status and names actual failing test (657.929395ms)
+[PASS] approved original logo is retained byte for byte and shared across title, splash, HUD (4.182303ms)
+[PASS] PWA keeps identity and PNG dimensions for normal and maskable icons (0.559102ms)
+[PASS] camera controls preserve eight ordered IDs, recenter outside panel and map on both layouts (0.983957ms)
+[PASS] focus remains presentation-only; interior focus does not replace or cancel journey (0.367992ms)
+[PASS] cinematic title camera and visual minute are bounded, static mode fixed (9.787078ms)
+[PASS] title animation disabled for low, eco, fallback and reduced-motion (0.184181ms)
+[PASS] loading progresses from actual initialization phases, completes and unlocks menu (0.378808ms)
+[PASS] startup recovery preserves save and retry reloads after import failure (0.596108ms)
+[PASS] camera icons are static accessible SVGs and unknown icons do not inject markup (0.399027ms)
+[PASS] title save management reuses guarded import and recovery without a new storage key (0.464724ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 789.513291
+[REGRESSION PASS] All selected test files passed.
+[BUILD PASS] Startup and release preflight
+
+[BUILD] Professional vehicle assets
+Professional vehicle catalog verified: 0 / 9 installed (fallbacks retained).
+[BUILD PASS] Professional vehicle assets
+
+[BUILD] Three.js dependency and module inventory
+[BUILD FAILED] Three.js dependency and module inventory: Three.js dependency missing. Run npm ci with npm Registry access. Use build:native-preview only for local fallback QA.

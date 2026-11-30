@@ -1,0 +1,17 @@
+[PASS] optimized river bank queries preserve 4096 reference fractional and clamped geometry samples (49.69093ms)
+[PASS] existing save gains three hotels, 28 rooms, conserved funding and unchanged regional population (40.022125ms)
+[PASS] reservation escrow, no duplicate request or overlapping room, cancellation returns exact cash (6.114384ms)
+[PASS] capacity and date guards; check-in requires physical arrival; dirty room waits for stock (28.845154ms)
+[PASS] no-show refund once; valid save roundtrip and tamper rejection (18.518201ms)
+[PASS] bounded guests, real regional route samples, day progression, exit and balanced ledger (393.383549ms)
+[PASS] tourists enter shared presentation budget without affecting permanent residents (4821.624826ms)
+[PASS] normal economy tick calls tourism, retains balances and save validation (26.98721ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8098.695158
+[REGRESSION PASS] All selected test files passed.

@@ -11,6 +11,7 @@ await compileMaster();
 let branding;try{branding=releaseBranding();console.log('[BUILD PASS] Release branding');}catch(error){console.error('[BUILD FAILED] Release branding: '+error.message);process.exit(1);}
 function runStage(label,args){console.log(`\n[BUILD] ${label}`);const result=spawnSync(process.execPath,args,{stdio:'inherit'});if(result.status!==0){console.error(`[BUILD FAILED] ${label}: ${result.error?.message||result.signal||'exit '+result.status}`);process.exit(1);}console.log(`[BUILD PASS] ${label}`);}
 runStage('JavaScript syntax',['scripts/check.mjs']);
+runStage('Startup and release preflight',['scripts/run-regression.mjs','tests/premium-ui.test.mjs','tests/deployment-regression-3221.test.mjs']);
 runStage('Professional vehicle assets',['scripts/verify-professional-vehicles.mjs']);
 let vendor=new Map();
 if(!preview){console.log('\n[BUILD] Three.js dependency and module inventory');try{vendor=await vendorInventory();console.log(`[BUILD PASS] Three.js dependency and module inventory (${vendor.size} files)`);}catch(error){console.error(`[BUILD FAILED] Three.js dependency and module inventory: ${error.message}`);process.exit(1);}}

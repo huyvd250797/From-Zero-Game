@@ -41,7 +41,7 @@ test('actual Three NPC rig is reused briefly offscreen within retention budget a
 });
 test('actual Three crowded NPC cache enforces offscreen budget and recreates evicted rigs',()=>{
  const scene=new T.Scene(),actors=new CharacterScene(scene),s=fresh(),r={quality:0,camera:{zoom:2},width:100,height:100,project:()=>({x:50,y:50})};
- r.npcFrame=new NpcPresentation().update(450,s,1/60).map(n=>({...n,inside:false,vehicleId:null}));assert(r.npcFrame.length>16,'crowd fixture must exceed retention budget');
+ r.npcFrame=new NpcPresentation().update(450,s,1/60).filter(n=>!n.inside&&n.pos).map(n=>({...n,vehicleId:null,busPassenger:false,characterMotion:null}));assert(r.npcFrame.length>16,'crowd fixture must exceed retention budget');
  actors.update(s,{mode:'idle'},r);const old=new Map(r.npcFrame.map(n=>[n.id,actors.actors.get(n.id)?.rig]));assert([...old.values()].every(Boolean));
  r.project=()=>({x:-999,y:-999});actors.update(s,{mode:'idle'},r);const hidden=[...actors.actors].filter(([id])=>id!=='player');assert(hidden.length<=16);assert(hidden.every(([,a])=>!a.rig.root.visible));
  const evicted=r.npcFrame.filter(n=>!actors.actors.has(n.id));assert(evicted.length>=r.npcFrame.length-16);assert(evicted.every(n=>!scene.children.includes(old.get(n.id).root)));

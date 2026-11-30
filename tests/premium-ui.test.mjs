@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {startApplication} from '../src/startup-recovery.js';
 import {createHash} from 'node:crypto';
 import {CAMERA_BUTTON_IDS,titlePreview,titleMotionAllowed,loadingStage,loadingDone,loadingFailed,setUiIcon} from '../src/premium-ui.js';
 const read=f=>readFileSync(f,'utf8'),html=read('index.html'),main=read('src/main.js'),css=read('src/premium.css');
@@ -30,8 +31,15 @@ function fakeDoc(){const nodes={};for(const id of ['splash','loadRetry','loadPro
 test('loading progresses from actual initialization phases, completes and unlocks menu',()=>{
  const d=fakeDoc();loadingStage(d,1,'Renderer');assert.equal(d.nodes.loadProgress.value,1);assert.equal(d.nodes.loadStatus.textContent,'Renderer');loadingStage(d,2,'City','Tip');assert.equal(d.nodes.loadProgress.value,2);assert.equal(d.nodes.loadTip.textContent,'Tip');assert(!d.nodes.splash.classList.contains('hidden'));loadingDone(d);assert.equal(d.nodes.loadProgress.value,3);assert(d.nodes.splash.classList.contains('hidden'));assert.equal(d.nodes.start.inert,false);assert.match(main,/if\(sceneLoading\)\{sceneLoading=false;loadingDone\(document\);\}/);
 });
-test('failed loading displays error and retry, a retry does not delete data',()=>{
- const d=fakeDoc();loadingStage(d,1,'Renderer');loadingFailed(d,new Error('GPU'));assert.match(d.nodes.loadStatus.textContent,/GPU/);assert(!d.nodes.loadRetry.classList.contains('hidden'));assert(!d.nodes.splash.classList.contains('hidden'));const boot=read('src/boot.js');assert.match(boot,/retry.onclick=\(\)=>location.reload\(\)/);assert.match(boot,/catch\(error\)/);assert(!boot.includes('removeItem'));
+test('startup recovery preserves save and retry reloads after import failure',async()=>{
+ const d=fakeDoc(),storage=new Map([['save','original'],['backup','previous']]);let reloads=0,reported=0;
+ const oldStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage');const writes=[];Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>{writes.push(k);storage.set(k,v);},removeItem:k=>{writes.push(k);storage.delete(k);},clear:()=>{writes.push('clear');storage.clear();}}});
+ try{loadingStage(d,1,'Renderer');assert.equal(await startApplication(d,()=>reloads++,async()=>{throw Error('GPU');},()=>reported++),false);
+ assert.match(d.nodes.loadStatus.textContent,/GPU/);assert(!d.nodes.loadRetry.classList.contains('hidden'));assert(!d.nodes.splash.classList.contains('hidden'));
+ d.nodes.loadRetry.onclick();assert.equal(reloads,1);assert.equal(reported,1);assert.deepEqual(writes,[]);assert.deepEqual([...storage],[['save','original'],['backup','previous']]);
+ assert.equal(await startApplication(d,()=>reloads++,async()=>{},()=>assert.fail('unexpected error')),true);
+ assert.match(read('src/boot.js'),/startApplication\(document,\(\)=>location.reload\(\),\(\)=>import\('\.\/main\.js'\)\)/);
+ }finally{if(oldStorage)Object.defineProperty(globalThis,'localStorage',oldStorage);else delete globalThis.localStorage;}
 });
 test('camera icons are static accessible SVGs and unknown icons do not inject markup',()=>{
  for(const id of [...CAMERA_BUTTON_IDS,'follow','camera','energy','phoneQuick']){const e={};assert(setUiIcon(e,id));assert.match(e.innerHTML,/<svg .*aria-hidden="true"/);assert(!e.innerHTML.includes('<script'));}const e={innerHTML:'keep'};assert.equal(setUiIcon(e,'<script>'),false);assert.equal(e.innerHTML,'keep');

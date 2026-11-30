@@ -1,3 +1,11 @@
+# From Zero V4.9.1 — Tourism Operations & Economy Integration
+
+Nâng cấp trực tiếp V4.9.0; sửa regression deploy và bổ sung startup/retry preflight, vận hành khách sạn bằng cư dân hiện hữu, giao hàng bằng xe tải và khách du lịch gắn chuyến vận tải. **PARTIAL — không phải production-ready.** Xem [báo cáo V4.9.1](docs/RELEASE-V4.9.1.md), [QA](docs/qa/v491/) và [release gate bắt buộc](docs/RELEASE-GATE.md).
+
+Kiểm tra trước deploy: `npm ci`, `npm run test:preflight`, `npm run test:regression`, `npm run build`. Không thay production bằng Native Preview. Đọc dòng `[FAILED TEST]` / `[BUILD FAILED]` trong log nếu Vercel báo exit 1.
+
+---
+
 # From Zero V4.9.0 — Tourism, Resorts & Hospitality
 
 Bản nâng cấp trực tiếp V4.8.1: 3 cơ sở, 28 phòng, đặt/nhận/trả phòng, tiền giữ chỗ, khách tham quan theo tuyến đi bộ khu vực và ngân sách NPC dùng chung. **PARTIAL — chưa nghiệm thu production/thiết bị thật.** Xem [báo cáo V4.9.0](docs/RELEASE-V4.9.0.md) và [QA](docs/qa/v490/).

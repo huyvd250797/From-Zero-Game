@@ -1,0 +1,1 @@
+Full regression final run stopped at handover cutoff; 819 completed PASS lines. No complete suite summary; not a full regression PASS. Production build independently blocked at dependency inventory.

@@ -1,6 +1,6 @@
 {
   "name": "from-zero",
-  "version": "4.9.0",
+  "version": "4.9.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,7 +26,8 @@
     "vehicle:prepare": "node scripts/modeling/prepare-vehicle.mjs",
     "vehicle:publish": "node scripts/modeling/publish-vehicle.mjs",
     "benchmark:vehicles": "node scripts/benchmark-vehicles.mjs",
-    "test:regression": "node scripts/run-regression.mjs"
+    "test:regression": "node scripts/run-regression.mjs",
+    "test:preflight": "node scripts/run-regression.mjs tests/premium-ui.test.mjs tests/deployment-regression-3221.test.mjs"
   },
   "engines": {
     "node": ">=20"

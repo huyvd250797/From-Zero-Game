@@ -10,3 +10,10 @@
 ## ALX release check
 
 Run the aviation cases in the full regression, then exercise the ALX passenger round trip, runway ownership, intermediate save and ULD ledger. Run `node scripts/simulate-aviation.mjs` for 30/365-day logic checks. Verify the approach from the city, the departure and return on production, and compare WebGL captures of the roof, ramp, apron, cutaway and night scene. Record actual software-rendered measurements separately from device acceptance. See [results](qa/V4.4.0-RESULTS.txt).
+
+## V4.9.1 — startup/retry và chống lỗi tái phát
+
+- `npm run test:preflight` dùng module startup thực tế với lỗi import có kiểm soát, xác nhận Retry gọi reload và không gọi setItem/removeItem/clear trên localStorage mock. Preflight chạy bắt buộc trong cả production và native preview.
+- Khi mở rộng mô hình kinh tế, phải sửa fixture theo giao dịch đúng nghiệp vụ; không nới sai số tiền, không bỏ kiểm tra bảo toàn tiền hoặc vô hiệu hóa test. Test hình học số thực dùng tham chiếu độc lập và tolerance nhỏ, không thay expected hash theo máy chạy.
+- Runner phân biệt `[PASS]` với `[FAILED TEST]`; lỗi stage có `[BUILD FAILED]`. CI dùng npm ci và production build nghiêm ngặt; Vercel vẫn build bằng npm run build. Không đổi sang native preview để deploy.
+- Không thể bảo đảm mọi release tương lai không lỗi. Mỗi thay đổi phải qua lại các gate trên source cuối; nếu registry không kết nối được thì ghi BLOCKED thay vì PASS.

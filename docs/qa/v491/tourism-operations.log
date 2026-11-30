@@ -1,0 +1,12 @@
+[PASS] no clock-only tourist spawn; only actual passenger terminal arrival, idempotent within the same minute (65.491005ms)
+[PASS] existing regional residents staff the three hotels and attendance posts real payroll at day boundary (1288.218894ms)
+[PASS] real truck replenishes hotel stock from a valid loading bay; no money or stock duplication (3543.503406ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7466.495106
+[REGRESSION PASS] All selected test files passed.

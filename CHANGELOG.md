@@ -1,3 +1,13 @@
+# V4.9.1 — Tourism Operations & Economy Integration
+
+- Startup recovery thực thi qua module riêng: lỗi import hiển thị Retry; Retry chỉ reload, không thay đổi save/backup. Preflight bắt buộc và log `[PASS]`, `[FAILED TEST]`, `[BUILD FAILED]` phân biệt chính xác.
+- Sửa regression đối soát xuất khẩu EXTERNAL theo giao dịch thực tế, giữ kiểm tra bảo toàn tổng tiền. Sửa kiểm tra sông bằng đối chiếu 4096 mẫu với thuật toán tham chiếu (sai số 1e-9), không phụ thuộc hash bit số thực.
+- Khách du lịch mới chỉ được tiếp nhận từ sự kiện máy bay/tàu khách cập bến; taxi theo đường regional, trả phí, đợi chuyến về. Chưa có manifest khách đến, bus/metro, driver dispatch hoặc tích hợp va chạm taxi đầy đủ.
+- 6 cư dân hiện có làm lễ tân/buồng phòng, ca làm và tiền lương dùng ledger chung; dọn phòng yêu cầu nhân viên và vật tư.
+- Ba điểm giao hàng có kiểm tra tuyến; đặt hàng tồn thấp, xe tải thuê nhỏ giao hàng thực tế. Kiểm tra mẫu 12 vật tư được giao đủ. Cổng hầm hotel dùng portal đã có, chưa hoàn thành allocation cho nhân viên/người chơi.
+- Giữ cap 12 khách đồng thời, 3/ngày, 800 cư dân cơ sở; không thêm nhân viên mới vào dân số. Save cũ được giữ, không có migration phá hủy dữ liệu.
+- PARTIAL: xem docs/RELEASE-V4.9.1.md và docs/qa/v491/ cho các gate đã chạy và blocker. Production chưa xác nhận nếu thiếu Three.js; không bỏ test để build.
+
 # V4.9.0 — Tourism, Resorts & Hospitality
 
 - Thêm 3 cơ sở lưu trú trên footprint landmark chưa sử dụng, 28 phòng, không thay thế bãi biển.

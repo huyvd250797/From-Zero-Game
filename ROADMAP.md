@@ -13,7 +13,8 @@ Trạng thái theo source và phạm vi kiểm tra; không tự nghiệm thu tha
 | M8 — Advanced Mass Transit & Economy | V4.7.0 | Unified Public Transportation | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
 | M8 — Advanced Mass Transit & Economy | V4.8.0 | Real Economy & Supply Chain | PARTIAL — baseline kế thừa, chưa đủ P0 |
 | M8 — Hotfix bổ sung | V4.8.1 | Smart NPC Mobility & Underground Parking | PARTIAL — kế thừa, 48/48 test trọng tâm ở release trước; chưa nghiệm thu |
-| M9 — Entertainment & Social Life | V4.9.0 | Tourism, Resorts & Hospitality | PARTIAL — bản hiện tại, 36/36 test chọn lọc; chưa nghiệm thu |
+| M9 — Entertainment & Social Life | V4.9.0 | Tourism, Resorts & Hospitality | PARTIAL — baseline trước, chưa nghiệm thu |
+| M9 — Hotfix bổ sung | V4.9.1 | Tourism Operations & Economy Integration | PARTIAL — bản hiện tại, xem release QA |
 | M9 — Entertainment & Social Life | V4.10.0 | Shopping, Food & Lifestyle | Chưa triển khai |
 | M9 — Entertainment & Social Life | V4.11.0 | Sports & Entertainment | Chưa triển khai |
 | M9 — Entertainment & Social Life | V4.12.0 | Nightlife & Adult Social Relationships | Chưa triển khai |
@@ -33,3 +34,5 @@ V4.8.0 ở vị trí 8/20, còn 12 mốc sau mốc mục tiêu. **40% chỉ đú
 V4.9.0 mở đầu M9: cơ sở lưu trú, phòng/đặt phòng/check-in/out, sức chứa, dịch vụ và khách du lịch đi bằng giao thông thật. Cần hoàn tất các blocker kinh tế P0 của V4.8 trước khi coi nền tảng cung ứng/lương/chi tiêu đã đủ để triển khai du lịch. V4.9.0 đã có đặt phòng, escrow, ba cơ sở và NPC tham quan theo tuyến địa phương; chưa tích hợp khách quốc tế/Metro và vận hành lao động thật.
 
 V4.8.1 là hotfix bổ sung, không tăng số mốc roadmap chính. Hoàn thiện mobility liên nhóm, Metro/Park & Ride, queue, LOD và QA thiết bị trước khi coi bản ổn định.
+
+V4.9.1 là bản bổ sung không tăng mốc chính: ưu tiên startup/build regression, lao động khách sạn, giao hàng, khách gắn chuyến bay/phà và taxi. Còn thiếu bus/metro, manifest đến, parking lifecycle vùng mở rộng, stress test dài hạn và production nghiệm thu.

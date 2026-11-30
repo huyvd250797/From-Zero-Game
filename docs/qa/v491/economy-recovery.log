@@ -1,0 +1,15 @@
+[PASS] part deliveries settle only received units and retry remaining quantity on the same truck (7386.202472ms)
+[PASS] cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (995.482885ms)
+[PASS] emergency continuity has declared aid and exactly one real paired response payment (9.104382ms)
+[PASS] factory fire holds in-progress material and resumes after real incident clears (25.308043ms)
+[PASS] bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (20.631908ms)
+[PASS] export is recognized only after physical road delivery to the declared outside-market gateway (693.40193ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13254.60657
+[REGRESSION PASS] All selected test files passed.

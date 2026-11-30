@@ -68,7 +68,7 @@ function sampleRoute(route,progress,reverse){
 function baseRegionalResident(person,minutes){
  const owned=transitCitizen(person.id);if(owned)return owned;
  const minute=((minutes%1440)+1440)%1440,daily=residentEconomy(person,minutes);
- const visit=visitorPlan(person,minutes),work=visit?.site||person.work;
+ const visit=person.hotelStaff?null:visitorPlan(person,minutes),work=visit?.site||person.work;
  const leave=visit?.leave??person.shift,returnAt=visit?.returnAt??leave+570;
  if(minute<leave)return {id:person.id,place:person.home.id,inside:true,status:'Ở nhà',...daily};
  const route=commute(person.home,work,person.vehicle);
@@ -88,7 +88,8 @@ function baseRegionalResident(person,minutes){
  return {id:person.id,npc:person,...travel,inside:false,moving:true,ambient:true,active:true,vehicleId:person.vehicle,
   mode:person.vehicle?'ride':'walk',walkRate:1,status:returning?'Về nhà':visit?'Đi biển':person.role==='Học sinh'?'Đi học':'Đi làm',...daily};
 }
-export function regionalResident(person,minutes,state=null){const w=state?.realEconomy?.otherResidents?.[person.id],work=w?.worksiteId&&[...places,...regionalSites].find(p=>p.id===w.worksiteId),actual=work?{...person,work,role:'Nhân viên văn phòng'}:person,b=baseRegionalResident(actual,minutes);if(state?.realEconomy){const cash=state.realEconomy.accounts['NPC:'+person.id]?.balance;if(cash!==undefined)Object.assign(b,{cash,earned:w?.earned||0,spent:w?.spent||0});return residentShoppingPose(state,actual,minutes,b);}return b;}
+let workSiteIndex;const workSite=id=>id&&(workSiteIndex??=new Map([...places,...regionalSites].map(p=>[p.id,p]))).get(id);
+export function regionalResident(person,minutes,state=null){const w=state?.realEconomy?.otherResidents?.[person.id],work=workSite(w?.worksiteId),actual=work?{...person,work,hotelStaff:w.hotelStaff,role:w.hotelStaff?'Nhân viên khách sạn':'Nhân viên văn phòng'}:person,b=baseRegionalResident(actual,minutes);if(state?.realEconomy){const cash=state.realEconomy.accounts['NPC:'+person.id]?.balance;if(cash!==undefined)Object.assign(b,{cash,earned:w?.earned||0,spent:w?.spent||0});return residentShoppingPose(state,actual,minutes,b);}return b;}
 export function visibleRegionalResidents(minutes,renderer,budget=20,state=null){
  const radius=Math.hypot(renderer.width,renderer.height)/Math.max(renderer.unit,1)+120;
  if(renderer.camera.zoom<.45)return [];
@@ -97,11 +98,11 @@ export function visibleRegionalResidents(minutes,renderer,budget=20,state=null){
  for(const person of regionalRoster()){
   const district=districts.get(person.home.district);
   const dx=Math.max(0,district.minX-x,x-district.maxX),dz=Math.max(0,district.minZ-z,z-district.maxZ);
-  const visit=visitorPlan(person,minutes);
-  if(Math.hypot(dx,dz)>radius&&distance(visit?.site||person.work,{x,z})>radius)continue;
+  const w=state?.realEconomy?.otherResidents?.[person.id],actualWork=workSite(w?.worksiteId)||person.work;const visit=w?.hotelStaff?null:visitorPlan(person,minutes);
+  if(Math.hypot(dx,dz)>radius&&distance(visit?.site||actualWork,{x,z})>radius)continue;
   const elapsed=minute-(visit?.leave??person.shift);
   if(elapsed<0||!visit&&elapsed>210&&elapsed<570||minute>(visit?visit.returnAt+210:person.shift+780))continue;
-  if(!journeys.has(tripKey(person.home,visit?.site||person.work,person.vehicle))&&prepare--<=0)continue;
+  if(!journeys.has(tripKey(person.home,visit?.site||actualWork,person.vehicle))&&prepare--<=0)continue;
   const row=regionalResident(person,minutes,state);
   if(row.inside)continue;
   const p=renderer.project(row.pos.x,groundHeight(row.pos.x,row.pos.z)+1,row.pos.z);
