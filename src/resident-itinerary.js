@@ -1,3 +1,4 @@
+import {reserveVirtualSlot} from './underground-parking.js';
 import {parkingTargets} from './driving.js';
 import {sidewalkRoute} from './mobility.js';
 import {distance, routeLength, segmentClear} from './navigation.js';
@@ -7,7 +8,7 @@ import {collectionFootprint} from './vehicle-collection.js';
 import {config} from './master-data.js';
 
 export const MINUTES_PER_DAY = 1440;
-export const personalVehicle = id => !['walk', 'BUS', 'TAXI'].includes(id);
+export const personalVehicle = id => !!id && !['walk', 'BUS', 'TAXI'].includes(id);
 
 export function walkingLeg(a, b) {
   const route = sidewalkRoute(a, b);
@@ -22,18 +23,22 @@ export function reserveResidentParking(citizens, anchor) {
   const reserved = [];
   for (const c of citizens) {
     if (!personalVehicle(c.vehicle)) continue;
-    const home = findSpace(c.vehicle, anchor(c.home), reserved);
+    const home = findSpace(c.vehicle, anchor(c.home), reserved, c.home);
     if (!home) continue;
-    const work = findSpace(c.vehicle, anchor(c.job), [...reserved, home]);
-    if (!work) continue;
+    const work = findSpace(c.vehicle, anchor(c.job), [...reserved, home], c.job);
     c.parking = {home, work};
-    reserved.push(home, work);
+    reserved.push(home);if(work)reserved.push(work);
+    const leisure=findSpace(c.vehicle,anchor(c.rest),reserved,c.rest);
+    if(leisure){c.parking.leisure=leisure;reserved.push(leisure);}
   }
 }
 
-function findSpace(id, door, reserved) {
+function findSpace(id, door, reserved, building) {
+  const virtual=reserveVirtualSlot(id,building,reserved);
+  if(virtual && walkingLeg(door,virtual.pos))return virtual;
+  reserved=reserved.filter(p=>!p.virtual);
   const lot = parkingTargets(id, door, reserved)
-    .find(slot => slot.distance <= 16 && segmentClear(door, slot.target) && walkingLeg(door, slot.target));
+    .find(slot => slot.distance <= 28 && walkingLeg(door, slot.target));
   if (lot) return {id, pos: lot.target, lot: lot.id};
 
   // Private frontage can only be used if the entire vehicle fits off the carriageway.
@@ -73,4 +78,7 @@ export function commuteDuration(legs) {
 
 // Job changes happen while the resident is home. Preserve every owned vehicle's
 // home slot; only its future workplace reservation can change.
-export function reserveChangedWorkParking(citizens,anchor){const reserved=[];for(const c of citizens){if(c.parking?.home)reserved.push({id:c.vehicle,pos:c.parking.home.pos});if(c.parking?.work&&!c.changedWorkplace)reserved.push({id:c.vehicle,pos:c.parking.work.pos});}for(const c of citizens)if(c.changedWorkplace&&c.parking&&personalVehicle(c.vehicle)){const slot=findSpace(c.vehicle,anchor(c.job),reserved);if(slot){c.parking={...c.parking,work:slot};reserved.push({id:c.vehicle,pos:slot.pos});}}}
+export function reserveChangedWorkParking(citizens,anchor){
+ const reserved=[];for(const c of citizens){if(c.parking?.home)reserved.push(c.parking.home);if(c.parking?.leisure)reserved.push(c.parking.leisure);if(c.parking?.work&&!c.changedWorkplace)reserved.push(c.parking.work);}
+ for(const c of citizens)if(c.changedWorkplace&&personalVehicle(c.vehicle)){const home=c.parking?.home||findSpace(c.vehicle,anchor(c.home),reserved,c.home);if(!home){c.parking=null;continue;}if(!c.parking?.home)reserved.push(home);const slot=findSpace(c.vehicle,anchor(c.job),reserved,c.job);c.parking={...c.parking,home,work:slot};if(slot)reserved.push(slot);}
+}

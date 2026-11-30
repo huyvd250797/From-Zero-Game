@@ -1,3 +1,4 @@
+import {drawParkingPortal} from './underground-parking.js';
 import {carrierActors} from './economy-road-safety.js';
 import {undergroundPose} from './underground.js';
 import {metroPassengerPose} from './metro.js';
@@ -42,7 +43,7 @@ const rgb=s=>{const n=parseInt(s.slice(1),16);return [(n>>16&255)/255,(n>>8&255)
 const tint=(c,k)=>c.map(x=>Math.min(1,x*k));
 export class Mesh{constructor(){this.v=[]}tri(a,b,c,col){for(const p of [a,b,c])this.v.push(...p,...col)}quad(a,b,c,d,col){this.tri(a,b,c,col);this.tri(a,c,d,col)}box(x,y,z,w,h,d,color){const c=typeof color==='string'?rgb(color):color;const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],e=[x+w/2,y,z+d/2],f=[x-w/2,y,z+d/2];const A=[a[0],y+h,a[2]],B=[b[0],y+h,b[2]],E=[e[0],y+h,e[2]],F=[f[0],y+h,f[2]];this.quad(A,B,E,F,tint(c,1.12));this.quad(a,b,B,A,tint(c,.75));this.quad(b,e,E,B,tint(c,.85));this.quad(e,f,F,E,tint(c,.95));this.quad(f,a,A,F,tint(c,.68));}cone(x,y,z,r,h,color,n=7){let c=rgb(color);for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;this.tri([x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],[x,y+h,z],tint(c,.77+.23*Math.sin(a+1)**2))}}}
 // Static geometry is described by canonical plots, grouped into 32-unit chunks.
-function drawSite(m,b,low){if(b.h&&!b.interactive){m.box(b.x,.04,b.z,b.w,.08,b.d,'#6d8a70');return;}if(b.h)drawArchitecture(m,b,low);else drawLandscape(m,b,low);}
+function drawSite(m,b,low){if(b.h&&!b.interactive){m.box(b.x,.04,b.z,b.w,.08,b.d,'#6d8a70');drawParkingPortal(m,b);return;}if(b.h){drawArchitecture(m,b,low);drawParkingPortal(m,b);}else drawLandscape(m,b,low);}
 export const chunks=[];
 for(let z=0;z<SIZE;z+=CHUNK)for(let x=0;x<SIZE;x+=CHUNK)chunks.push({id:`${x}:${z}`,x,z,w:Math.min(CHUNK,SIZE-x),d:Math.min(CHUNK,SIZE-z),sites:sites.filter(b=>b.x>=x&&b.x<x+CHUNK&&b.z>=z&&b.z<z+CHUNK)});
 export function viewChunks(camera,width,height,unit){return [...chunks,...regionalChunksAround(camera,width,height,unit)];}

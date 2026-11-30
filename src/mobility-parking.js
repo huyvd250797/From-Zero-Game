@@ -17,15 +17,15 @@ export function residentParking(state, minute = state.minutes) {
 
   const rows = [];
   for (const n of scheduledCitizens(minute, state)) {
-    if (!n.ownedVehicle || n.vehicleId || own.some(v => distance(v.pos, n.parkingPos) < 2.4)) continue;
-    rows.push(parkedResident(n, n.ownedVehicle, n.parkingPos, n.parkingLot));
+    if (!n.ownedVehicle || !n.parkingPos || n.vehicleId===n.ownedVehicle || (!n.parkingVirtual && own.some(v => distance(v.pos, n.parkingPos) < 2.4))) continue;
+    rows.push({...parkedResident(n, n.ownedVehicle, n.parkingPos, n.parkingLot),virtual:!!n.parkingVirtual,slotId:n.parkingSlot});
   }
   for (const n of npcWorld(Math.floor(minute), state)) {
     if (n.vehicleId || n.moving) continue;
     const vehicle = npcSchedule(n.id, state).find(l => l.vehicle && l.vehicle !== 'walk' && l.length > 0)?.vehicle;
     if (!vehicle) continue;
     const base = n.parkingPos || n.pos;
-    const occupied = [...own, ...rows];
+    const occupied = [...own, ...rows.filter(v=>!v.virtual)];
     const slot = parkingTargets(vehicle, base, occupied).find(s => s.distance <= 12 && segmentClear(base, s.target));
     const pos = slot?.target || legacySpace(vehicle, base, occupied);
     if (pos) rows.push(parkedResident(n, vehicle, pos, slot?.id || null));
@@ -54,5 +54,5 @@ function legacySpace(id, base, occupied) {
   }
   return null;
 }
-export function availableParking(state,id,pos=state.pos){return parkingTargets(id,pos,[...parkedVehicles(state),...residentParking(state)]);}
-export function visibleResidentVehicles(state,npcs,renderer,minute,eco=false){const visible=p=>{const q=renderer.project(p.x,1,p.z);return q.x>=-55&&q.x<=renderer.width+55&&q.y>=-55&&q.y<=renderer.height+55;},limit=eco?8:[8,12,18,24][renderer.quality??1],sort=(a,b)=>distance(a.pos,renderer.camera)-distance(b.pos,renderer.camera);const moving=npcs.filter(n=>n.vehicleId&&!n.busPassenger&&visible(n.pos)).map(n=>({id:n.vehicleId,key:n.id,owner:n.id,pos:n.pos,yaw:n.yaw,distance:n.vehicleDistance,color:collectionModel(n.vehicleId)?.color||n.npc.color,finish:collectionModel(n.vehicleId)?.finish,moving:true})).sort(sort).slice(0,limit);const movingIds=new Set(moving.map(n=>n.owner));const parked=residentParking(state,minute).filter(v=>!movingIds.has(v.owner)&&visible(v.pos)).sort(sort).slice(0,Math.max(0,limit-moving.length));return [...moving,...parked];}
+export function availableParking(state,id,pos=state.pos){return parkingTargets(id,pos,[...parkedVehicles(state),...residentParking(state).filter(v=>!v.virtual)]);}
+export function visibleResidentVehicles(state,npcs,renderer,minute,eco=false){const visible=p=>{const q=renderer.project(p.x,1,p.z);return q.x>=-55&&q.x<=renderer.width+55&&q.y>=-55&&q.y<=renderer.height+55;},limit=eco?8:[8,12,18,24][renderer.quality??1],sort=(a,b)=>distance(a.pos,renderer.camera)-distance(b.pos,renderer.camera);const moving=npcs.filter(n=>n.vehicleId&&!n.busPassenger&&visible(n.pos)).map(n=>({id:n.vehicleId,key:n.id,owner:n.id,pos:n.pos,yaw:n.yaw,distance:n.vehicleDistance,parkingDepth:n.parkingDepth||0,parkingRamp:n.parkingRamp,color:collectionModel(n.vehicleId)?.color||n.npc.color,finish:collectionModel(n.vehicleId)?.finish,moving:true})).sort(sort).slice(0,limit);const movingIds=new Set(moving.map(n=>n.owner));const parked=residentParking(state,Math.floor(minute)).filter(v=>!v.virtual&&!movingIds.has(v.owner)&&visible(v.pos)).sort(sort).slice(0,Math.max(0,limit-moving.length));return [...moving,...parked];}

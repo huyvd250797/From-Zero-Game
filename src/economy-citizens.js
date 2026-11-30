@@ -31,7 +31,7 @@ export function citizenEconomyTick(s){const e=s.realEconomy;if(!e?.citizenWallet
  const day=Math.floor(e.at/1440),minute=e.at%1440,roster=citizenRoster(e.at,s),rows=scheduledCitizens(e.at,s),byId=new Map(rows.map(n=>[n.id,n]));publicAppropriation(s,roster.length);updateRetailForecast(s,roster,day);
  e.workforce={at:e.at,counts:{}};for(const c of roster){const n=byId.get(c.id);if(c.npc.age>=18&&!c.student&&!e.citizenWallets[c.id]?.employmentHold&&!e.citizenWallets[c.id]?.unemployed&&n?.activity==='work'&&arrivedForEconomy(s,c.id,n.place)&&n.inside&&n.place===c.job.id)e.workforce.counts[c.job.id]=(e.workforce.counts[c.job.id]||0)+1;}
  for(const c of roster){const w=e.citizenWallets[c.id],n=byId.get(c.id);if(!w||!n||!arrivedForEconomy(s,c.id,n.place))continue;
-  if(w.mobilityDay!==day){w.mobilityDay=day;const cash=balance(s,'NPC:'+c.id);w.travelModeOverride=c.vehicle==='BUS'&&(cash<14000||w.pendingFare)?'walk':c.vehicle==='TAXI'&&(cash<100000||w.pendingFare)?cash>=14000&&!w.pendingFare?'BUS':'walk':null;}observedCitizenFare(s,w,n);
+  if(w.mobilityDay!==day){w.mobilityDay=day;const cash=balance(s,'NPC:'+c.id);const usesBus=citizenSchedule(c,day).some(l=>l.journey);w.travelModeOverride=(c.vehicle==='BUS'||usesBus)&&(cash<14000||w.pendingFare)?'walk':c.vehicle==='TAXI'&&(cash<100000||w.pendingFare)?cash>=14000&&!w.pendingFare?'BUS':'walk':null;}observedCitizenFare(s,w,n);
   w.payrollDebts??=w.arrears?{[w.employer]:w.arrears}:{};
   if(w.day!==day){settleServiceOrder(s,w);
    if(w.workedMinutes>0&&c.npc.age>=18&&!c.student){const job=record(w.jobId||'JOB_TEMP');w.payrollDebts[w.employer]=(w.payrollDebts[w.employer]||0)+Math.floor(Math.min(480,w.workedMinutes)*job.pay/((job.payPeriod==='month'?30:1)*job.shiftMinutes));}

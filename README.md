@@ -1,3 +1,9 @@
+# From Zero V4.8.1 — Smart NPC Mobility & Underground Parking
+
+Bản nâng cấp trực tiếp V4.8.0, tập trung bãi đỗ ngầm logic, lịch trình di chuyển cư dân nội thành và ngân sách NPC hiển thị. **PARTIAL — chưa nghiệm thu production/thiết bị thật.** Xem [báo cáo V4.8.1](docs/RELEASE-V4.8.1.md) và [QA](docs/qa/v481/).
+
+---
+
 # From Zero V4.8.0 — Real Economy & Supply Chain
 
 Bổ sung chín nhóm đã chốt ngày30/11/2026 trên source V4.8.0 đã bàn giao; không rollback. **Chưa tự nghiệm thu stable hoặc FPS thiết bị thật.** Kết quả cuối: [báo cáo](docs/RELEASE-V4.8.0.md) và [QA JSON](docs/qa/v480-scope/results.json). Log v480/v480-continuation/v480-finish là lịch sử.

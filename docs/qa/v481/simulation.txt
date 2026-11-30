@@ -1,0 +1,6 @@
+roster 432 parking 335 home 339 virtual pairs 314
+{ walk: 78, drive: 333, bus: 21 }
+120 0 339 37
+450 47 271 5
+600 26 321 47
+1080 253 297 57

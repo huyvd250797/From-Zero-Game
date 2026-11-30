@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: existing city identities receive persistent accounts once with declared opening sources
+ok 1 - existing city identities receive persistent accounts once with declared opening sources
+  ---
+  duration_ms: 902.742113
+  type: 'test'
+  ...
+# Subtest: NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor
+ok 2 - NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor
+  ---
+  duration_ms: 15426.085391
+  type: 'test'
+  ...
+# Subtest: saving after daily payroll and retail preserves idempotency and actual receipts
+ok 3 - saving after daily payroll and retail preserves idempotency and actual receipts
+  ---
+  duration_ms: 2579.769507
+  type: 'test'
+  ...
+# Subtest: employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding
+ok 4 - employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding
+  ---
+  duration_ms: 67.307573
+  type: 'test'
+  ...
+# Subtest: six distinct school levels, four new sites, accessible doors and actual architecture
+ok 5 - six distinct school levels, four new sites, accessible doors and actual architecture
+  ---
+  duration_ms: 156.273383
+  type: 'test'
+  ...
+# Subtest: school enrollment charges once, requires location and age, survives save and counts attendance
+ok 6 - school enrollment charges once, requires location and age, survives save and counts attendance
+  ---
+  duration_ms: 33.248033
+  type: 'test'
+  ...
+# Subtest: 432 residents have deterministic weekday and weekend itineraries with continuous route endpoints
+ok 7 - 432 residents have deterministic weekday and weekend itineraries with continuous route endpoints
+  ---
+  duration_ms: 10457.266659
+  type: 'test'
+  ...
+# Subtest: students and teachers attend every school; home/work occupancy excludes outdoor avatars
+ok 8 - students and teachers attend every school; home/work occupancy excludes outdoor avatars
+  ---
+  duration_ms: 797.521473
+  type: 'test'
+  ...
+# Subtest: economic tiers select distinct vehicles, all nine civilian collection models and real bus legs
+ok 9 - economic tiers select distinct vehicles, all nine civilian collection models and real bus legs
+  ---
+  duration_ms: 10.872041
+  type: 'test'
+  ...
+# Subtest: render caps apply only to outside residents and do not reduce logical population
+ok 10 - render caps apply only to outside residents and do not reduce logical population
+  ---
+  duration_ms: 23.258106
+  type: 'test'
+  ...
+# Subtest: rounded police rider has valid distinct geometry and three bounded LODs
+ok 11 - rounded police rider has valid distinct geometry and three bounded LODs
+  ---
+  duration_ms: 49.964445
+  type: 'test'
+  ...
+# Subtest: population reaches 497 residents initially with unique IDs and continuous routes on weekdays and weekends
+ok 12 - population reaches 497 residents initially with unique IDs and continuous routes on weekdays and weekends
+  ---
+  duration_ms: 3922.750809
+  type: 'test'
+  ...
+# Subtest: reserved parking is exclusive and shared by the commute and the parked representation
+ok 13 - reserved parking is exclusive and shared by the commute and the parked representation
+  ---
+  duration_ms: 802.307864
+  type: 'test'
+  ...
+# Subtest: school pickup pairs meet at the same time and travel home together
+ok 14 - school pickup pairs meet at the same time and travel home together
+  ---
+  duration_ms: 2.207839
+  type: 'test'
+  ...
+# Subtest: resident purchase is recorded once after a completed visit and reproducible across reloads
+ok 15 - resident purchase is recorded once after a completed visit and reproducible across reloads
+  ---
+  duration_ms: 10.397936
+  type: 'test'
+  ...
+# Subtest: resident cars pause at existing junction signals
+ok 16 - resident cars pause at existing junction signals
+  ---
+  duration_ms: 2.321875
+  type: 'test'
+  ...
+# Subtest: closure holds incoming residents outside the boundary and restarts at the same position
+ok 17 - closure holds incoming residents outside the boundary and restarts at the same position
+  ---
+  duration_ms: 0.594409
+  type: 'test'
+  ...
+# Subtest: resolved dispatch removes the restriction and the fire truck returns via a valid route after reload
+ok 18 - resolved dispatch removes the restriction and the fire truck returns via a valid route after reload
+  ---
+  duration_ms: 17.006557
+  type: 'test'
+  ...
+# Subtest: rolling backup preserves previous valid save and unchanged writes do not rotate it
+ok 19 - rolling backup preserves previous valid save and unchanged writes do not rotate it
+  ---
+  duration_ms: 54.194395
+  type: 'test'
+  ...
+# Subtest: corrupt primary falls back to backup without overwriting valid copy
+ok 20 - corrupt primary falls back to backup without overwriting valid copy
+  ---
+  duration_ms: 6.513986
+  type: 'test'
+  ...
+# Subtest: checkpoint survives repeated autosaves after replacement
+ok 21 - checkpoint survives repeated autosaves after replacement
+  ---
+  duration_ms: 13.090585
+  type: 'test'
+  ...
+# Subtest: checkpoint can recover if both primary and rolling backup are corrupted
+ok 22 - checkpoint can recover if both primary and rolling backup are corrupted
+  ---
+  duration_ms: 5.695995
+  type: 'test'
+  ...
+# Subtest: stale writer cannot overwrite newer save
+ok 23 - stale writer cannot overwrite newer save
+  ---
+  duration_ms: 7.201159
+  type: 'test'
+  ...
+# Subtest: storage exception during backup retains primary
+ok 24 - storage exception during backup retains primary
+  ---
+  duration_ms: 3.853958
+  type: 'test'
+  ...
+# Subtest: invalid or oversized save does not alter stored state
+ok 25 - invalid or oversized save does not alter stored state
+  ---
+  duration_ms: 1.165179
+  type: 'test'
+  ...
+# Subtest: cache returns independent paths with bounded memory
+ok 26 - cache returns independent paths with bounded memory
+  ---
+  duration_ms: 836.176215
+  type: 'test'
+  ...
+# Subtest: rendering caps and background throttling do not change simulation data
+ok 27 - rendering caps and background throttling do not change simulation data
+  ---
+  duration_ms: 0.686749
+  type: 'test'
+  ...
+# Subtest: FPS meter measures completed frames and resets
+ok 28 - FPS meter measures completed frames and resets
+  ---
+  duration_ms: 1.159945
+  type: 'test'
+  ...
+# Subtest: worker precaches all required resources and serves offline without network
+ok 29 - worker precaches all required resources and serves offline without network
+  ---
+  duration_ms: 57.946334
+  type: 'test'
+  ...
+# Subtest: worker waits for explicit activation and cleans only own old cache
+ok 30 - worker waits for explicit activation and cleans only own old cache
+  ---
+  duration_ms: 6.397836
+  type: 'test'
+  ...
+# Subtest: worker install rejects incomplete network and preserves prior cache
+ok 31 - worker install rejects incomplete network and preserves prior cache
+  ---
+  duration_ms: 2.308987
+  type: 'test'
+  ...
+# Subtest: worker cache miss repairs from verified asset only; unrelated URLs not intercepted
+ok 32 - worker cache miss repairs from verified asset only; unrelated URLs not intercepted
+  ---
+  duration_ms: 2.940766
+  type: 'test'
+  ...
+# Subtest: failed install removes only incomplete new cache
+ok 33 - failed install removes only incomplete new cache
+  ---
+  duration_ms: 1.775761
+  type: 'test'
+  ...
+# Subtest: activation retains one previous verified-version shell and its fingerprinted assets only
+ok 34 - activation retains one previous verified-version shell and its fingerprinted assets only
+  ---
+  duration_ms: 4.475358
+  type: 'test'
+  ...
+# Subtest: 3 bidirectional lines serve exactly 14 canonical stops, all 30 directed segments walkable
+ok 35 - 3 bidirectional lines serve exactly 14 canonical stops, all 30 directed segments walkable
+  ---
+  duration_ms: 338.802513
+  type: 'test'
+  ...
+# Subtest: departure headways at least 60 minutes, staggered directions, terminal within operating hours
+ok 36 - departure headways at least 60 minutes, staggered directions, terminal within operating hours
+  ---
+  duration_ms: 2.359927
+  type: 'test'
+  ...
+# Subtest: multi-leg trip across districts transfers and ends at requested door, fare charged once
+ok 37 - multi-leg trip across districts transfers and ends at requested door, fare charged once
+  ---
+  duration_ms: 100.03473
+  type: 'test'
+  ...
+# Subtest: player on bus shares exact scheduled vehicle position through travel and dwell
+ok 38 - player on bus shares exact scheduled vehicle position through travel and dwell
+  ---
+  duration_ms: 30.687007
+  type: 'test'
+  ...
+# Subtest: taxi supports walkable street pickup, delay, exact fare, peak slowdown and no night bus
+ok 39 - taxi supports walkable street pickup, delay, exact fare, peak slowdown and no night bus
+  ---
+  duration_ms: 39.590426
+  type: 'test'
+  ...
+# Subtest: sidewalk preference is collision-safe on old and new map, no excess detour
+ok 40 - sidewalk preference is collision-safe on old and new map, no excess detour
+  ---
+  duration_ms: 33.55216
+  type: 'test'
+  ...
+# Subtest: resident ownership deterministic and independent of cash, daily choice changes with affordability
+ok 41 - resident ownership deterministic and independent of cash, daily choice changes with affordability
+  ---
+  duration_ms: 604.438567
+  type: 'test'
+  ...
+# Subtest: daily resident vehicle trips preserve route continuity and charge exact isolated expense
+ok 42 - daily resident vehicle trips preserve route continuity and charge exact isolated expense
+  ---
+  duration_ms: 39.439168
+  type: 'test'
+  ...
+# Subtest: parking includes resident occupied spots, is deterministic, bounded and preserves player state
+ok 43 - parking includes resident occupied spots, is deterministic, bounded and preserves player state
+  ---
+  duration_ms: 3580.522991
+  type: 'test'
+  ...
+# Subtest: vehicle and bus viewport budgets bounded at overview and Eco
+ok 44 - vehicle and bus viewport budgets bounded at overview and Eco
+  ---
+  duration_ms: 8.330191
+  type: 'test'
+  ...
+# Subtest: automatic traffic respects red stop line, green releases, peak reduces speed, junction exit not trapped
+ok 45 - automatic traffic respects red stop line, green releases, peak reduces speed, junction exit not trapped
+  ---
+  duration_ms: 1.104759
+  type: 'test'
+  ...
+# Subtest: 481 preserves census; underground slots have unique identity and finite capacity
+ok 46 - 481 preserves census; underground slots have unique identity and finite capacity
+  ---
+  duration_ms: 2.235771
+  type: 'test'
+  ...
+# Subtest: 481 scheduled descent and ascent connect to the same persistent parking slot
+ok 47 - 481 scheduled descent and ascent connect to the same persistent parking slot
+  ---
+  duration_ms: 3453.448246
+  type: 'test'
+  ...
+# Subtest: 481 viewport uses one ordinary pedestrian budget without deleting logical identities
+ok 48 - 481 viewport uses one ordinary pedestrian budget without deleting logical identities
+  ---
+  duration_ms: 0.527383
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27714.779892

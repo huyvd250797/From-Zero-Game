@@ -11,7 +11,8 @@ Trạng thái theo source và phạm vi kiểm tra; không tự nghiệm thu tha
 | M8 — Advanced Mass Transit & Economy | V4.5.0 | Elevated Metro System | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
 | M8 — Advanced Mass Transit & Economy | V4.6.0 | Underground Metro & Multilevel World | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
 | M8 — Advanced Mass Transit & Economy | V4.7.0 | Unified Public Transportation | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
-| M8 — Advanced Mass Transit & Economy | V4.8.0 | Real Economy & Supply Chain | PARTIAL — bản hiện tại, chưa đủ P0 |
+| M8 — Advanced Mass Transit & Economy | V4.8.0 | Real Economy & Supply Chain | PARTIAL — baseline kế thừa, chưa đủ P0 |
+| M8 — Hotfix bổ sung | V4.8.1 | Smart NPC Mobility & Underground Parking | PARTIAL — bản hiện tại, 48/48 test trọng tâm; chưa nghiệm thu |
 | M9 — Entertainment & Social Life | V4.9.0 | Tourism, Resorts & Hospitality | Chưa triển khai |
 | M9 — Entertainment & Social Life | V4.10.0 | Shopping, Food & Lifestyle | Chưa triển khai |
 | M9 — Entertainment & Social Life | V4.11.0 | Sports & Entertainment | Chưa triển khai |
@@ -30,3 +31,5 @@ Hotfix **V4.4.1 — Camera & World Rendering Performance** giữ riêng trong l�
 V4.8.0 ở vị trí 8/20, còn 12 mốc sau mốc mục tiêu. **40% chỉ đúng nếu cả tám mốc đã nghiệm thu; chưa có căn cứ ghi tiến độ hoàn thành là40% hoặc M8 hoàn tất4/4.**
 
 V4.9.0 mở đầu M9: cơ sở lưu trú, phòng/đặt phòng/check-in/out, sức chứa, dịch vụ và khách du lịch đi bằng giao thông thật. Cần hoàn tất các blocker kinh tế P0 của V4.8 trước khi coi nền tảng cung ứng/lương/chi tiêu đã đủ để triển khai du lịch. Không lấn scope V4.9 vào source hiện tại.
+
+V4.8.1 là hotfix bổ sung, không tăng số mốc roadmap chính. Hoàn thiện mobility liên nhóm, Metro/Park & Ride, queue, LOD và QA thiết bị trước khi coi bản ổn định.

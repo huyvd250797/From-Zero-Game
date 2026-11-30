@@ -1,3 +1,11 @@
+# V4.8.1 — Smart NPC Mobility & Underground Parking
+
+- Bãi đỗ ngầm có sức chứa hữu hạn theo loại xe, vị trí cổng hợp lệ và mã chỗ đỗ riêng; ưu tiên tại nhà và nơi làm việc, fallback bãi công cộng.
+- Lịch trình cư dân nội thành có chặng ra/vào hầm, trạng thái đỗ ảo, giữ danh tính xe và fallback bus; hỗ trợ hành trình ngày nghỉ.
+- Ẩn xe đỗ trong hầm khỏi render/va chạm mặt đất; thêm hình cổng và đoạn dốc, thông tin công suất trong inspector.
+- Ngân sách NPC thông thường dùng chung, ưu tiên actor tương tác/giao thông; cache lấy mẫu lịch trình.
+- QA: 48/48 test trọng tâm; native preview PASS; production chưa build do thiếu Three.js. Chưa hoàn thành toàn bộ P0, xem báo cáo.
+
 # V4.8.0 — Bổ sung chín nhóm đã chốt, 30/11/2026
 
 - Sửa bến nhiên liệu tự chặn xe tiếp tế, bổ sung nguồn cung hữu hạn có trả tiền; vốn lưu động/escrow/chi lương và chuyển việc có ngân sách.

@@ -31,6 +31,7 @@ function stopsOnPath(leg) {
 
 const phases = new WeakMap();
 function splitAtSignals(leg, day) {
+  if(leg.parkingRamp)return [leg];
   let stops = phases.get(leg.path);
   if (!stops) {
     stops = stopsOnPath(leg);
