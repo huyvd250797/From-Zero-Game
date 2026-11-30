@@ -1,0 +1,16 @@
+
+> from-zero@4.9.0 build
+> node scripts/build.mjs
+
+[BUILD PASS] Release branding
+
+[BUILD] JavaScript syntax
+JavaScript syntax check passed
+[BUILD PASS] JavaScript syntax
+
+[BUILD] Professional vehicle assets
+Professional vehicle catalog verified: 0 / 9 installed (fallbacks retained).
+[BUILD PASS] Professional vehicle assets
+
+[BUILD] Three.js dependency and module inventory
+[BUILD FAILED] Three.js dependency and module inventory: Three.js dependency missing. Run npm ci with npm Registry access. Use build:native-preview only for local fallback QA.

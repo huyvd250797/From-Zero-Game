@@ -1,3 +1,14 @@
+# V4.9.0 — Tourism, Resorts & Hospitality
+
+- Thêm 3 cơ sở lưu trú trên footprint landmark chưa sử dụng, 28 phòng, không thay thế bãi biển.
+- From Zero Travel trên smartphone và tại khách sạn: tìm/đặt phòng, escrow, check-in/out tại cửa, nghỉ, hủy/hoàn tiền, đánh giá.
+- Khách du lịch định danh riêng, 3 lượt tối đa/ngày (1/cơ sở), cap 12 đồng thời, lộ trình đi bộ regional, lưu trú 2 ngày và tham quan phụ thuộc thời tiết.
+- Sổ cái kinh tế hiện hữu, tiền khách đến từ EXTERNAL, tiền dư trả về EXTERNAL. Không tự sinh doanh thu; giữ chỗ không tính doanh thu.
+- Tồn kho mở đầu hữu hạn được mua và chuyển khỏi GATEWAY; dọn phòng tiêu hao vật tư, nước uống có thanh toán. Chặn đơn bổ sung nếu chưa có loading bay hợp lệ.
+- Ngân sách NPC dùng chung V4.8.1; bảo toàn dân số thường trú. Save tương thích dữ liệu cũ theo kiểm thử chọn lọc.
+- PARTIAL: khách đến/rời điểm đón khu vực bằng logic lịch trình, không phải chuyến bay/tàu thật; lao động khách sạn, giao hàng thực tế, sở hữu, nội thất chuyên sâu và benchmark chưa hoàn thành.
+- QA: 36/36 test chọn lọc, Native Preview PASS; build production thiếu Three.js. Xem docs/RELEASE-V4.9.0.md.
+
 # V4.8.1 — Smart NPC Mobility & Underground Parking
 
 - Bãi đỗ ngầm có sức chứa hữu hạn theo loại xe, vị trí cổng hợp lệ và mã chỗ đỗ riêng; ưu tiên tại nhà và nơi làm việc, fallback bãi công cộng.

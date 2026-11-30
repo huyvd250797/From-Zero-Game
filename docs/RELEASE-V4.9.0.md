@@ -1,0 +1,20 @@
+# From Zero V4.9.0 — Tourism, Resorts & Hospitality
+
+Status: PARTIAL / pending acceptance. Baseline: uploaded V4.8.1 Smart NPC Mobility & Underground Parking. No canonical Master Data edits intended.
+
+## Implemented
+- Reuse three regional inland tourism landmark sites, preserve residential roster and original beach IDs. Vịnh Ngọc Garden Resort (8 rooms), An Lạc Ocean Hotel (12), Green Garden Homestay (8). Existing building styles, not custom hotel interiors. Capacity and prices are gameplay design defaults.
+- Booking interval, room capacity, quote with seasonal and occupancy factors, escrow prepayment, stale request sequence, cancellation/no-show refund, check-in/out at reception (within 2.5 m, not driving), 60-minute rest action, review once on completion. Room can be held for future dates up to 30 days, 1–14 nights, 1–4 guests. Checkout after due time releases logical occupancy. No separate hotel room map.
+- NPC visitor lifecycle, local arrival point -> hotel -> attraction -> hotel -> checkout -> local departure point. Regional pedestrian route sampling (not actual aircraft/bus/metro passenger); visitors stay 2 days, up to 3 new per day and 12 active; no permanent resident expansion. Climate red flag prevents/interrupts outings. Automatic NPC review is based on service consumption. Attraction status is a logical visit at site entrance, not a beach swimming animation. Arrival and departure are local simulation boundaries, not external travel.
+- Tourist display actors enter common budgetResidentActors + presentation recovery. Hidden guests are kept in economic state. No separate model pool. No FPS claim. Travel timeline remains authoritative and is not a proof of physical arrival when visible actor is collision-delayed.
+- Existing ledger: single tourism idempotency stream, finite EXTERNAL account funds hotel opening capital and guests, unspent money returned on departure, escrow release counts room revenue, no cash created. Player category EXP_RENT, refunds INC_TEMP per existing finance API. Existing save lazily initializes tourism when economy ticks or travel screen opens.
+- Opening provisioning: finite stock paid from hotel accounts to EXTERNAL; same units removed from GATEWAY then issued at hotels with explicit HOTEL_OPENING_PROVISION origin. This is release opening stock, not a freight delivery. Wipes consumed per cleaning, water paid and consumed by guests. Dirty room blocks future offers until cleaning delay and available supplies. No real employee task/wage yet. Orders use existing createOrder only if loading bay exists and shared queue has spare capacity. Regional freight loading bays not verified; stock can run out and stop cleaning. UI reports this blocker.
+- Phone Travel app plus regional reception, navigation to hotel, occupancy and supplies. Tourism diagnostics in economyReport, save validator checks IDs, overlap, status, escrow and wallet conservation.
+
+## Verification
+- 36/36 selected tests: 7 new tourism tests plus underground parking, restaurant, population, coastal and world-expansion regression tests. Tests exercise logic; no browser visual interaction test.
+- 4-day direct tourism simulation: 12 admitted, 6 departed, 6 active; no money/stock reconciliation issue. Not a full-world stress test.
+- Wider regression attempt timed out (not a pass); see partial log. Native Preview build only. Production build cannot locate installed Three.js 0.180.0; npm ci with registry access required. No PC/mobile FPS benchmark.
+
+## Remaining P0/P1
+Actual aviation/ferry/bus/Metro arrival and departure manifests, tourism family/group/foreign profiles and fully multimodal route choice; physical arrival proof with blocked routes; staffing, payroll, operational shift scheduling, tax and complete logistics fulfillment; room interior, swimming/spa/yacht/water park activities, ownership, rating impact on demand and advanced seasonal demand; adaptive traffic/NPC full LOD and other V4.8.1 inherited blockers; full regression and browser production test. Do not mark V4.9.0 complete. Recommended to close P0 before V4.10.0.

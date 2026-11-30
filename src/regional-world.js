@@ -1,3 +1,4 @@
+import {hotelById} from './tourism-catalog.js';
 // The city keeps its original coordinate space. Region data is independent of render chunks.
 export const CORE_SIZE=384;
 export const WORLD=Object.freeze({min:-384,max:768,span:1152,seed:410062});
@@ -231,6 +232,7 @@ for(const district of regionalDistricts){
    interactive:!planned,planned,parking:{x:selected.door[0],z:selected.door[1]}}));
  }
 }
+for(let i=0;i<sites.length;i++){const p=sites[i],h=hotelById(p.id);if(h)sites[i]=Object.freeze({...p,name:h.name,h:h.height,style:h.style,type:'BTY_OFFICE',hours:[0,1440],icon:'🏨',hotel:true});}
 export const regionalSites=Object.freeze(sites);
 export const regionalPlaces=Object.freeze(sites.filter(p=>p.interactive||p.planned));
 export const regionalPlace=id=>regionalPlaces.find(p=>p.id===id);

@@ -10,7 +10,7 @@ const point=site=>({x:site.door[0],z:site.door[1]});
 const names=['An','Bình','Châu','Dũng','Hải','Hạnh','Khánh','Lan','Lâm','Minh','Ngân','Phúc','Quân','Sơn','Thảo','Vân'];
 const families=['Nguyễn','Trần','Lê','Phạm','Võ','Phan','Đỗ','Hồ'];
 const homes=regionalSites.filter(p=>p.kind==='residence'&&p.h);
-const jobs=regionalSites.filter(p=>!p.planned&&p.kind!=='residence'&&p.h);
+const jobs=regionalSites.filter(p=>!p.planned&&p.kind!=='residence'&&p.h&&!p.hotel);
 const districts=new Map(regionalDistricts.map(d=>[d.id,d]));
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 let roster;

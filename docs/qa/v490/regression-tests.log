@@ -1,0 +1,33 @@
+TAP version 13
+# Subtest: coastal tide changes depth, vehicle sweep rejects sea and ambience fades out inland
+ok 1 - coastal tide changes depth, vehicle sweep rejects sea and ambience fades out inland
+  ---
+  duration_ms: 2.040722
+  type: 'test'
+  ...
+# Subtest: player can wade, swim, save at sea and return to dry land on foot
+ok 2 - player can wade, swim, save at sea and return to dry land on foot
+  ---
+  duration_ms: 23.496471
+  type: 'test'
+  ...
+# Subtest: fishing consumes bait and sale credits the existing finance ledger
+ok 3 - fishing consumes bait and sale credits the existing finance ledger
+  ---
+  duration_ms: 4.385351
+  type: 'test'
+  ...
+# Subtest: distress return proceeds across simulated frames and restores dry position
+ok 4 - distress return proceeds across simulated frames and restores dry position
+  ---
+  duration_ms: 4.243373
+  type: 'test'
+  ...
+# Subtest: a regional resident uses their own vehicle and visits the beach before returning home
+ok 5 - a regional resident uses their own vehicle and visits the beach before returning home
+  ---
+  duration_ms: 23.014022
+  type: 'test'
+  ...
+
+Wider selected regression command timed out at 200 seconds; incomplete, not a PASS.

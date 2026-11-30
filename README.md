@@ -1,6 +1,6 @@
-# From Zero V4.8.1 — Smart NPC Mobility & Underground Parking
+# From Zero V4.9.0 — Tourism, Resorts & Hospitality
 
-Bản nâng cấp trực tiếp V4.8.0, tập trung bãi đỗ ngầm logic, lịch trình di chuyển cư dân nội thành và ngân sách NPC hiển thị. **PARTIAL — chưa nghiệm thu production/thiết bị thật.** Xem [báo cáo V4.8.1](docs/RELEASE-V4.8.1.md) và [QA](docs/qa/v481/).
+Bản nâng cấp trực tiếp V4.8.1: 3 cơ sở, 28 phòng, đặt/nhận/trả phòng, tiền giữ chỗ, khách tham quan theo tuyến đi bộ khu vực và ngân sách NPC dùng chung. **PARTIAL — chưa nghiệm thu production/thiết bị thật.** Xem [báo cáo V4.9.0](docs/RELEASE-V4.9.0.md) và [QA](docs/qa/v490/).
 
 ---
 

@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: coastal tide changes depth, vehicle sweep rejects sea and ambience fades out inland
+ok 1 - coastal tide changes depth, vehicle sweep rejects sea and ambience fades out inland
+  ---
+  duration_ms: 2.454544
+  type: 'test'
+  ...
+# Subtest: player can wade, swim, save at sea and return to dry land on foot
+ok 2 - player can wade, swim, save at sea and return to dry land on foot
+  ---
+  duration_ms: 23.126631
+  type: 'test'
+  ...
+# Subtest: fishing consumes bait and sale credits the existing finance ledger
+ok 3 - fishing consumes bait and sale credits the existing finance ledger
+  ---
+  duration_ms: 4.591017
+  type: 'test'
+  ...
+# Subtest: distress return proceeds across simulated frames and restores dry position
+ok 4 - distress return proceeds across simulated frames and restores dry position
+  ---
+  duration_ms: 10.441829
+  type: 'test'
+  ...
+# Subtest: a regional resident uses their own vehicle and visits the beach before returning home
+ok 5 - a regional resident uses their own vehicle and visits the beach before returning home
+  ---
+  duration_ms: 25.091037
+  type: 'test'
+  ...
+# Subtest: 65 named residents include all 25 unchanged canonical profiles and all 18 districts
+ok 6 - 65 named residents include all 25 unchanged canonical profiles and all 18 districts
+  ---
+  duration_ms: 25.753319
+  type: 'test'
+  ...
+# Subtest: old save gains population at current day without retrospective cash or contact changes
+ok 7 - old save gains population at current day without retrospective cash or contact changes
+  ---
+  duration_ms: 8.88629
+  type: 'test'
+  ...
+# Subtest: daily simulation advances offscreen, settles exactly once and preserves player balance
+ok 8 - daily simulation advances offscreen, settles exactly once and preserves player balance
+  ---
+  duration_ms: 725.591687
+  type: 'test'
+  ...
+# Subtest: utility decisions respond to low cash, fatigue, hunger and social isolation
+ok 9 - utility decisions respond to low cash, fatigue, hunger and social isolation
+  ---
+  duration_ms: 0.764873
+  type: 'test'
+  ...
+# Subtest: daily choices alter actual routes and day off excludes work
+ok 10 - daily choices alter actual routes and day off excludes work
+  ---
+  duration_ms: 3.796073
+  type: 'test'
+  ...
+# Subtest: 30 days of all residents produce valid continuous schedules, money identity and deterministic reload
+ok 11 - 30 days of all residents produce valid continuous schedules, money identity and deterministic reload
+  ---
+  duration_ms: 1258.509351
+  type: 'test'
+  ...
+# Subtest: relationship graph stays symmetric and rejects corrupted saves
+ok 12 - relationship graph stays symmetric and rejects corrupted saves
+  ---
+  duration_ms: 1.511295
+  type: 'test'
+  ...
+# Subtest: 432 scheduled background residents cover all districts and stay walkable at sampled times, no social identity
+ok 13 - 432 scheduled background residents cover all districts and stay walkable at sampled times, no social identity
+  ---
+  duration_ms: 5093.788233
+  type: 'test'
+  ...
+# Subtest: viewport budget caps background actors, preserves IDs and freezes animation when paused
+ok 14 - viewport budget caps background actors, preserves IDs and freezes animation when paused
+  ---
+  duration_ms: 11.531129
+  type: 'test'
+  ...
+# Subtest: presentation LOD does not mutate canonical simulation and frees offscreen actor state
+ok 15 - presentation LOD does not mutate canonical simulation and frees offscreen actor state
+  ---
+  duration_ms: 271.462108
+  type: 'test'
+  ...
+# Subtest: restaurant consumes actual ingredients, creates no immediate dish, rejects duplicate order and early pickup
+ok 16 - restaurant consumes actual ingredients, creates no immediate dish, rejects duplicate order and early pickup
+  ---
+  duration_ms: 52.922993
+  type: 'test'
+  ...
+# Subtest: meal survives save mid-cooking, becomes collectible only after elapsed cooking time, pickup once
+ok 17 - meal survives save mid-cooking, becomes collectible only after elapsed cooking time, pickup once
+  ---
+  duration_ms: 38.422095
+  type: 'test'
+  ...
+# Subtest: missing ingredient or remote customer causes no payment or stock mutation
+ok 18 - missing ingredient or remote customer causes no payment or stock mutation
+  ---
+  duration_ms: 13.243025
+  type: 'test'
+  ...
+# Subtest: uncollected expired meal refunds once and retains money/stock conservation
+ok 19 - uncollected expired meal refunds once and retains money/stock conservation
+  ---
+  duration_ms: 162.630431
+  type: 'test'
+  ...
+# Subtest: existing save gains three hotels, 28 rooms, conserved funding and unchanged regional population
+ok 20 - existing save gains three hotels, 28 rooms, conserved funding and unchanged regional population
+  ---
+  duration_ms: 48.681637
+  type: 'test'
+  ...
+# Subtest: reservation escrow, no duplicate request or overlapping room, cancellation returns exact cash
+ok 21 - reservation escrow, no duplicate request or overlapping room, cancellation returns exact cash
+  ---
+  duration_ms: 7.225193
+  type: 'test'
+  ...
+# Subtest: capacity and date guards; check-in requires physical arrival; dirty room waits for stock
+ok 22 - capacity and date guards; check-in requires physical arrival; dirty room waits for stock
+  ---
+  duration_ms: 8.958541
+  type: 'test'
+  ...
+# Subtest: no-show refund once; valid save roundtrip and tamper rejection
+ok 23 - no-show refund once; valid save roundtrip and tamper rejection
+  ---
+  duration_ms: 13.773986
+  type: 'test'
+  ...
+# Subtest: bounded guests, real regional route samples, day progression, exit and balanced ledger
+ok 24 - bounded guests, real regional route samples, day progression, exit and balanced ledger
+  ---
+  duration_ms: 356.73528
+  type: 'test'
+  ...
+# Subtest: tourists enter shared presentation budget without affecting permanent residents
+ok 25 - tourists enter shared presentation budget without affecting permanent residents
+  ---
+  duration_ms: 4.609074
+  type: 'test'
+  ...
+# Subtest: normal economy tick calls tourism, retains balances and save validation
+ok 26 - normal economy tick calls tourism, retains balances and save validation
+  ---
+  duration_ms: 17.645174
+  type: 'test'
+  ...
+# Subtest: 481 preserves census; underground slots have unique identity and finite capacity
+ok 27 - 481 preserves census; underground slots have unique identity and finite capacity
+  ---
+  duration_ms: 2.288912
+  type: 'test'
+  ...
+# Subtest: 481 scheduled descent and ascent connect to the same persistent parking slot
+ok 28 - 481 scheduled descent and ascent connect to the same persistent parking slot
+  ---
+  duration_ms: 5088.931796
+  type: 'test'
+  ...
+# Subtest: 481 viewport uses one ordinary pedestrian budget without deleting logical identities
+ok 29 - 481 viewport uses one ordinary pedestrian budget without deleting logical identities
+  ---
+  duration_ms: 0.527306
+  type: 'test'
+  ...
+# Subtest: world atlas preserves An Lạc and covers 9× the area with bounded independent chunks
+ok 30 - world atlas preserves An Lạc and covers 9× the area with bounded independent chunks
+  ---
+  duration_ms: 2.44714
+  type: 'test'
+  ...
+# Subtest: external terrain joins generated chunks and blocks water while bridges carry traffic
+ok 31 - external terrain joins generated chunks and blocks water while bridges carry traffic
+  ---
+  duration_ms: 33.427584
+  type: 'test'
+  ...
+# Subtest: all four gates are physically traversable and normal navigation returns from a far regional site
+ok 32 - all four gates are physically traversable and normal navigation returns from a far regional site
+  ---
+  duration_ms: 101.813152
+  type: 'test'
+  ...
+# Subtest: legacy in-city and new regional saves validate, with real regional fuel transactions
+ok 33 - legacy in-city and new regional saves validate, with real regional fuel transactions
+  ---
+  duration_ms: 40.802287
+  type: 'test'
+  ...
+# Subtest: regional identity, journey progress and daily income survive sampling far from loaded chunks
+ok 34 - regional identity, journey progress and daily income survive sampling far from loaded chunks
+  ---
+  duration_ms: 20.188822
+  type: 'test'
+  ...
+# Subtest: pedestrians can cross above the motorway and do not collide with cars below
+ok 35 - pedestrians can cross above the motorway and do not collide with cars below
+  ---
+  duration_ms: 2.561167
+  type: 'test'
+  ...
+# Subtest: regional assistance can dispatch and keep a return trip in the save
+ok 36 - regional assistance can dispatch and keep a return trip in the save
+  ---
+  duration_ms: 10.61668
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13926.228839
