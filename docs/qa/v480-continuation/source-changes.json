@@ -1,0 +1,37 @@
+{
+  "baseline": "uploaded V4.8.0 / previous delivered snapshot",
+  "added": [
+    "src/economy-owned-business.js",
+    "src/district-homes.js",
+    "src/economy-fisheries.js",
+    "src/economy-events.js",
+    "src/economy-freight-handoff.js",
+    "src/economy-restaurants.js",
+    "src/economy-banking.js",
+    "src/economic-indicators.js",
+    "src/three-economy.js",
+    "src/economy-citizens.js",
+    "src/economic-accounting.js"
+  ],
+  "changed": [
+    "src/airport-layout.js",
+    "src/economic-catalog.js",
+    "src/housing-state.js",
+    "src/social.js",
+    "src/main.js",
+    "src/scheduled-citizens.js",
+    "src/banking.js",
+    "src/housing.js",
+    "src/personal-finance.js",
+    "src/renderer-three.js",
+    "src/maritime.js",
+    "src/real-economy.js",
+    "src/aviation.js",
+    "src/business.js",
+    "src/household-world.js",
+    "src/recovery.js",
+    "src/economic-ledger.js",
+    "src/three-aviation.js"
+  ],
+  "unchangedSourceFiles": 223
+}

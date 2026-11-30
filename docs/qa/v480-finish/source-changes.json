@@ -1,0 +1,107 @@
+[
+  {
+    "path": "src/city-map.js",
+    "change": "modified",
+    "sha256": "b0ec9a6bbc6e3f733e9ca0414c52e5e21654ce3877fdf0d46fd292149f9a0836"
+  },
+  {
+    "path": "src/collision.js",
+    "change": "modified",
+    "sha256": "988f666efcf6224e74b36eaacbd8337591c86710e3efa1e347dd290486537e25"
+  },
+  {
+    "path": "src/economic-accounting.js",
+    "change": "modified",
+    "sha256": "9a19c863403c3470195e431b1122853e9482506980f4eb3931356991c234d28e"
+  },
+  {
+    "path": "src/economy-carriers.js",
+    "change": "added",
+    "sha256": "a21a4c2aa707763a7c53f0df386486bc13f4b73cccf0455f64b6b0075f5c5768"
+  },
+  {
+    "path": "src/economy-citizens.js",
+    "change": "modified",
+    "sha256": "c387f2a47a9a6008d53b154e35d64084fb7dc529bda938270ce97f809d4b6a38"
+  },
+  {
+    "path": "src/economy-extension-validation.js",
+    "change": "added",
+    "sha256": "d3fd0c0a63003cd1e741aa6e3001914517e57da55dc7cf6998918f09f82eb1c7"
+  },
+  {
+    "path": "src/economy-labor-market.js",
+    "change": "added",
+    "sha256": "32a6bb260a8b8e882a6a4c108587e814013771b7220ef3635e685a3651f292c8"
+  },
+  {
+    "path": "src/economy-retail-demand.js",
+    "change": "added",
+    "sha256": "2598da2938b8ea51b71d71421f19e6716c7df83d1ed05d588995f8d4310c112b"
+  },
+  {
+    "path": "src/economy-road-safety.js",
+    "change": "added",
+    "sha256": "7ff2e4aa4c18ba9904731340b5a1197aafcba6a0a1a35216556e51eaba851cfb"
+  },
+  {
+    "path": "src/economy-service-contracts.js",
+    "change": "added",
+    "sha256": "1b21e890a3f9478dfa225a56f8522fdf4787473659f9ef4eff49cdb9b6559647"
+  },
+  {
+    "path": "src/freight-control-geometry.js",
+    "change": "added",
+    "sha256": "7d75c8e6de5bb652c5b914bf9bffcc2e88aa7e2d3759e1feea0f3fe6eefe1a12"
+  },
+  {
+    "path": "src/main.js",
+    "change": "modified",
+    "sha256": "27751288d765fc224febc7993f234b01f5e90cd4537eea8fe345ab2e30fcee3e"
+  },
+  {
+    "path": "src/population.js",
+    "change": "modified",
+    "sha256": "4e51e5e40a23536086b5217f4672dc571a42dec9c46512d72db6827ed2ca82de"
+  },
+  {
+    "path": "src/real-economy.js",
+    "change": "modified",
+    "sha256": "8e1bc2826328e4c3cb66408e9704ddeebbab9d59937adee1e180cf4ec2367344"
+  },
+  {
+    "path": "src/regional-navigation.js",
+    "change": "modified",
+    "sha256": "b5d514d661a6f304e47041cbac1b8338b88db233714d6b1eb618fc306986f641"
+  },
+  {
+    "path": "src/renderer.js",
+    "change": "modified",
+    "sha256": "a15dc80eacbcd18879d8e2f60584fe5c9af9b9da7fd7021e23f71ca67ac776e8"
+  },
+  {
+    "path": "src/resident-itinerary.js",
+    "change": "modified",
+    "sha256": "d05aa5c49919671c5dc40220c842464c712cdaf95d8b021499b132994c636544"
+  },
+  {
+    "path": "src/scheduled-citizens.js",
+    "change": "modified",
+    "sha256": "2b822a1b9dc51a85763700c4fe0c39ac58d39dbeb65fe18dfec0598b82406889"
+  },
+  {
+    "path": "src/three-maritime.js",
+    "change": "modified",
+    "sha256": "faa09ab266706ae732745bcf14ee6d1ae7a30f43c6f96464547b2e003f97c499"
+  },
+  {
+    "path": "src/traffic-ai.js",
+    "change": "modified",
+    "sha256": "b48fe824ebb6ab3113a38caeeb5bc1edeee7b1e0df118d6c6c2ad240d8309359"
+  },
+  {
+    "path": "src/traffic-clearance.js",
+    "change": "modified",
+    "sha256": "510b00bbd58193d07e84fdef5e334fd46b1831f45e7f4272c4c26d1a59118edc"
+  }
+]

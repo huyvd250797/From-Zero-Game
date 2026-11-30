@@ -1,0 +1,18 @@
+[1129/215020.786646:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/ae9fdc0f-e294-4dba-81b2-48aa2fad2d3d
+world setup {
+  places: [
+    { id: 'lot_188_124', name: 'Chung cư Vườn Sông' },
+    { id: 'gac_224_32_b', name: 'Chợ Vườn Sông' },
+    { id: 'gac_320_32_b', name: 'Tháp Sen Đông' },
+    { id: 'gac_352_32_b', name: 'Siêu thị Đông An' },
+    { id: 'gac_224_96_b', name: 'Café Bờ Đông' },
+    { id: 'gac_256_96_a', name: 'Căn hộ Bến Xanh' }
+  ],
+  lots: 59
+}
+tower {"glError":0,"calls":116,"triangles":29808,"geometries":26}
+parking {"glError":0,"calls":102,"triangles":28386,"geometries":36}
+district {"glError":0,"calls":353,"triangles":105100,"geometries":71}
+PASS renewed world actual Three.js render; software renderer, no device FPS claim

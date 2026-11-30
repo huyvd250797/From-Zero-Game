@@ -1,3 +1,4 @@
+export const AIR_CARGO_GATE=Object.freeze({x:208,z:704});
 export const ALX={id:'ALX',name:'Sân bay quốc tế An Lạc',x:141,z:708,door:[141,708],w:32,d:18,type:'BTY_AIRPORT',icon:'✈',hours:[0,1440],district:'REG_7_4'};
 export const AIRFIELD={y:6.3,runway:{id:'ALX-R1',x1:26,x2:244,z:750,width:11},taxiZ:737,metro:{x:117,z:708},stands:[100,128,161,191].map((x,i)=>({id:'A'+(i+1),x,z:726})),terminal:{x:141,z:715}};
 export const DESTINATION={id:'HMT',name:'Hải Minh',fare:275000,layover:65};

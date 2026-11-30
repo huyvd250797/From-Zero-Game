@@ -1,0 +1,4 @@
+[1129/163827.527680:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/56acf888-5ea5-413d-90a9-6dc15344f6cc
+PASS M2 real NPC runtime {"error":0,"calls":101,"triangles":11715,"geometry":37,"realNpc":[{"id":"RES_REG_1019","stage":"Chờ Metro"},{"id":"RES_REG_1287","stage":"Chờ Metro"},{"id":"RES_REG_1083","stage":"Chờ Metro"},{"id":"RES_REG_1153","stage":"Đi Metro M2"}],"visible":[{"id":"RES_REG_1153","y":-10.96}],"softwareFrameP50":2.3999999999068677,"softwareFrameP95":5.899999999906868}

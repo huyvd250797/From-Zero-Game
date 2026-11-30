@@ -1,0 +1,141 @@
+{
+  "baseline": {
+    "error": 0,
+    "renderer": "SwiftShader software; wall time render + gl.finish, not device FPS/GPU timer",
+    "seed": "baseline default",
+    "width": 1100,
+    "height": 760,
+    "quality": 2,
+    "npc": 432,
+    "renderedCandidates": 179,
+    "economyInitialized": true,
+    "trains": 8,
+    "rows": [
+      {
+        "zoom": 3,
+        "p50": 7.700000001117587,
+        "p95": 19.699999999254942,
+        "calls": 108,
+        "triangles": 24518,
+        "geometries": 34,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      },
+      {
+        "zoom": 0.15,
+        "p50": 3.599999999627471,
+        "p95": 7.599999999627471,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 34,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "atlas"
+      },
+      {
+        "zoom": 3,
+        "p50": 10.5,
+        "p95": 24.299999998882413,
+        "calls": 329,
+        "triangles": 54445,
+        "geometries": 34,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      },
+      {
+        "zoom": 0.15,
+        "p50": 2.300000000745058,
+        "p95": 5.5,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 34,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "atlas"
+      },
+      {
+        "zoom": 3,
+        "p50": 1145.0999999996275,
+        "p95": 2145.300000000745,
+        "calls": 329,
+        "triangles": 54445,
+        "geometries": 34,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      }
+    ]
+  },
+  "after": {
+    "error": 0,
+    "renderer": "SwiftShader software; wall time render + gl.finish, not device FPS/GPU timer",
+    "seed": "baseline default",
+    "width": 1100,
+    "height": 760,
+    "quality": 2,
+    "npc": 432,
+    "renderedCandidates": 179,
+    "economyInitialized": true,
+    "trains": 8,
+    "rows": [
+      {
+        "zoom": 3,
+        "p50": 5.599999999627471,
+        "p95": 9.5,
+        "calls": 108,
+        "triangles": 24518,
+        "geometries": 35,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      },
+      {
+        "zoom": 0.15,
+        "p50": 2,
+        "p95": 4.199999999254942,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 35,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "atlas"
+      },
+      {
+        "zoom": 3,
+        "p50": 6.099999999627471,
+        "p95": 8.5,
+        "calls": 108,
+        "triangles": 24518,
+        "geometries": 35,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      },
+      {
+        "zoom": 0.15,
+        "p50": 1.800000000745058,
+        "p95": 3.199999999254942,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 35,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "atlas"
+      },
+      {
+        "zoom": 3,
+        "p50": 269.7999999988824,
+        "p95": 754.5,
+        "calls": 329,
+        "triangles": 54445,
+        "geometries": 35,
+        "textures": 22,
+        "cache": 0,
+        "viewMode": "3d"
+      }
+    ]
+  },
+  "comparison": "Same nominal camera/quality/seed/viewports; concurrent CPU load and asynchronous object-building completion differ. Raw results only: no FPS percentage claim. Both overview steps0WebGLdraw calls, not total Canvas2D cost. Near software-render p95 remains high on final fully built view; target hardware FPS NOT VERIFIED."
+}

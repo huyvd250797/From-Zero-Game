@@ -1,0 +1,4 @@
+[1130/053644.863429:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/af0cfd46-6119-409d-b2fd-dd2f9017f2c1
+PASS actual freight render/cargo/active and parked night lamps {"active":{"id":"TRUCK_AL_03","sourceKind":"real engine fixture; two actual orders; no integrated NPC economy in this isolated render fixture","loadedLotIds":["LOT-61"],"lamps":4,"drawCalls":104,"triangles":53956,"glError":0},"stopped":{"id":"TRUCK_AL_03","lamps":0,"minutes":2525,"phase":"port","glError":0}}

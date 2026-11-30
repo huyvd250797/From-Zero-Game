@@ -1,3 +1,8 @@
+import{refuelOperator}from'./economy-transport-costs.js';
+import{advanceFreightRoute}from'./real-economy.js';
+import{loadExport,updateExportCustody,settleExport}from'./economy-exports.js';
+import {receiveFreight} from './economy-freight-handoff.js';
+import {ensureFishery,receiveFish,buyFish} from './economy-fisheries.js';
 import {maritimeNpcBusy,maritimeNpcTick,validMaritimeResident} from './maritime-residents.js';
 import {PORTS,portList,vesselSpecs,DISTANCE_SPEED,FARE,BOAT_PRICE,WAIT_BERTH,FISHING_GROUND,
  distance,bearing,mix,headingMix,sweptHull} from './maritime-chart.js';
@@ -32,10 +37,11 @@ export function setupMaritime(at){
 const manifestAt=(m,where)=>m.containers.filter(c=>c.where===where);
 const content=(m,id)=>m.containers.find(c=>c.id===id);
 const moveContainer=(c,where,slot=null)=>{c.where=where;c.slot=slot;};
-const availableYard=m=>YARD.findIndex((_,i)=>!m.containers.some(c=>c.where==='yard'&&c.slot===i)&&!(m.crane?.dest==='yard'&&m.crane.slot===i)&&m.truck.transfer?.slot!==i);
+const availableYard=m=>YARD.findIndex((_,i)=>!m.containers.some(c=>c.where==='yard'&&c.slot===i)&&!(m.crane?.dest==='yard'&&m.crane.slot===i)&&m.truck.transfer?.slot!==i&&m.truck.exportYardSlot!==i);
 const availableDeck=m=>Array.from({length:vesselSpecs.cargo.capacity},(_,i)=>i).find(i=>!m.containers.some(c=>c.where==='ship'&&c.slot===i));
 const closePort=(s,key)=>!s.riding&&!s.transport?.active&&distance(s.pos,PORTS[key].shore)<=4;
 const start=(ship,route,target,m)=>{
+ if(ship.kind!=='personal'&&ship.fuel<shipRoute(route).total*.003+2){if(ship.port)m.berths[ship.port]=ship.id;ship.reason='FUEL_RESERVE_HOLD';return false;}
  ship.route=route;ship.target=target;ship.progress=0;ship.phase='sailing';ship.departAt=m.at;ship.arrivedAt=null;ship.trip++;
  ship.reason=null;ship.port=null;
 };
@@ -48,7 +54,7 @@ function obstructed(m,ship,point){
  return Object.values(m.ships).some(other=>other!==ship&&other.phase!=='offmap'&&distance(point,other.pos)<
   (ship.kind==='cargo'||other.kind==='cargo'?12:(vesselSpecs[ship.kind].width+vesselSpecs[other.kind].width)*.72+1.3));
 }
-function sail(m,ship,weather){
+function sail(m,ship,weather,s){if(s.realEconomy&&ship.fuel<=0){ship.reason='OUT_OF_FUEL';ship.speed=0;ship.phase='waiting';return;}
  const r=shipRoute(ship.route),spec=vesselSpecs[ship.kind],remaining=r.total-ship.progress;
  const leaving=Math.min(1,(ship.progress+5)/27),entering=Math.min(1,(remaining+2)/30);
  const limit=spec.speed*(1-(weather.wind||0)*.31-(weather.storm||0)*.18);
@@ -62,7 +68,7 @@ function sail(m,ship,weather){
   if((approach&&!requestBerth(m,ship,ship.target))||!sweptHull(ship.pos,q,q.yaw,m.at,spec,loaded)||obstructed(m,ship,q)){
    ship.speed=0;ship.phase='waiting';ship.reason=ship.reason||'Luồng tàu đang bị cản hoặc thiếu độ sâu';return;
   }
-  ship.pos={x:q.x,z:q.z};ship.yaw=q.yaw;ship.progress=next;
+  if(s.realEconomy)ship.fuel=Math.max(0,ship.fuel-Math.hypot(q.x-ship.pos.x,q.z-ship.pos.z)*.003);ship.pos={x:q.x,z:q.z};ship.yaw=q.yaw;ship.progress=next;
   if(next>=r.total)break;
  }
  ship.phase='sailing';ship.reason=null;
@@ -91,15 +97,16 @@ function launchCrane(m,container,dest,slot=null){
  moveContainer(container,'crane');
  return true;
 }
-function cargoTick(m,weather){
+function cargoTick(m,weather,s){
  const cargo=m.ships.cargo,closed=flag(weather)==='red';
  if(m.crane&&closed){m.crane.end++;m.crane.start++;return;}
  if(m.crane&&m.at>=m.crane.end){
   const job=m.crane,c=content(m,job.id);
-  moveContainer(c,job.dest,job.slot);m.crane=null;
+  moveContainer(c,job.dest,job.slot);if(s.realEconomy)updateExportCustody(s,'SEA_'+c.id,job.dest,job.dest==='ship'?cargo.id:m.truck.id);m.crane=null;
  }
  if(cargo.phase==='offmap'&&m.at>=cargo.next&&!closed){
   for(const c of manifestAt(m,'ship').filter(x=>x.flow==='export')){
+   if(s.realEconomy&&!settleExport(s,'SEA_'+c.id,m.at))return;
    m.exported+=c.units;m.containers.splice(m.containers.indexOf(c),1);
   }
   createCargo(m);start(cargo,'inbound','cargo',m);
@@ -121,6 +128,7 @@ export function prepareLogistics(routeBuilder){
  deliveryRoutes={toWarehouse:[TRUCK_BAY,YARD_ENTRANCE,TRUCK_TERMINAL,...there.path],toPort:[WAREHOUSE,...back.path,YARD_ENTRANCE,TRUCK_BAY]};
 }
 function driveTruck(s,m,routeBuilder){
+ if(m.truck.economyJobId)return;if(s.realEconomy&&((m.truck.condition??100)<=0||(m.truck.fuelML??100000)<=0)){m.truck.reason=(m.truck.condition??100)<=0?'VEHICLE_BROKEN':'OUT_OF_FUEL';return;}
  prepareLogistics(routeBuilder);
  const t=m.truck;
  if(t.phase==='port'){
@@ -138,15 +146,15 @@ function driveTruck(s,m,routeBuilder){
  }
  if(t.phase==='warehouse'){
   if(m.at<t.next||!deliveryRoutes)return;
-  // Existing delivered goods remain stored. Exports are a separately recorded warehouse source.
-  if(m.created<m.delivered&&availableYard(m)>=0){
-   const id=++m.orders;const units=Math.min(10,m.delivered-m.created);
-   m.created+=units;m.containers.push({id,type:'20 ft',goods:'Hàng xuất kho An Lạc',units,flow:'export',where:'truck',slot:null});t.load=id;
-  }
+  // The export container refers to existing paid warehouse lots, never a synthetic warehouse source.
+  if(s.realEconomy&&availableYard(m)>=0){const id=m.orders+1,o=loadExport(s,'sea',t.id,'SEA_'+id);if(o){t.exportYardSlot=availableYard(m);const units=Math.max(1,Math.ceil(o.qty*({ITM_RICE:250,ITM_WIPES:500,EC_BRAN:1000}[o.product]||500)/20000));m.orders=id;m.created+=units;m.containers.push({id,type:'20 ft',goods:o.product,units,flow:'export',where:'truck',slot:null,exportOrderId:o.id});t.load=id;}}
+  else if(!s.realEconomy&&m.created<m.delivered&&availableYard(m)>=0){const id=++m.orders,units=Math.min(10,m.delivered-m.created);m.created+=units;m.containers.push({id,type:'20 ft',goods:'Hàng xuất kho An Lạc',units,flow:'export',where:'truck',slot:null});t.load=id;}
   t.phase='toPort';t.progress=0;return;
  }
  if(!deliveryRoutes)return;
- const path=deliveryRoutes[t.phase];let distanceLeft=38;
+ const path=deliveryRoutes[t.phase];
+ if(s.realEconomy){t.legacyRoad??={phase:t.phase,path:path.map(p=>({...p})),distance:0};if(t.legacyRoad.phase!==t.phase)t.legacyRoad={phase:t.phase,path:[{...t.pos},...path.slice(1)],distance:0};if(!advanceFreightRoute(s,t,t.legacyRoad,path.at(-1)))return;t.progress=path.length-1;}else{
+ let distanceLeft=38;
  while(distanceLeft>0&&t.progress<path.length-1){
   const next=path[t.progress+1],d=distance(t.pos,next);
   if(d>.001)t.yaw=bearing(t.pos,next);
@@ -160,6 +168,8 @@ function driveTruck(s,m,routeBuilder){
   if(d>distanceLeft){t.pos=candidate;break;}
   t.pos={...next};distanceLeft-=d;t.progress++;
  }
+
+ }
  if(t.progress<path.length-1)return;
  if(t.load){
   const c=content(m,t.load);
@@ -169,15 +179,15 @@ function driveTruck(s,m,routeBuilder){
   }else{
    if(t.transfer){
     if(m.at<t.transfer.end)return;
-    moveContainer(c,'yard',t.transfer.slot);t.transfer=null;
+    moveContainer(c,'yard',t.transfer.slot);t.transfer=null;delete t.exportYardSlot;
    }else{
-    const slot=availableYard(m);if(slot<0){t.reason='Bãi đầy';return;}
+    const slot=t.exportYardSlot??availableYard(m);if(slot<0){t.reason='Bãi đầy';return;}
     t.transfer={id:c.id,slot,start:m.at,end:m.at+3,outbound:false};
     return;
    }
   }
  }
- t.load=null;t.reason=null;
+ t.load=null;t.reason=null;delete t.legacyRoad;
  t.phase=t.phase==='toWarehouse'?'warehouse':'port';t.next=m.at+6;t.progress=0;
 }
 const enRoute=ship=>ship.phase==='sailing'||ship.phase==='waiting';
@@ -193,7 +203,7 @@ function ferryTick(m,weather){
  }
  m.berths[ship.port]=null;start(ship,opp,opp,m);
 }
-function fishTick(m,weather){
+function fishTick(m,weather,s){
  const ship=m.ships.fish;
  if(m.at<ship.next)return;
  if(enRoute(m.ships.ferry)&&(ship.phase==='berth'||ship.phase==='fishing')){ship.reason='Chờ phà qua luồng đảo';return;}
@@ -202,9 +212,10 @@ function fishTick(m,weather){
   start(ship,'fishIn','fish',m);return;
  }
  if(ship.phase==='berth'&&m.catching){
+  if(s.realEconomy&&!receiveFish(s,m.catching)){ship.reason='Kho cá đầy · chờ bốc dỡ';return;}
   m.landed+=m.catching;m.catching=0;
   const lot=Math.min(m.landed-m.sold,9);
-  m.sold+=lot;m.sales+=lot*27000;ship.next=m.at+HOUR*5;return;
+  if(!s.realEconomy){m.sold+=lot;m.sales+=lot*27000;}ship.next=m.at+HOUR*5;return;
  }
  if(ship.phase==='berth'&&flag(weather)!=='red'){
   m.berths.fish=null;start(ship,'fishOut','grounds',m);
@@ -332,6 +343,7 @@ function rescueTick(s,m){
  }else if(move(r,rescueBase)){r.phase='berth';r.speed=0;m.rescue=null;}
 }
 export function buyLandedFish(s){
+ if(s.realEconomy)return buyFish(s);
  const m=s.maritime;
  if(!m||!closePort(s,'fish')||m.sold<=0||m.sold-(m.retail||0)<=0||itemCount(s)>=config.inventoryCapacity||
     !cashChange(s,-29000,'EXP_FOOD','Hải sản tàu Bình Minh 06'))return false;
@@ -344,12 +356,13 @@ export function maritimeTick(s,routeBuilder){
  m.at=s.minutes;
  if(m.at%180===0){
   const delivered=manifestAt(m,'warehouse')[0];
-  if(delivered){m.consumed+=delivered.units;m.containers.splice(m.containers.indexOf(delivered),1);}
+  if(delivered&&(!s.realEconomy||receiveFreight(s,delivered,'sea'))){m.consumed+=delivered.units;m.containers.splice(m.containers.indexOf(delivered),1);}
  }
  const weather=climateAt(m.at);
  for(const ship of Object.values(m.ships)){
   ship.last={...ship.pos};
-  if(ship.phase==='sailing'||ship.phase==='waiting')sail(m,ship,weather);
+  if(s.realEconomy&&['berth','offmap'].includes(ship.phase)&&ship.fuel<75&&ship.kind!=='personal'){const loc=ship.phase==='offmap'?'GATEWAY':'PORT_STORE',amount=Math.min(25,100-ship.fuel);if(refuelOperator(s,ship,amount,loc))ship.fuel+=amount;}
+  if(ship.phase==='sailing'||ship.phase==='waiting')sail(m,ship,weather,s);
  }
  const p=m.passenger;
  if(p?.phase.startsWith('boat')){
@@ -372,7 +385,7 @@ export function maritimeTick(s,routeBuilder){
    }
   }
  }else advancePassenger(s,m);
- maritimeNpcTick(m);fishTick(m,weather);ferryTick(m,weather);cargoTick(m,weather);rescueTick(s,m);
+ if(s.realEconomy)ensureFishery(s);maritimeNpcTick(m,s);fishTick(m,weather,s);ferryTick(m,weather);cargoTick(m,weather,s);rescueTick(s,m);
  m.truck.last={...m.truck.pos};
  driveTruck(s,m,routeBuilder);
 }
@@ -414,6 +427,7 @@ export function validMaritime(s){
  const t=m.truck;
  if(!finite(t.pos)||!finite(t.last)||t.id!=='TRUCK_AL_01'||!Number.isFinite(t.yaw)||!int(t.progress)||
     !['port','warehouse','toPort','toWarehouse'].includes(t.phase))return false;
+ if(t.exportYardSlot!==undefined&&(!int(t.exportYardSlot)||t.exportYardSlot>=YARD_SIZE))return false;
  if(t.transfer&&(!int(t.transfer.id)||!int(t.transfer.slot)||t.transfer.slot>=YARD_SIZE||!int(t.transfer.start)||!int(t.transfer.end)||typeof t.transfer.outbound!=='boolean'))return false;
  if(m.ticket&&(!['mainland','island'].includes(m.ticket.port)||!int(m.ticket.at)||m.ticket.at>s.minutes||
    !int(m.ticket.legs)||m.ticket.legs>2||(!m.ticket.legs&&!m.passenger)))return false;

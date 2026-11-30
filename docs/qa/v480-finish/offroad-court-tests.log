@@ -1,0 +1,23 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (61.797284ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4449.621627ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.79411ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.888141ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.205885ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.296496ms)
+✔ save extension rejects orphan service providers, unordered employment histories and foreign road reservations (679.508129ms)
+✔ one depot exit owner is retained through apron turn, parked neighboring carriers remain outside exit path (3593.169464ms)
+✔ new economic year preserves the registered citizen identities and never creates an unfunded ambient worker (8.381284ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (5148.629799ms)
+✔ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (419.11727ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.302876ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (5.203612ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (8.548656ms)
+✔ export is recognized only after physical road delivery to the declared outside-market gateway (193.816781ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10397.811282

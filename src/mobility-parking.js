@@ -1,3 +1,4 @@
+import {roadAt} from './road-rules.js';
 import {scheduledCitizens} from './scheduled-citizens.js';
 import {collectionModel,collectionFootprint} from './vehicle-collection.js';
 import {npcWorld,npcSchedule} from './social.js';
@@ -41,7 +42,7 @@ export function residentParking(state, minute = state.minutes) {
 
 function parkedResident(n, id, pos, lot) {
   const model = collectionModel(id);
-  return {id, key: n.id, owner: n.id, pos, yaw: 0, color: model?.color || n.npc.color, finish: model?.finish, lot};
+  return {id, moving:false, parked:true, engineOn:false, key: n.id, owner: n.id, pos, yaw: 0, color: model?.color || n.npc.color, finish: model?.finish, lot};
 }
 
 function legacySpace(id, base, occupied) {
@@ -49,7 +50,7 @@ function legacySpace(id, base, occupied) {
   for (const [dx, dz] of [[3,0],[-3,0],[0,3],[0,-3],[4,3],[-4,-3],[4,-3],[-4,3]]) {
     const p = {x: base.x + dx, z: base.z + dz};
     if (occupied.some(v => distance(v.pos, p) < 3.4) || !segmentClear(base, p)) continue;
-    if ([-1, 1].every(x => [-1, 1].every(z => walkable(p.x + x * hw, p.z + z * hl)))) return p;
+    if ([-1, 1].every(x => [-1, 1].every(z => walkable(p.x + x * hw, p.z + z * hl)&&!roadAt({x:p.x+x*hw,z:p.z+z*hl})))) return p;
   }
   return null;
 }

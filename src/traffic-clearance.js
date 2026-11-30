@@ -4,7 +4,7 @@ import {COLLECTION_IDS,collectionFootprint} from './vehicle-collection.js';
 // Three overlapping discs approximate the footprint without blocking an entire adjacent lane.
 const sizes={...Object.fromEntries(COLLECTION_IDS.map(id=>[id,collectionFootprint(id)])),pedestrian:[.26,.26],VEH_BIKE:[.28,.9],VEH_MOTO:[.32,.95],VEH_CAR:[.7,1.48],VEH_EV:[.7,1.48],VEH_LUX:[.75,1.65],VEH_TRUCK:[.86,2],BUS:[.86,2.34],TAXI:[.7,1.48]};
 export const CLEARANCE=.45;
-const size=a=>sizes[a.kind==='pedestrian'?'pedestrian':a.id]||sizes.VEH_CAR;
+const size=a=>a.footprint||sizes[a.kind==='pedestrian'?'pedestrian':a.id]||sizes.VEH_CAR;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function discs(a){const [r,l]=size(a),d=Math.max(0,l-r),s=Math.sin(a.yaw||0),c=Math.cos(a.yaw||0);return (d?[-d,0,d]:[0]).map(k=>({x:a.pos.x+s*k,z:a.pos.z+c*k,r}));}
 export function footprintGap(a,b){if(!a?.pos||!b?.pos||separatedByElevation(a,b))return Infinity;if(distance(a.pos,b.pos)>10)return distance(a.pos,b.pos)-size(a)[1]-size(b)[1];let gap=Infinity;for(const x of discs(a))for(const y of discs(b))gap=Math.min(gap,distance(x,y)-x.r-y.r);return gap;}

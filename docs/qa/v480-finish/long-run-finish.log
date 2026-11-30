@@ -1,0 +1,16 @@
+{"day":1,"cpuWallMs":9230.161509000001,"money":{"opening":9015180000,"sources":944472170,"sinks":0,"current":9959652170},"lots":454,"orders":4,"activeOrders":1,"completed":3,"issues":[],"citizens":432,"earned":85979208,"arrears":0,"employmentHolds":0,"buyers":278,"ledger":256,"validSave":true}
+{"day":7,"cpuWallMs":35840.383878,"money":{"opening":9015180000,"sources":1202074690,"sinks":0,"current":10217254690},"lots":202,"orders":57,"activeOrders":16,"completed":56,"issues":[],"citizens":432,"earned":261783265,"arrears":0,"employmentHolds":0,"buyers":324,"ledger":256,"validSave":true}
+{"day":30,"cpuWallMs":40080.170322000005,"money":{"opening":9015180000,"sources":2187336050,"sinks":0,"current":11202516050},"lots":285,"orders":57,"activeOrders":16,"completed":56,"issues":[],"citizens":432,"earned":1003067996,"arrears":0,"employmentHolds":0,"buyers":324,"ledger":256,"validSave":true}
+file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/src/economy-labor-market.js:7
+ const adults=roster.filter(c=>!c.student&&c.npc.age>=18&&e.citizenWallets[c.id].employer!=='CITY');
+                                                                                 ^
+
+TypeError: Cannot read properties of undefined (reading 'employer')
+    at file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/src/economy-labor-market.js:7:82
+    at Array.filter (<anonymous>)
+    at planLaborDay (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/src/economy-labor-market.js:7:22)
+    at citizenEconomyTick (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/src/economy-citizens.js:62:2)
+    at economyTick (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/src/real-economy.js:210:295)
+    at file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/scripts/economy-city-long-run.mjs:2:354
+
+Node.js v24.22.3

@@ -1,0 +1,12 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (54.011844ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4522.994782ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.496422ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.410522ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9679.050881

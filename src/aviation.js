@@ -1,6 +1,10 @@
+import{refuelOperator,payObservedFare}from'./economy-transport-costs.js';
+import{loadExport,updateExportCustody,settleExport}from'./economy-exports.js';
+import {groundHeight} from './regional-world.js';
+import {receiveFreight} from './economy-freight-handoff.js';
 import {regionalRoster} from './regional-population.js';
 import {regionalRoute} from './regional-navigation.js';
-import {AIRCRAFT,AIRFIELD,ALX,DESTINATION,point,groundRoutes,floorRoute,gateWalk,onAirportDoor} from './airport-layout.js';
+import {AIR_CARGO_GATE,AIRCRAFT,AIRFIELD,ALX,DESTINATION,point,groundRoutes,floorRoute,gateWalk,onAirportDoor} from './airport-layout.js';
 import {climateAt} from './dynamic-climate.js';
 import {cashChange} from './survival-state.js';
 
@@ -21,14 +25,15 @@ function soften(points){
  return [...result,points.at(-1)];
 }
 const routes=AIRCRAFT.map((_,i)=>Object.fromEntries(Object.entries(groundRoutes(i)).map(([key,points])=>[key,soften(points)])));
-const vehiclePath=[point(208,724),point(204,728),point(196,729),point(192.8,726)];
+let cargoPath;const vehiclePath=()=>cargoPath??=[point(208,724),point(204,728),point(196,729),point(192.8,726),point(204,728),point(208,724),point(208,714),point(AIR_CARGO_GATE.x,AIR_CARGO_GATE.z,groundHeight(AIR_CARGO_GATE.x,AIR_CARGO_GATE.z))];
 export function cargoVehiclePose(m,fraction=0){
- const job=m?.cargo;
+ if(m?.exportCargo?.where==='cart')return trackPoint(vehiclePath(),1-Math.min(1,Math.max(0,(m.at-m.exportCargo.since+fraction)/7)));const job=m?.cargo;
+ if(job?.where==='returning'){return trackPoint(vehiclePath(),1-Math.min(1,(m.at-job.returnStarted+fraction)/7));}
  if(job?.where==='truck'){
   const progress=Math.max(0,Math.min(1,(m.at-job.since+fraction)/14));
-  return trackPoint(vehiclePath,progress<.5?progress*2:2-progress*2);
+  return trackPoint(vehiclePath(),job.heldAtWarehouse?1:progress<.5?progress*2:2-progress*2);
  }
- return {...vehiclePath[0],yaw:0};
+ return {...vehiclePath()[0],yaw:0};
 }
 const num=(x,max=Infinity)=>Number.isFinite(x)&&x>=0&&x<=max;
 const int=(x,max)=>Number.isSafeInteger(x)&&num(x,max);
@@ -116,21 +121,21 @@ function journeyTick(s,m){
  }
 }
 const changeJourney=(j,stage,m)=>{j.stage=stage;j.since=m.at;};
-function fly(m,p,closed){
+function fly(m,p,closed,s){
  const t=age(p,m),phase=p.phase;
  p.delayed=false;
  if(phase==='parked'&&m.at>=p.due&&!(m.journey?.i===p.i&&m.journey.stage==='exit')){
   p.flight=flightId(p);change(p,'service',m);
 
  }else if(phase==='service'){
-  p.fuel=Math.min(100,p.fuel+2);
+  const amount=Math.min(2,100-p.fuel);if(s.realEconomy&&amount&&!refuelOperator(s,p,amount,'AIR_CARGO')){p.delayed=true;p.reason='FUEL_STOCK_OR_PAYMENT_HOLD';return;}p.fuel=Math.min(100,p.fuel+2);
   if(t>=18&&p.condition<68){p.condition=Math.min(100,p.condition+2);return;}
   if(t>=18){
    change(p,'boarding',m);
    if(m.booking?.i===p.i&&!m.journey){m.booking.expired=true;if(m.bags)m.bags.where='reserved';}
   }
  }else if(phase==='boarding'){
-  const waiting=m.journey?.i===p.i&&m.journey.stage!=='aboard'||p.i===2&&m.resident?.stage==='boarding';
+  const waiting=p.i===3&&m.exportCargo?.where==='cart'||m.journey?.i===p.i&&m.journey.stage!=='aboard'||p.i===2&&m.resident?.stage==='boarding';
   if(t<16||waiting)return;
   p.delayed=closed||!!m.active;
   if(!p.delayed){m.active=p.id;change(p,'taxiOut',m);}
@@ -168,7 +173,7 @@ function airportResidentPlan(){
  }
  return residentPlan=null;
 }
-function tickResident(m){
+function tickResident(m,s){
  const n=m.resident,p=m.planes[2];
  if(!n){
   if(m.at%2880===450&&airportResidentPlan())m.resident={stage:'walking',since:m.at};
@@ -177,7 +182,7 @@ function tickResident(m){
  const t=age(n,m);
  if(n.stage==='walking'&&t>=airportResidentPlan().minutes)changeJourney(n,'terminal',m);
  else if(n.stage==='terminal'&&t>=14)changeJourney(n,'wait',m);
- else if(n.stage==='wait'&&p.phase==='boarding'&&age(p,m)<8)changeJourney(n,'boarding',m);
+ else if(n.stage==='wait'&&p.phase==='boarding'&&age(p,m)<8){if(!s.realEconomy||payObservedFare(s,airportResidentPlan().npc.id,'air',p.flight,DESTINATION.fare))changeJourney(n,'boarding',m);}
  else if(n.stage==='boarding'&&t>=12)changeJourney(n,'aboard',m);
  else if(n.stage==='aboard'&&p.phase==='parked'&&p.arrived===m.at)changeJourney(n,'exit',m);
  else if(n.stage==='exit'&&t>=22)changeJourney(n,'returning',m);
@@ -197,15 +202,20 @@ export function aviationTick(s){
  m.at=s.minutes;
  const w=climateAt(s.minutes),closed=w.storm>.53||w.rain>.87;
  const first=m.planes.slice().sort((a,b)=>Number(b.phase==='hold')-Number(a.phase==='hold')||a.since-b.since||a.i-b.i);
- for(const p of first)fly(m,p,closed);
- if(m.cargo?.where==='truck'&&m.at-m.cargo.since>=14){m.delivered+=m.cargo.units;m.cargo=null;}
- journeyTick(s,m);tickResident(m);
+ for(const p of first)fly(m,p,closed,s);
+ if(s.realEconomy){const p=m.planes[3],id='AIR_'+p.flight;if(p.phase==='service'&&!m.exportCargo&&!m.cargo){const o=loadExport(s,'air','CARGO_CART_AL',id);if(o)m.exportCargo={id,orderId:o.id,flight:p.flight,where:'cart',since:m.at};}const c=m.exportCargo;if(c&&c.flight===p.flight){if(c.where==='cart'&&m.at-c.since>=7&&['service','boarding'].includes(p.phase)){c.where='aircraft';updateExportCustody(s,c.id,'aircraft',p.id);}if(c.where==='aircraft'&&p.phase==='offworld'&&m.at-p.since>=36&&settleExport(s,c.id,m.at)){m.exportCargo=null;}}}
+ if(s.realEconomy&&m.cargo?.where==='truck'&&m.at-m.cargo.since>=7){
+  m.cargo.heldAtWarehouse=true;
+  if(receiveFreight(s,m.cargo,'air')){m.delivered+=m.cargo.units;m.cargo.where='returning';m.cargo.returnStarted=m.at;}
+ }else if(!s.realEconomy&&m.cargo?.where==='truck'&&m.at-m.cargo.since>=14){m.delivered+=m.cargo.units;m.cargo=null;}
+ if(m.cargo?.where==='returning'&&m.at-m.cargo.returnStarted>=7)m.cargo=null;
+ journeyTick(s,m);tickResident(m,s);
 }
 export function aviationIssues(m){
  const locks=m.planes.filter(p=>lockPhases.has(p.phase)||p.phase==='climb'&&age(p,m)<3);
  return [
   ...(locks.length>1||locks.length&&locks[0].id!==m.active||!locks.length&&m.active?[ 'Xung đột quyền đường băng' ]:[]),
-  ...(m.imports!==m.delivered+(m.cargo?.units||0)?['Mất cân đối lô hàng']:[]),
+  ...(m.imports!==m.delivered+(m.cargo?.where==='returning'?0:m.cargo?.units||0)?['Mất cân đối lô hàng']:[]),
   ...(m.journey&&!m.booking||m.bags&&m.bags.flight!==m.booking?.flight?['Sai manifest']:[])
  ];
 }
@@ -221,7 +231,7 @@ export function validAviation(s){
  if(m.journey&&(!m.booking||m.journey.i!==m.booking.i||!int(m.journey.since,m.at)||!['terminal','wait','boarding','aboard','exit'].includes(m.journey.stage)))return false;
  if(m.bags&&(!m.booking||m.bags.id!=='BAG-'+m.booking.id||!['reserved','sorting','aircraft','arrival'].includes(m.bags.where)))return false;
  if(m.resident&&(!int(m.resident.since,m.at)||!['walking','terminal','wait','boarding','aboard','exit','returning'].includes(m.resident.stage)))return false;
- if(m.cargo&&(!int(m.cargo.units,8)||!['truck','aircraft'].includes(m.cargo.where)||m.cargo.where==='truck'&&!int(m.cargo.since,m.at)))return false;
+ if(m.cargo&&(!int(m.cargo.units,8)||!['truck','aircraft','returning'].includes(m.cargo.where)||m.cargo.where==='returning'&&(!int(m.cargo.returnStarted,m.at)||!m.cargo.economyLotId)||m.cargo.where==='truck'&&!int(m.cargo.since,m.at)))return false;
  return aviationIssues(m).length===0;
 }
 export function aviationPositionValid(s){

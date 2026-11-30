@@ -1,0 +1,21 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (41.657003ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4369.796814ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.954071ms)
+✔ 65 named residents include all 25 unchanged canonical profiles and all 18 districts (22.597379ms)
+✔ old save gains population at current day without retrospective cash or contact changes (7.113396ms)
+✔ daily simulation advances offscreen, settles exactly once and preserves player balance (480.228861ms)
+✔ utility decisions respond to low cash, fatigue, hunger and social isolation (0.53133ms)
+✔ daily choices alter actual routes and day off excludes work (3.151032ms)
+✔ 30 days of all residents produce valid continuous schedules, money identity and deterministic reload (1330.308349ms)
+✔ relationship graph stays symmetric and rejects corrupted saves (1.636283ms)
+✔ 432 scheduled background residents cover all districts and stay walkable at sampled times, no social identity (4864.316221ms)
+✔ viewport budget caps background actors, preserves IDs and freezes animation when paused (7.188779ms)
+✔ presentation LOD does not mutate canonical simulation and frees offscreen actor state (368.303303ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11869.792754

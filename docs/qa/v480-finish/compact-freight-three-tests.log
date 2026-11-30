@@ -1,0 +1,38 @@
+✔ pinned real Three.js revision, transitive local vendor modules and license (58.513745ms)
+✔ actual Three camera projection agrees with old labels and click-to-move (2.595597ms)
+✔ real BufferGeometry, grouped PBR material indices and instanced bounds (31.553078ms)
+✔ official GLTFLoader parses the real bundled bench, SkeletonUtils clone works (13.86674ms)
+✔ real AnimationMixer updates a model and releases its root (1.937727ms)
+✔ real Three SkinnedMesh binds 13 bones and all player and NPC clips drive skeleton (60.43753ms)
+✔ actor lifecycle replaces changed appearance and removes hidden player without duplicate geometry (587.333872ms)
+✔ actual Three.js projection stays aligned at variable camera pitch and zoom (1.140737ms)
+✔ interior Three.js mesh and orthographic picking agree with local projected geometry (2.998192ms)
+✔ Three character scene uses shared fractional NPC frame, pace and pause flag (14.383096ms)
+✔ real Three.js vehicle and traffic signal meshes convert to renderable BufferGeometry (11.537575ms)
+✔ actual Three weather updates fog, wet PBR road, bounded light pools and cleanup (48.406975ms)
+✔ real Three macro batch uses grouped material indices and preserves triangles (14.555587ms)
+✔ actual Three NPC rig is reused briefly offscreen within retention budget and expires (4.747636ms)
+✔ actual Three crowded NPC cache enforces offscreen budget and recreates evicted rigs (478.952585ms)
+✔ actual Three NPC rider rig requires a rendered vehicle and car occupants remain hidden (17.208028ms)
+✔ Three animation crossfade releases completed old actions and keeps reselected clip (0.743819ms)
+✔ paused world presentation does not advance player animation (0.852363ms)
+✔ actual character GLB templates load and drive all 19 clips without changing bone names (56.221576ms)
+✔ expanded apartment geometry and camera are compatible with real Three.js (12.966205ms)
+✔ real Three river surface has bank-aligned geometry, updates time and releases GPU resources (2.840975ms)
+✔ actual Three vehicle PBR material groups, mobile configuration, buffer reuse and disposal (20.272812ms)
+✔ actual GLTFLoader parses 27 vehicle bodies and the bounded GLB scene preserves material roles and lifecycle (75.137138ms)
+✔ professional body resolver prefers imported file, preserves fallback on load failure and tracks source (4.814036ms)
+✔ automotive cockpit geometry is consumable by Three and its eye follows the car (17.421519ms)
+✔ vehicle wet materials update in place, preserve mobile caps and avoid shader recompilation (0.666584ms)
+✔ vehicle asset eviction disposes cold geometry without touching retained slots and reuses reordered slots (6.826134ms)
+✔ actual Three avatar applies the same distance-driven pose used by the fallback mesh (1.484253ms)
+✔ Metro uses finite real Three geometry, three distinct LODs, shared train assets and releases ownership (55.569584ms)
+✔ compact freight truck uses real finite Three geometry, shared materials and active-only night lamps (2.091057ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6556.53461

@@ -1,0 +1,30 @@
+✔ 480 optional extension preserves old save and seeds once, never on reload (80.982418ms)
+✔ 480 integer paired ledger conserves money, rejects overdraft/retry/unsafe amounts (3.991967ms)
+✔ 480 reserve, split, duplicate order and cancellation conserve physical stock (2.769858ms)
+✔ 480 BOM consumes once at start and outputs only at completion (4219.140246ms)
+✔ 480 physical truck loads, delivers and settles once with the same vehicle ID (178.160628ms)
+✔ 480 saved in-transit state resumes to the same stock and ledger without duplicated lots (403.019685ms)
+✔ 480 last retail unit is sold once and money/stock commit together (26.00121ms)
+✔ 480 expired reserved lot is not delivered or charged and logs a sink (7.910615ms)
+✔ 480 actual observed adult work is paid by employer once per day; no child wage (1.434629ms)
+✔ 480 bounded inventories, queues and journal remain valid over 30 game days (41037.401195ms)
+✔ 480 renewed services have reachable doors and twelve new off-road parking lots (11.406396ms)
+✔ 480 inactive NPC vehicles have no night lamps and player cannot park in carriageway (560.434435ms)
+✔ 480 a newly acquired car is parked off road and can be sold through the same showroom (11.010201ms)
+✔ 480 real M1 commuter fares and completed work use the same persistent NPC account (4701.419157ms)
+✔ 480 renewed lobby services require physical arrival and atomically charge CITY with a real need effect (60.359593ms)
+✔ 480 fresh external supplier is bounded and paid, never restocks a shop without delivery (2892.768422ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (4403.458519ms)
+✔ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (179.131784ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.090687ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (2.762247ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (8.862277ms)
+✔ export is recognized only after physical road delivery to the declared outside-market gateway (156.856407ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58891.24452

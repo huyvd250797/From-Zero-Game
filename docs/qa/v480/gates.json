@@ -1,0 +1,72 @@
+[
+  {
+    "stage": "production",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 164.751
+  },
+  {
+    "stage": "release",
+    "command": [
+      "npm",
+      "run",
+      "verify:release"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.327
+  },
+  {
+    "stage": "http",
+    "command": [
+      "npm",
+      "run",
+      "smoke:http"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.673
+  },
+  {
+    "stage": "native-preview",
+    "command": [
+      "npm",
+      "run",
+      "build:native-preview"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 21.408
+  },
+  {
+    "stage": "native-integrity",
+    "command": [
+      "node",
+      "scripts/verify-release.mjs",
+      "dist-native-preview"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.118
+  },
+  {
+    "stage": "long-run",
+    "command": [
+      "node",
+      "scripts/economy-long-run.mjs",
+      "/workspace/scratch/0052f4dc646e/work480/From-Zero/docs/qa/v480/long-run.json"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 10.765
+  },
+  {
+    "stage": "trace",
+    "command": [
+      "node",
+      "scripts/economy-transit-trace.mjs",
+      "/workspace/scratch/0052f4dc646e/work480/From-Zero/docs/qa/v480/trace.json"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 6.015
+  }
+]

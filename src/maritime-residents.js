@@ -1,3 +1,4 @@
+import{payObservedFare}from'./economy-transport-costs.js';
 import {regionalRoster} from './regional-population.js';
 import {regionalRoute} from './regional-navigation.js';
 import {PORTS,distance,mix,bearing,FARE} from './maritime-chart.js';
@@ -28,7 +29,7 @@ const atDistance=(track,at)=>{
 const islandWalk={x:721,z:250};
 const available=(ship,port)=>ship.phase==='berth'&&ship.port===port;
 export const maritimeNpcBusy=n=>['boarding','leaving'].includes(n?.phase);
-export function maritimeNpcTick(m){
+export function maritimeNpcTick(m,s=null){
  if(!m.npcTrip){
   const day=Math.floor(m.at/1440),time=m.at%1440;
   if(time!==480||day%2!==0||day===m.lastNpcDay||!itinerary())return;
@@ -44,7 +45,7 @@ export function maritimeNpcTick(m){
    if(n.phase==='out'){n.phase='wait';n.progress=0;}else m.npcTrip=null;
   }
  }else if(n.phase==='wait'&&available(ship,n.port)){
-  n.phase='boarding';n.progress=0;
+  if(s?.realEconomy&&!payObservedFare(s,plan.npc.id,'ferry',Math.floor(m.at/1440)+':'+n.port,FARE)){n.reason='INSUFFICIENT_FARE';return;}n.phase='boarding';n.progress=0;
  }else if(n.phase==='boarding'||n.phase==='leaving'){
   n.progress=Math.min(1,n.progress+.125);
   if(n.progress>=1){

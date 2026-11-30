@@ -1,0 +1,18 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (63.610009ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (6513.466125ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.617244ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.811326ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (6386.388114ms)
+✔ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (436.26405ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.25902ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (4.063044ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (15.327958ms)
+✔ export is recognized only after physical road delivery to the declared outside-market gateway (240.686486ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14355.410373

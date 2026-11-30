@@ -90,8 +90,7 @@ export function regionalRoute(start,end,id='walk',restriction=null){
  for(const p of result){
   if(distance(previous,p)<.001)continue;
   const x=(previous.x+p.x)/2,z=(previous.z+p.z)/2,edge=regionalRoadAt(x,z);
-  if(id!=='walk'&&edge&&!edge.portal&&distance(previous,p)>23&&
-     regionalRoadAt(previous.x,previous.z)===edge&&regionalRoadAt(p.x,p.z)===edge){
+  if(id!=='walk'&&edge&&distance(previous,p)>23){
    const len=distance(previous,p),lx=(p.z-previous.z)/len*edge.width/edge.lanes*.5,lz=(previous.x-p.x)/len*edge.width/edge.lanes*.5;
    const a={x:previous.x+(p.x-previous.x)*.16+lx,z:previous.z+(p.z-previous.z)*.16+lz};
    const b={x:p.x+(previous.x-p.x)*.16+lx,z:p.z+(previous.z-p.z)*.16+lz};

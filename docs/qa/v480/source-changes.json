@@ -1,0 +1,39 @@
+{
+  "changed": [
+    "src/shopping.js",
+    "src/main.js",
+    "src/game.js",
+    "src/world-inspector.js",
+    "src/metro.js",
+    "src/life.js",
+    "src/three-maritime.js",
+    "src/world.js",
+    "src/maritime.js",
+    "src/mobility-parking.js",
+    "src/city-map.js",
+    "src/survival-state.js",
+    "src/city-architecture.js",
+    "src/driving.js",
+    "src/transport.js",
+    "tests/military-defense-321.test.mjs",
+    "tests/urban-planning.test.mjs",
+    "tests/shopping.test.mjs",
+    "tests/organic-neighborhoods.test.mjs",
+    "tests/city-graphics-3.test.mjs",
+    "tests/master-data.test.mjs",
+    "tests/education-school-life-322.test.mjs",
+    "tests/natural-masterplan.test.mjs",
+    "tests/greater-city.test.mjs",
+    "public/manifest.webmanifest"
+  ],
+  "new": [
+    "src/economic-catalog.js",
+    "src/district-services.js",
+    "src/district-renewal.js",
+    "src/real-economy.js",
+    "src/economic-ledger.js",
+    "scripts/economy-transit-trace.mjs",
+    "scripts/economy-long-run.mjs",
+    "tests/economy-480.test.mjs"
+  ]
+}

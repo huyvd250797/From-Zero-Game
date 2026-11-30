@@ -202,7 +202,7 @@ export class AviationScene {
   if(this.airport)this.airport.visible=near;
   if(this.lounge){const clock=state.minutes%1440;this.lounge.intensity=near&&(clock>=1090||clock<390)?16:0;
    this.fountain.rotation.y=.04*Math.sin(time*1.7);}
-  if(near&&this.cart){const q=cargoVehiclePose(m,renderer.airFraction??0);this.cart.position.set(q.x,q.y,q.z);this.cart.rotation.y=q.yaw;this.uld.visible=m?.cargo?.where==='truck'&&m.at-m.cargo.since>=7;}
+  if(near&&this.cart){const q=cargoVehiclePose(m,renderer.airFraction??0);this.cart.position.set(q.x,q.y,q.z);this.cart.rotation.y=q.yaw;this.uld.visible=(m?.cargo?.where==='truck'&&(!m.cargo.economyLotId)||m?.exportCargo?.where==='cart');}
   const pass=passengerPose(state,renderer.airFraction??0),j=m?.journey;
   const cut=!!pass?.floor&&['terminal','wait','exit'].includes(j?.stage);
   if(this.roof){this.roof.visible=!cut;this.facade.visible=!cut;this.floors.visible=cut;

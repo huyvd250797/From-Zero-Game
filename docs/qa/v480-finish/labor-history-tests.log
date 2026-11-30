@@ -1,0 +1,14 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (735.177211ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (5419.680574ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (565.246504ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (14.444909ms)
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (63.989112ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (3922.028511ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11397.632646

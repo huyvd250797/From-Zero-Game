@@ -1,0 +1,15 @@
+[1130/022946.318887:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/d8756c8b-437b-4997-9996-5457c6d393bc
+file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/docs/qa/v480-finish/browser-freight.mjs:9
+const run=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+                                                                                                                                                  ^
+
+Error: ReferenceError: headingMix is not defined
+    at MaritimeScene.update (http://127.0.0.1:8178/src/three-maritime.js:256:576)
+    at ThreeRenderer.render (http://127.0.0.1:8178/src/renderer-three.js:107:2581)
+    at <anonymous>:1:78440
+    at run (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/docs/qa/v480-finish/browser-freight.mjs:9:147)
+    at async file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/docs/qa/v480-finish/browser-freight.mjs:24:15
+
+Node.js v24.22.3

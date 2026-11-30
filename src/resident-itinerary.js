@@ -70,3 +70,7 @@ export function appendLegs(rows, legs, start, place, label) {
 export function commuteDuration(legs) {
   return legs.reduce((sum, leg) => sum + leg.duration, 0);
 }
+
+// Job changes happen while the resident is home. Preserve every owned vehicle's
+// home slot; only its future workplace reservation can change.
+export function reserveChangedWorkParking(citizens,anchor){const reserved=[];for(const c of citizens){if(c.parking?.home)reserved.push({id:c.vehicle,pos:c.parking.home.pos});if(c.parking?.work&&!c.changedWorkplace)reserved.push({id:c.vehicle,pos:c.parking.work.pos});}for(const c of citizens)if(c.changedWorkplace&&c.parking&&personalVehicle(c.vehicle)){const slot=findSpace(c.vehicle,anchor(c.job),reserved);if(slot){c.parking={...c.parking,work:slot};reserved.push({id:c.vehicle,pos:slot.pos});}}}

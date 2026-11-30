@@ -1,0 +1,84 @@
+{
+  "fixture": true,
+  "held": {
+    "id": "ALM-01",
+    "phase": "dwelling",
+    "s": 22.595,
+    "speed": 0,
+    "next": "M1-S01",
+    "direction": 1,
+    "passengers": 0,
+    "dispatch": {
+      "onboardNpcIds": [],
+      "onboardNpcCount": 0,
+      "seatCapacity": 72,
+      "minimumNpcForEarlyDeparture": 44,
+      "elapsedGameMinutes": 25,
+      "waitStartedAtAbsoluteGameMinute": 350,
+      "loadReady": false,
+      "timeReady": true,
+      "eligible": true,
+      "configError": null,
+      "reason": "WAIT_20"
+    },
+    "speedKmh": 0,
+    "condition": 100,
+    "reason": "SAFETY_HOLD"
+  },
+  "after": {
+    "id": "ALM-01",
+    "phase": "running",
+    "s": 22.860518750000438,
+    "speed": 0.26775,
+    "next": "M1-S02",
+    "direction": 1,
+    "passengers": 0,
+    "dispatch": {
+      "onboardNpcIds": [],
+      "onboardNpcCount": 0,
+      "seatCapacity": 72,
+      "minimumNpcForEarlyDeparture": 44,
+      "elapsedGameMinutes": 30,
+      "waitStartedAtAbsoluteGameMinute": 350,
+      "loadReady": false,
+      "timeReady": true,
+      "eligible": true,
+      "configError": null,
+      "reason": "WAIT_20"
+    },
+    "speedKmh": 6.426,
+    "condition": 99.999994689625,
+    "reason": null
+  },
+  "departures": [
+    {
+      "at": 378.03333333333336,
+      "kind": "departure",
+      "train": "ALM-01",
+      "note": {
+        "id": "ALM-01:1:1",
+        "tripId": 1,
+        "station": "M1-S01",
+        "onboardNpcIds": [],
+        "onboardNpcCount": 0,
+        "seatCapacity": 72,
+        "minimumNpcForEarlyDeparture": 44,
+        "elapsedGameMinutes": 28.03333333333336,
+        "waitStartedAtAbsoluteGameMinute": 350,
+        "loadReady": false,
+        "timeReady": true,
+        "eligible": true,
+        "configError": null,
+        "reason": "WAIT_20"
+      }
+    }
+  ],
+  "issues": [],
+  "network": {
+    "M1stations": 8,
+    "M2stations": 6,
+    "trainsPerLine": 4,
+    "consistCars": 3,
+    "seatCapacity": 72
+  }
+}

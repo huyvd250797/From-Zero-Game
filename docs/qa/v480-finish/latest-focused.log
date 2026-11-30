@@ -1,0 +1,28 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (806.512851ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (6649.180036ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (723.05067ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (24.810098ms)
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (57.678365ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4685.269112ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.348199ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.197442ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.114297ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.620924ms)
+✔ freight fuel is distance based across substeps, carries integer residue and cannot debit a failed move (1.056349ms)
+✔ save extension rejects orphan service providers, unordered employment histories and foreign road reservations (813.251499ms)
+✔ one depot exit owner is retained through apron turn, parked neighboring carriers remain outside exit path (3862.919219ms)
+✔ new economic year preserves the registered citizen identities and never creates an unfunded ambient worker (7.530834ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (5512.032355ms)
+✔ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (459.250688ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.339771ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (3.941572ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (11.182639ms)
+✔ export is recognized only after physical road delivery to the declared outside-market gateway (204.61475ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13996.845772

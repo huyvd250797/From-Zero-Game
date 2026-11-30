@@ -1,0 +1,94 @@
+✔ 480 optional extension preserves old save and seeds once, never on reload (52.15924ms)
+✔ 480 integer paired ledger conserves money, rejects overdraft/retry/unsafe amounts (3.996064ms)
+✔ 480 reserve, split, duplicate order and cancellation conserve physical stock (2.585591ms)
+✔ 480 BOM consumes once at start and outputs only at completion (4589.346546ms)
+✖ 480 physical truck loads, delivers and settles once with the same vehicle ID (192.785797ms)
+✔ 480 saved in-transit state resumes to the same stock and ledger without duplicated lots (620.779295ms)
+✔ 480 last retail unit is sold once and money/stock commit together (48.622853ms)
+✔ 480 expired reserved lot is not delivered or charged and logs a sink (10.919837ms)
+✔ 480 actual observed adult work is paid by employer once per day; no child wage (1.769864ms)
+✔ 480 bounded inventories, queues and journal remain valid over 30 game days (55240.456909ms)
+✔ 480 renewed services have reachable doors and twelve new off-road parking lots (12.024367ms)
+✔ 480 inactive NPC vehicles have no night lamps and player cannot park in carriageway (464.075634ms)
+✔ 480 a newly acquired car is parked off road and can be sold through the same showroom (9.04887ms)
+✔ 480 real M1 commuter fares and completed work use the same persistent NPC account (6174.861494ms)
+✔ 480 renewed lobby services require physical arrival and atomically charge CITY with a real need effect (76.608183ms)
+✔ 480 fresh external supplier is bounded and paid, never restocks a shop without delivery (5937.645547ms)
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (77.50209ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4429.676925ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.540949ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.454119ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.240998ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.263827ms)
+✔ freight fuel is distance based across substeps, carries integer residue and cannot debit a failed move (0.700164ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (4932.062748ms)
+✖ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (137.24332ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.222004ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (3.58132ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (9.343223ms)
+✖ export is recognized only after physical road delivery to the declared outside-market gateway (293.263665ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 26
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78539.016657
+
+✖ failing tests:
+
+test at tests/economy-480.test.mjs:21:1
+✖ 480 physical truck loads, delivers and settles once with the same vehicle ID (192.785797ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(s.realEconomy.lots.some(l=>l.locationId===id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/tests/economy-480.test.mjs:21:383)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/economy-recovery-480.test.mjs:5:1
+✖ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (137.24332ms)
+  TypeError [Error]: Cannot read properties of null (reading 'phase')
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/tests/economy-recovery-480.test.mjs:5:380)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/economy-recovery-480.test.mjs:9:1
+✖ export is recognized only after physical road delivery to the declared outside-market gateway (293.263665ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1002996400
+  - 999996400
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/tests/economy-recovery-480.test.mjs:9:466)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1002996400,
+    expected: 999996400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

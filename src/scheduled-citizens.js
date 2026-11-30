@@ -9,7 +9,7 @@ import {cityDistricts, cityYear, scheduledPopulation, MAX_DISTRICT_RESIDENTS} fr
 import {quote} from './economy.js';
 import {schedule as openingHours} from './life.js';
 import {MINUTES_PER_DAY, personalVehicle, walkingLeg, reserveResidentParking,
-  atPlace, appendLegs, commuteDuration} from './resident-itinerary.js';
+  atPlace, appendLegs, commuteDuration,reserveChangedWorkParking} from './resident-itinerary.js';
 import {dailyIncidentRestrictions, applyIncidentRestrictions} from './city-incident-access.js';
 import {scheduleTrafficSignals} from './resident-signals.js';
 
@@ -165,7 +165,7 @@ function busSchedule(c, day, destination) {
     stay(c.home, back.end - dayStart, MINUTES_PER_DAY, 'Ở nhà')];
 }
 
-function regularSchedule(c, dest, off, mode) {
+function regularSchedule(c, dest, off, mode, day=0) {
   let out = commute(c, c.home, dest, mode, false, off), back = commute(c, dest, c.home, mode, true, off);
   if (!out || !back) return stayHome(c);
   const drives = legs => legs.some(leg => leg.vehicle === mode && personalVehicle(mode));
@@ -186,7 +186,7 @@ function regularSchedule(c, dest, off, mode) {
   let current = appendLegs(rows, out, depart, dest, off ? 'Đi sinh hoạt' : c.student ? 'Đi học' : 'Đi làm');
 
   const lunch = 660 + hash(c.id) % 85;
-  if (!off && !c.student && c.index % 3 === 2 && current < lunch) {
+  if (!off && !c.student && !c.unemployed && current < lunch) {
     const visit = [];
     const end = errand(c, visit, dest, foodStops, lunch, leave, 25, 'Ăn trưa', 'Trở lại nơi làm việc');
     if (end !== null) {
@@ -207,9 +207,9 @@ function regularSchedule(c, dest, off, mode) {
   }
   current = leave;
 
-  if (!c.student && c.index % 3 === 1) {
+  if (c.npc.age>=13) {
     const lastDeparture = MINUTES_PER_DAY - commuteDuration(back);
-    const end = errand(c, rows, dest, shops, current, lastDeparture, 12, 'Mua nhu yếu phẩm', 'Quay lại điểm xuất phát', supplies[hash(c.id) % supplies.length]);
+    const end = errand(c, rows, dest, shops, current, lastDeparture, 12, 'Mua nhu yếu phẩm', 'Quay lại điểm xuất phát', supplies[(hash(c.id)+day)%supplies.length]);
     if (end !== null) current = end;
   }
   const homeAt = appendLegs(rows, back, current, c.home, 'Về nhà');
@@ -219,18 +219,20 @@ function regularSchedule(c, dest, off, mode) {
 
 export function citizenSchedule(c, day) {
   const weekday = new Date(Date.UTC(config.startYear, 0, 1) + day * 86400000).getUTCDay();
-  const off = weekday === 0 || weekday === 6, dest = off ? c.rest : c.job;
+  const off = weekday === 0 || weekday === 6, dest = c.unemployed?c.home:off ? c.rest : c.job;
   const mode = distance(c.home, dest) < 15 ? 'walk' : c.vehicle;
-  const key = `${c.id}:${off}:${mode === 'BUS' && !off ? day : ''}`;
+  const key = `${c.id}:${c.job.id}:${c.parking?.work?.pos.x},${c.parking?.work?.pos.z}:${!!c.unemployed}:${c.depart}:${c.end}:${mode}:${c.pickup?.meet??''}:${c.pickup?.parentEnd??''}:${day%3}:${off}:${mode === 'BUS' && !off ? day : ''}`;
   if (!plans.has(key)) {
     const schedule = mode === 'BUS' && !off ? busSchedule(c, day, dest) : null;
-    plans.set(key, schedule || scheduleTrafficSignals(regularSchedule(c, dest, off, mode), day));
+    plans.set(key, schedule || scheduleTrafficSignals(regularSchedule(c, dest, off, mode,day), day));
     if (plans.size > 5000) plans.delete(plans.keys().next().value);
   }
   return plans.get(key);
 }
 
-export function citizenRoster(minutes) {
+export function pickupForWork(c,job){if(!c.pickup?.school||job.id===c.job.id)return c.pickup;const go=cachedRoute(anchor(job),anchor(c.pickup.school),'walk');if(!go)return null;const hours=openingHours(job.id)||{opens:0,closes:1440},parentEnd=Math.min(c.end,hours.closes,c.pickup.meet-go.duration);if(parentEnd<Math.max(c.depart,hours.opens)+60)return null;return {...c.pickup,go,parentEnd};}
+const laborRosters=new WeakMap();
+export function citizenRoster(minutes,state) {
   roster ??= buildRoster();
   const year = cityYear(minutes);
   if (year !== cohortYear) {
@@ -238,7 +240,8 @@ export function citizenRoster(minutes) {
     cohort = roster.filter(c => c.index < counts.get(c.district));
     cohortYear = year;
   }
-  return cohort;
+  const e=state?.realEconomy,active=e?.citizenWallets?roster.filter(c=>Object.hasOwn(e.citizenWallets,c.id)):cohort;if(!e?.employmentRevision)return active;const histories=new Map();let effectiveAt=0;for(const c of active){const w=e.citizenWallets?.[c.id],h=w?.employmentHistory?.filter(h=>h.at<=minutes).at(-1);if(h){histories.set(c.id,h);effectiveAt=Math.max(effectiveAt,h.at);}}if(!effectiveAt)return active;let cached=laborRosters.get(e);if(cached?.revision===effectiveAt&&cached.year===year)return cached.rows;
+  const rows=active.map(c=>{const w=histories.get(c.id);if(!w)return {...c};const job=places.find(p=>p.id===w.worksiteId)||c.home;return {...c,job,npc:{...c.npc,occupation:w.unemployed?'Đang tìm việc':job.name},end:!c.pickup&&w.shiftMinutes?Math.min(c.end,Math.max(c.depart,openingHours(job.id)?.opens||0)+w.shiftMinutes):c.end,changedWorkplace:job.id!==c.job.id,unemployed:!!w.unemployed,pickup:pickupForWork(c,job)};});reserveChangedWorkParking(rows,anchor);laborRosters.set(e,{revision:effectiveAt,year,rows});return rows;
 }
 
 const busRecovery = new WeakMap();
@@ -300,7 +303,7 @@ function sample(c, seg, minute, absolute) {
     return {...base, pos: v.pos, yaw: v.yaw, moving: !v.done && v.speed > 0, inside: false,
       status: onBus ? 'Đang đi xe buýt' : v.kind === 'wait' ? 'Chờ xe buýt' : seg.label,
       reason: v.missed ? 'Lỡ chuyến xe buýt' : v.rebooked ? 'Đã cập nhật hành trình sau khi lỡ chuyến' : v.kind === 'wait' ? 'Chờ đúng tuyến tại trạm' : null,
-      vehicleId: onBus ? 'BUS' : null, busPassenger: onBus, vehicleDistance: v.distance || 0,
+      travelVisitId:onBus?`${v.line}:${v.dir}:${v.trip}`:null,vehicleId: onBus ? 'BUS' : null, busPassenger: onBus, vehicleDistance: v.distance || 0,
       activity: onBus ? 'ride' : 'walk', mode: onBus ? 'ride' : v.speed > 0 ? 'walk' : 'idle',
       phase: (v.distance || 0) * 4.8, blend: 1, walkRate: v.speed > 0 ? 1 : 0};
   }
@@ -310,7 +313,7 @@ function sample(c, seg, minute, absolute) {
   const activity = moving ? (vehicleId ? 'ride' : 'walk') : seg.purchase ? 'shop'
     : seg.label === 'Đang học' ? 'read' : seg.label === 'Ăn trưa' ? 'eat' : seg.inside && seg.label.startsWith('Đang') ? 'work' : 'rest';
   return {...base, pos: v.pos, yaw: v.yaw, moving, inside: !!seg.inside, place: seg.place,
-    status: seg.label, reason: seg.reason || null, vehicleId, vehicleDistance: v.distance, activity,
+    status: seg.label, reason: seg.reason || null, travelVisitId:vehicleId==='TAXI'?`${c.id}:${Math.floor(absolute/1440)}:${seg.start}:${seg.place}`:null,travelDistance:seg.length,vehicleId, vehicleDistance: v.distance, activity,
     mode: moving ? activity : ['shop', 'eat', 'read', 'work'].includes(activity) ? activity : 'idle',
     phase: v.distance * 4.8, blend: moving ? 1 : 0, walkRate: moving ? 1 : 0};
 }
@@ -358,15 +361,15 @@ function restrictionsAt(day, state) {
 let frameSnapshot;
 export function scheduledCitizens(minutes, state) {
   const day = Math.floor(minutes / MINUTES_PER_DAY), minute = minutes - day * MINUTES_PER_DAY;
-  const {rows, key} = restrictionsAt(day, state);
+  const restriction=restrictionsAt(day,state),rows=restriction.rows,key=restriction.key+':labor:'+(state?.realEconomy?.employmentRevision||0);
   if (state && frameSnapshot?.minute === minutes && frameSnapshot.state === state && frameSnapshot.key === key) return frameSnapshot.rows;
-  const citizens = citizenRoster(minutes).map(c => sampleCitizen(c, day, minute, minutes, rows, key));
+  const citizens = citizenRoster(minutes,state).map(c => {const wallet=state?.realEconomy?.citizenWallets?.[c.id],actual=wallet?.mobilityDay===day&&wallet.travelModeOverride?{...c,vehicle:wallet.travelModeOverride}:c;const n=sampleCitizen(actual, day, minute, minutes, rows, key);if(c.unemployed&&n.activity==='work')return {...n,activity:'job_search',mode:'idle',status:'Tìm việc phù hợp',unemployed:true};if(state?.realEconomy?.citizenWallets?.[c.id]?.employmentHold&&n.activity==='work')return {...n,activity:'employment_hold',mode:'idle',status:'Chờ doanh nghiệp thanh toán lương',employmentHold:true};return n;});
   if (state) frameSnapshot = {minute: minutes, state, key, rows: citizens};
   return citizens;
 }
 
 export function citizenInspector(minutes, id, state) {
-  const c = citizenRoster(minutes).find(row => row.id === id);
+  const c = citizenRoster(minutes,state).find(row => row.id === id);
   if (!c) return null;
   const day = Math.floor(minutes / MINUTES_PER_DAY), minute = minutes - day * MINUTES_PER_DAY;
   const {rows, key} = restrictionsAt(day, state);
@@ -378,6 +381,8 @@ export function citizenInspector(minutes, id, state) {
     sum + (leg.end <= minute ? (leg.length || 0) * (MOBILITY_COST[leg.vehicle] || 0) : 0), 0)));
   const expense = purchase ? price(minutes, purchase.purchase) : 0;
   const bought = !!purchase && transport + expense <= budget;
+  const wallet=state?.realEconomy?.citizenWallets?.[id];
+  if(wallet)return {current,home:c.home.name,work:c.job.name,budget:wallet.budget,cash:state.realEconomy.accounts['NPC:'+id]?.balance??0,inventory:{...wallet.inventory},receipt:wallet.lastReceipt?{item:record(wallet.lastReceipt.item).name,expense:wallet.lastReceipt.amount}:null,itinerary:itinerary.filter(leg=>leg.end>leg.start&&leg.start<MINUTES_PER_DAY),earned:wallet.earned,spent:wallet.spent,arrears:wallet.arrears,reason:wallet.reason||null};
   return {current, home: c.home.name, work: c.job.name, budget, cash: budget - transport - (bought ? expense : 0),
     inventory: bought ? {[purchase.purchase]: 1} : {},
     receipt: bought ? {item: record(purchase.purchase).name, expense} : null,

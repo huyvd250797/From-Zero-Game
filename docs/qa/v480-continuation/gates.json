@@ -1,0 +1,93 @@
+{
+  "version": "4.8.0",
+  "node": "v24.22.3",
+  "three": "0.180.0",
+  "sourceFiles": 418,
+  "unit": [
+    "1115",
+    "1115",
+    "0",
+    "0",
+    "178847.326513"
+  ],
+  "threeRuntime": [
+    "29",
+    "29",
+    "0",
+    "0",
+    "6836.931732"
+  ],
+  "stages": [
+    {
+      "stage": "install-online",
+      "exitCode": 0,
+      "log": "install-online.log"
+    },
+    {
+      "stage": "production",
+      "exitCode": 0,
+      "log": "production.log"
+    },
+    {
+      "stage": "release",
+      "exitCode": 0,
+      "log": "release.log"
+    },
+    {
+      "stage": "http",
+      "exitCode": 0,
+      "log": "http.log"
+    },
+    {
+      "stage": "native-preview",
+      "exitCode": 0,
+      "log": "native-preview.log"
+    },
+    {
+      "stage": "native-integrity",
+      "exitCode": 0,
+      "log": "native-integrity.log"
+    },
+    {
+      "stage": "browser-ui",
+      "exitCode": 0,
+      "log": "browser-ui.log"
+    },
+    {
+      "stage": "browser-world",
+      "exitCode": 0,
+      "log": "browser-world.log"
+    },
+    {
+      "stage": "browser-metro",
+      "exitCode": 0,
+      "log": "browser-metro.log"
+    },
+    {
+      "stage": "browser-benchmark",
+      "exitCode": 0,
+      "log": "browser-benchmark.log"
+    },
+    {
+      "stage": "browser-baseline-current-zip",
+      "exitCode": 0,
+      "log": "browser-baseline-current-zip.log"
+    },
+    {
+      "stage": "final-city-long-run",
+      "exitCode": 0,
+      "log": "final-city-long-run.log"
+    },
+    {
+      "stage": "trace",
+      "exitCode": 0,
+      "log": "trace.log"
+    },
+    {
+      "stage": "safety-trace",
+      "exitCode": 0,
+      "log": "safety-trace.log"
+    }
+  ],
+  "resolvedFailure": "npm ci --offline ENOTCACHED exit1; normal npm ci --no-audit --no-fund succeeded exit0. No lock/dependency source changes."
+}

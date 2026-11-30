@@ -1,5 +1,5 @@
 import {catalogs,config} from './master-data.js';
-import {homeAccess,residence,homes} from './housing-state.js';
+import {homeAccess,residence,allHomes as homes} from './housing-state.js';
 import {itemCount} from './survival-state.js';
 import {advanceTime,MAX_MINUTES,log} from './life.js';
 import {incarcerated} from './recovery-state.js';

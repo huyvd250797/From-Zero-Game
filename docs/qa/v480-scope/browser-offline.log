@@ -1,0 +1,4 @@
+[1130/053911.487336:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/2db0f097-085a-4f43-b4fd-fe9c5f40f6d3
+PASS actual production offline reload preserves complete 800-resident economy save {"saved":{"key":"fromzero.save.v1","hash":"5ed47e72dfab568a2267c2ba43d5cc74d9cc874888ec2bfa81dc19d49a8bd8d0","bytes":404139,"core":432,"other":368,"caches":["fromzero-v4.8.0-0b6187a824a50b83"],"controller":true},"restored":{"hash":"5ed47e72dfab568a2267c2ba43d5cc74d9cc874888ec2bfa81dc19d49a8bd8d0","name":"Offline economy QA","version":true,"online":false}}

@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.8.0 build:native-preview
+> node scripts/build.mjs --native-preview
+
+[BUILD PASS] Release branding
+
+[BUILD] JavaScript syntax
+JavaScript syntax check passed
+[BUILD PASS] JavaScript syntax
+
+[BUILD] Professional vehicle assets
+Professional vehicle catalog verified: 0 / 9 installed (fallbacks retained).
+[BUILD PASS] Professional vehicle assets
+From Zero v4.8.0 → dist-native-preview/ · 277 files · 0 Three.js files · NATIVE PREVIEW ONLY (no production PWA)
+
+[BUILD] Release integrity
+PASS: 277 assets; exact SHA-256, HTML references and versioned paths.
+[BUILD PASS] Release integrity

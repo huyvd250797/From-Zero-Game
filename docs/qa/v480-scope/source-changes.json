@@ -1,0 +1,178 @@
+{
+  "src/maritime-residents.js": {
+    "kind": "modified",
+    "sha256": "4cfc23c2741894f43f9214a223006ea7525b16e0b30a84e03c3b98bd18893058"
+  },
+  "src/freight-control-geometry.js": {
+    "kind": "modified",
+    "sha256": "0fa6919cace3cb23f601257a8f0835fe023ec1d9de33b22571e4ff127701b6b7"
+  },
+  "src/economic-catalog.js": {
+    "kind": "modified",
+    "sha256": "90e1be39492ed3908a799eaa7b8da0980817cedb4fa30857a92f2d706ba13fc6"
+  },
+  "src/family-life.js": {
+    "kind": "modified",
+    "sha256": "116880b959d3481298f36b176541bf9f673d70f32353c133dcfb385a90f1a786"
+  },
+  "src/economy-presence.js": {
+    "kind": "added",
+    "sha256": "8aebbb200f7f00da4acca8e2a574cc0d55d2097738590c8aa181b05869f2e10f"
+  },
+  "src/economy-road-assistance.js": {
+    "kind": "added",
+    "sha256": "997701e58fa2b1c5d5aff4c37dd83eb948896ac949f7676a4c338e5a0b08005a"
+  },
+  "src/economy-dashboard.js": {
+    "kind": "added",
+    "sha256": "b4f82e9cab7d4704735d40e9ef6f0a6b2f59443c178957f1fe08c803ab6d3b59"
+  },
+  "src/economy-residents.js": {
+    "kind": "added",
+    "sha256": "44f2cbc14e67edf143b1957cd3354f87a0af1b0f8b3a40d2de2ad83a3cdc40a2"
+  },
+  "src/economy-resident-routes.js": {
+    "kind": "added",
+    "sha256": "7ffd8e4627e76c4308b96d732c86689220f9ec154306b8e7890f2c3a3f3018c1"
+  },
+  "src/economy-family-work.js": {
+    "kind": "added",
+    "sha256": "c779c0afcf9b6e7c641678d13f8bbd6709695df1c7b2b75de6fb5c14ba3e237b"
+  },
+  "src/social.js": {
+    "kind": "modified",
+    "sha256": "3ad7f63cbbfba6d426d91adc16e4fb1e2982cbcdb8b557aebbc897439e8d82bf"
+  },
+  "src/main.js": {
+    "kind": "modified",
+    "sha256": "877a684fae76ed07659b4da88fe1de5657b835dd4a06ebd366dc287feb4b6cb2"
+  },
+  "src/scheduled-citizens.js": {
+    "kind": "modified",
+    "sha256": "995f348175406fd8ea61a9a437edc6ae7950d32074a00a5fa52fb67536fc182c"
+  },
+  "src/economy-extension-validation.js": {
+    "kind": "modified",
+    "sha256": "ff1d5c1be6dcdba4dd8605664149d3cf1547ae221c236018b5844ead79aa013c"
+  },
+  "src/regional-population.js": {
+    "kind": "modified",
+    "sha256": "7f05f766227bec92c258d593bcee1c988938bfbafbe7fc12b82292ff63ada70c"
+  },
+  "src/three-economy.js": {
+    "kind": "modified",
+    "sha256": "3fedf77cb352f253b4142b96ef241271eabf6d1b415a3a080b15307d32db9301"
+  },
+  "src/river-layout.js": {
+    "kind": "modified",
+    "sha256": "107aa98e9a72cd0591d5eccdfdf320bc7c09aa6c6e1c135fda697a31bcd9a0df"
+  },
+  "src/economy-regional-labor.js": {
+    "kind": "added",
+    "sha256": "06c00e4c27e18b9347931edd9e06039c6d380c0604c885f7ea68c2933bce61af"
+  },
+  "src/economy-transport-costs.js": {
+    "kind": "added",
+    "sha256": "b315e74f43b5bfb1ee1bc1e1eefab67148694b75369c367f97b713e0c70abde5"
+  },
+  "src/economy-citizens.js": {
+    "kind": "modified",
+    "sha256": "5611876c555e3bb08fa33ab802b7b49a93f34f1b6a65b672a7c0e9c1dcf9bcfd"
+  },
+  "src/economy-exports.js": {
+    "kind": "added",
+    "sha256": "cb6deaf38dde043888824fca5e75ec3f688f886191f02d859eb25e77b2637748"
+  },
+  "src/maritime.js": {
+    "kind": "modified",
+    "sha256": "46471dfa8baac4af64880001f95f997e78cc833f46f5d60cba6b0134dcead63a"
+  },
+  "src/real-economy.js": {
+    "kind": "modified",
+    "sha256": "0d7ea480366b4c6b34c8d337c9dedd40b25f1cac44f4a45d124d1fd8556b1bb1"
+  },
+  "src/economy-continuity.js": {
+    "kind": "added",
+    "sha256": "9aee5844e7f73f93b8ed308522ea96070ca2ff1828e43f325a8dd77e2d213ebf"
+  },
+  "src/aviation.js": {
+    "kind": "modified",
+    "sha256": "70706746eb8792dcd9d90ac8cbc6913c2a7c88a49f29bd0cf03e4171e536eeb8"
+  },
+  "src/business.js": {
+    "kind": "modified",
+    "sha256": "3ab8979bc5cb90396cbd1b2c45442586a559dbecf35a23bd62ae83d4848be08b"
+  },
+  "src/economy-labor-market.js": {
+    "kind": "modified",
+    "sha256": "44d39b139253ca22cef7b20086dd3249fde81254bcaea831cae133e0ba74ae13"
+  },
+  "src/economy-enterprise-stock.js": {
+    "kind": "added",
+    "sha256": "01c3f3fc7a7af04784077c87fb0a8a0ea9e30c9b4cb33bc0d6c0937ce4b9327d"
+  },
+  "src/population.js": {
+    "kind": "modified",
+    "sha256": "fbdacfbb657032a1e287d3efa70f6d862a2b50fcea7e8cc210f55ddf4b2da6cb"
+  },
+  "src/survival-state.js": {
+    "kind": "modified",
+    "sha256": "31d9ad1c2b0acc02f7e88dec610bf5c26db3112c99a381f3234fd0401ced271a"
+  },
+  "src/economic-accounting.js": {
+    "kind": "modified",
+    "sha256": "b60233cff993dbe756868d910d066883c841d92e04e2d52d1429dd42a5cc7735"
+  },
+  "src/economic-ledger.js": {
+    "kind": "modified",
+    "sha256": "955461032cc73d36220e7685ba3d13c0364f6f22f298fa627d1998661447cb39"
+  },
+  "src/three-aviation.js": {
+    "kind": "modified",
+    "sha256": "8443e94be63d1a2b4e98efae9e349cab61b6872750e5dfa716a0036590c97d98"
+  },
+  "src/navigation-recovery.js": {
+    "kind": "modified",
+    "sha256": "5fbc01c1a2cd5721716b7f934d5e40701b185cba57cbb4057a936ca6c1c9f880"
+  },
+  "src/economy-road-safety.js": {
+    "kind": "modified",
+    "sha256": "295901e9eb6b2244d87015190b78c895035026da57d26e0ba18c0ab9cabf5dbf"
+  },
+  "src/economy-carriers.js": {
+    "kind": "modified",
+    "sha256": "a7ae3c84be27e6f68e75ea7fc1ec51ad0b205af7e1e92ecff97343219db0ac97"
+  },
+  "src/runtime-soak.js": {
+    "kind": "added",
+    "sha256": "02a945fb3149e9fbee4af3379353c7d6c55ba49272cd497217dd39541c2bc4cf"
+  },
+  "tests/fuel-continuity-480.test.mjs": {
+    "kind": "added",
+    "sha256": "b08d3a4c85f5f4f3e7f57ea6cbe5fea3553e6dc50ee7e0a882339fc06fcaa439"
+  },
+  "tests/payroll-continuity-480.test.mjs": {
+    "kind": "added",
+    "sha256": "14bf19a2d747665d36307e1533319ee366d850a926073c1330037bfaa0415780"
+  },
+  "tests/economy-diagnostics-480.test.mjs": {
+    "kind": "added",
+    "sha256": "e3d5411d9e58c42ccbba5ae8fb9467b5c13cb9681e1fe17786dba919e9303a0e"
+  },
+  "tests/scope-nine-480.test.mjs": {
+    "kind": "added",
+    "sha256": "d33fc44288346274bb544c495b297c1f62452914103301a840d1bda9f289e745"
+  },
+  "tests/river-query-equivalence-480.test.mjs": {
+    "kind": "added",
+    "sha256": "30b5eaaa9b9613752d2058a1140d84ef09ec9bf478b4bf43a1141bf92aa0b61c"
+  },
+  "tests/export-lifecycle-480.test.mjs": {
+    "kind": "added",
+    "sha256": "4c18ea2c42409af46c9ae465f93cc6f33468cff4a0e1600bfb1ffdcf8bbf7b90"
+  },
+  "tests/freight-junction-liveness-480.test.mjs": {
+    "kind": "added",
+    "sha256": "2c977cd848ac6a006ad928b8830d4c1d3325f9d5cd301ed485666f5d085bb110"
+  }
+}

@@ -1,0 +1,22 @@
+{"completed":false,"order":{"id":1,"from":"GATEWAY","to":"WAREHOUSE","product":"EC_SEED","qty":3,"unit":1200,"total":3600,"buyer":"WAREHOUSE","supplier":"EXTERNAL","state":"in_transit","lots":["LOT-66"],"at":420,"delivered":0,"freightFee":0,"freightPaid":0,"reservedQty":3,"vehicleId":"TRUCK_AL_03","shipmentCount":1},"assistance":{"next":2,"jobs":[],"history":[{"id":"ROAD_ASSIST_1","targetId":"TRUCK_AL_02","vehicleId":"TRUCK_AL_03","kind":"transload","fuel":0,"state":"completed","createdAt":438,"path":null,"distance":79.06225774829872,"target":{"x":551.9301854776861,"z":-192.5238167825959},"until":461,"clearanceBayRetained":"TRUCK_AL_02","resolvedAt":461,"transferred":true}]},"vehicles":[{"id":"TRUCK_AL_02","pos":{"x":166.5,"z":74},"reason":"JUNCTION_RESERVED","job":"RECOVERY_RETURN"},{"id":"TRUCK_AL_03","pos":{"x":184.3882788580982,"z":78.25},"reason":"LOADING_BAY_RESERVED","job":1},{"id":"TRUCK_AL_04","pos":{"x":417.375,"z":55.89135750286507},"reason":"JUNCTION_RESERVED","job":2}],"issues":[],"validSave":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(completed)
+
+    at file:///workspace/scratch/0052f4dc646e/scope480/From-Zero/docs/qa/v480-scope/road-rescue.mjs:1:1185
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

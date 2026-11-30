@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "bytes": 1198977,
+  "limit": 2000000,
+  "gameMinute": 526020,
+  "core": 432,
+  "other": 368,
+  "completed": 2048,
+  "money": {
+    "opening": 11052680000,
+    "sources": 57265485560,
+    "sinks": 0,
+    "current": 68318165560
+  },
+  "identitiesFundsJobsAndCargoPreserved": true,
+  "scope": "actual save-store persist/validate/inspect twice, not just JSON.parse; no native rail/sea/air simulation in this generated long-run state"
+}

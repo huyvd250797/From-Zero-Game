@@ -1,3 +1,42 @@
+# V4.8.0 — Bổ sung chín nhóm đã chốt, 30/11/2026
+
+- Sửa bến nhiên liệu tự chặn xe tiếp tế, bổ sung nguồn cung hữu hạn có trả tiền; vốn lưu động/escrow/chi lương và chuyển việc có ngân sách.
+- Sửa circular junction reservation bằng khoảng hở convex theo kích thước xe; giữ narrow-phase collision. Cứu hộ/transload/clearing bay có integration test đi thật, giao thật và về depot.
+- Khép luồng export sea/air bằng container/ULD và native carrier, payment sau off-map delivery; không mint lô giả.
+- Hợp nhất ví65named+303regional với432core và hộ; quan sát arrival, nhân viên gia đình trưởng thành, bảo toàn lịch đón con khi đổi chỗ làm.
+- Nối tồn/đơn/khách của6 sản phẩm doanh nghiệp; chung fare refund và operating invoices, không random revenue.
+- 9tab, filters/charts/pagination, hoạt ảnh batch/loading bounded; recorder thiết bị với frame time thật và N/A nhiệt/pin.
+- Bỏ cấp phát nóng trong river banks(), công thức và tọa độ golden không đổi. Chưa xác nhận FPS mục tiêu hoặc nghe âm trên thiết bị thật.
+- QA snapshot hiện tại trong docs/qa/v480-scope; các log bên dưới là lịch sử, không phải bằng chứng source cuối.
+
+# V4.8.0 — Tiếp tục sửa fleet/labor/retail ngày30/11/2026
+
+-3xe compact trả phí, lane/portal/body collision, convex junction, bay reservation, trả hàng đúng route, nhiên liệu theo khoảng cách.
+-Job market có ngân sách, công nợ theo employer, service contracts/source/sink minh bạch, demand bán lẻ từ432ID thật.
+-Khắc phục cache shift, cohort qua năm, headingMix runtime; map/follow tất cả carrier; xe inactive tắt đèn.
+-PARTIAL toàn scope: thiếu outbound sea/air, một số legacy adapter và cân bằng dài hạn. QA current trong docs/qa/v480-finish.
+
+# V4.8.0 — Tiếp tục triển khai trên ZIP V4.8.0 nhận ngày 30/11/2026
+
+- Nối fisheries, container/air-cargo handoff, nhà hàng nguyên liệu và dịch vụ căn hộ Bờ Đông.
+- 432 ví cư dân hiện hữu, mua hàng/ăn trưa theo itinerary, payroll có đối ứng, production workforce, tạm ngừng lao động khi nợ lương kéo dài; không cấp lương cho người đang học.
+- Giá vốn theo lô, kế toán doanh nghiệp, CPI kỳ đầy đủ, banking custody/loans/recovery; nối tiền công ty người chơi qua proxy không nhân bản balance.
+- Giao từng phần, hủy khi đã bốc với chuyến trả hàng, export qua road gateway, trace input/output và shipment.
+- Hạn chế tác vụ render kinh tế bằng instance/proxy; kiểm thử tiếp nối trong docs/qa/v480-continuation.
+- Trạng thái vẫn PARTIAL so với toàn bộ đặc tả; không tự nghiệm thu các P0 còn thiếu.
+
+# V4.8.0 — Real Economy & Supply Chain
+
+PARTIAL, chưa nghiệm thu stable. Không thay thế mô tả hạn chế bằng kết quả test logic.
+
+- Sổ cái đối ứng cho retail/đơn giao hàng/production operating cost/nhiên liệu xe tải/vé Metro/ca làm commuter quan sát được.
+- Adapter catalog canonical +7 SKU tách riêng; lô FEFO, reservation, expiry sink, BOM đúng thời gian.
+- Order/replenishment giới hạn; lease TRUCK_AL_01, bốc/dỡ và thanh toán tại điểm giao, phục hồi save giữa chuyến.
+- Kinh tế UI/JSON Inspector và lớp supply chain trên World Map dùng state thật.
+- 12 bãi đỗ mới, 3 cửa hàng/dịch vụ bán hàng và 3 sảnh nhà ở/tháp có tương tác; model tháp procedural riêng.
+- Xe NPC đỗ không bật đèn; player không đỗ trong carriageway khi extension đang chạy. Xe mua mới có lối tiếp cận chỗ đỗ, showroom tiếp nhận xe đỗ ngoài đường.
+- Full phạm vi còn thiếu được ghi trong ECONOMY-480.md và AC/IT; không claim hải sản, air cargo hoặc NPC shopping đã thống nhất.
+
 # V4.7.0 — Unified Public Transportation
 
 - Sửa train motion timebase và demand dispatch strict60%/20phút cho M1/M2.

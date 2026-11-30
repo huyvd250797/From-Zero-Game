@@ -1,0 +1,38 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (647.264192ms)
+✖ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (5058.104556ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (945.401574ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (16.081512ms)
+✔ offmap service export requires awarded order and observed labor, records source and tax exactly once (676.188462ms)
+✔ zero labor cancels without revenue and factories/retail/students cannot be labelled exported office services (5.30991ms)
+✔ public budget is fixed per population/day, not proportional to deficit, and survives reload without duplicate grant (8.147161ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10997.308715
+
+✖ failing tests:
+
+test at tests/citizen-economy-480.test.mjs:4:1
+✖ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (5058.104556ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(['shop','eat'].includes(n.activity))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/tests/citizen-economy-480.test.mjs:4:475)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

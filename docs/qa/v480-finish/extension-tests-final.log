@@ -1,0 +1,13 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (39.541456ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4019.062556ms)
+✔ offmap service export requires awarded order and observed labor, records source and tax exactly once (841.954499ms)
+✔ zero labor cancels without revenue and factories/retail/students cannot be labelled exported office services (7.938197ms)
+✔ public budget is fixed per population/day, not proportional to deficit, and survives reload without duplicate grant (12.922869ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8794.6924

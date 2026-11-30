@@ -1,0 +1,11 @@
+✔ supply forecast derives from existing citizen itineraries without creating buyers, money or goods (4739.493524ms)
+✔ perishable target follows actual local demand instead of filling every shop with24units (9.277312ms)
+✔ unused SKU gets no invented replenishment demand and malformed forecast cannot be saved (5.101217ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10728.267717

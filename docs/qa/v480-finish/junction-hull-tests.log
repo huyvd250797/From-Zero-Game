@@ -1,0 +1,21 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (54.880597ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4046.054864ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.44151ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.363983ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.148779ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.314534ms)
+✔ freight fuel is distance based across substeps, carries integer residue and cannot debit a failed move (0.756939ms)
+✔ last-mile body fits opposing narrow lanes; an oversize port body still fails the identical collision query (1.095339ms)
+✔ save extension rejects orphan service providers, unordered employment histories and foreign road reservations (662.894228ms)
+✔ one depot exit owner is retained through apron turn, parked neighboring carriers remain outside exit path (3265.021225ms)
+✔ new economic year preserves the registered citizen identities and never creates an unfunded ambient worker (7.077723ms)
+✔ junction hull bridges its own sampled corridor without reserving empty diagonal AABB corners (1.756203ms)
+✔ overlap considers real control volumes rather than only their bounding rectangles (1.712607ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8483.648963

@@ -1,0 +1,1385 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.7.0 test:regression
+> node scripts/run-regression.mjs
+
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/advanced-atmosphere.test.mjs (6828.185505ms)
+✔ all canonical vacancies have deterministic valid competitive applicant profiles (33.165932ms)
+✔ market evaluation is read-only and does not change actual NPC employment or finances (11.334047ms)
+✔ competitive interview threshold recorded; weak applicant rejected (13.205493ms)
+✔ salary premium rewards relevant excess skills and documented same-job experience (1.345164ms)
+✔ offer locks negotiated salary even if skills change before signing; existing contract stays fixed (3.732187ms)
+✔ job satisfaction updates, remains bounded, and old contract without field reads default (3.287567ms)
+✔ real work shift updates satisfaction with existing performance and payroll (802.801724ms)
+✔ career goal shows canonical degree and skill gaps, relevant training, no mutation (2.476878ms)
+✔ senior career goal includes documented progression prerequisites (1.3154ms)
+✔ specialization derives from actual XP, never grants credentials (0.553513ms)
+✔ self-study task supports explicit skill and goal gap, legacy default preserved (28.392498ms)
+✔ goal-directed automated study executes canonical skill XP without granting a qualification (24.744168ms)
+✔ invalid career extensions and invalid planner skill rejected, legacy shape accepted (6.208583ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/advanced-characters.test.mjs (5351.648127ms)
+✔ continuous inheritance preserves age, world calendar, economy and population (83.169463ms)
+✔ legacy restart and independent life still initialize original timeline (15.676552ms)
+✔ continuous age anchor rejects changed birth year and timestamp (7.450352ms)
+✔ continuous heir crosses real New Year and ages normally without resetting city (1317.654459ms)
+✔ retirement eligibility uses heir age instead of elapsed world years (4.991301ms)
+✔ long timeline guard provides legacy fallback (1.620018ms)
+✔ continuous heir save roundtrip and stale overwrite protection (779.231112ms)
+✔ next generation can itself pass down a later city calendar and archive (3.644234ms)
+✔ heir independent savings transfer without duplicating other heirs or resident cash (2.29936ms)
+✔ road hierarchy uses five actual widths and separate lane counts, preserving four city bridges, adding two ring bridges and three interior roundabouts (2.730159ms)
+✔ expressway is a 1496-unit ring with eight ramp connections and no public side junctions (10.862938ms)
+✔ automobile uses motorway, bike and motorcycle must use alternate city roads (45.240272ms)
+✔ all 60 places remain reachable by three vehicle classes and pedestrians from spawn (1804.433044ms)
+✔ one-way roads have directed edges and no reverse arc, lane geometry matches lane counts (34.014769ms)
+✔ speed limit applies to automatic driving and allows high speed only on motorway (0.55861ms)
+✔ swept manual movement rejects motorway access by pedestrians, bikes and side entry by cars (1.047136ms)
+✔ automatic car follows both ramps and reaches destination without blocking (36.837799ms)
+✔ ring traffic continuously traverses both urban roads and motorway at bounded speed, crossings exclude expressway (134.88523ms)
+✔ V3.5.3 save migrates moved doors and restricted coordinates; schema and balances unchanged (2821.71158ms)
+✔ eligible cars can reach 120 on a clear ring straight, preserving ramp limits (5.584495ms)
+✔ the closed motorway joins without missing asphalt at any of its four corners (58.605581ms)
+✔ asphalt covers all active city road ranges at chunk joins and T junctions (1081.042882ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/advanced-transport.test.mjs (6217.543451ms)
+✔ canonical four age stages and forty ending descriptions retained (55.184598ms)
+✔ legacy save retains money and no invented historical achievements (11.111222ms)
+✔ retirement only age 60+, no fictional pension if no employment history (10.497217ms)
+✔ pension based on formal shifts, credited exactly once and classified as income (2761.355595ms)
+✔ retirement blocks new career and casual work, preserves assets (1.555842ms)
+✔ age 75 plus sustained zero health triggers ending, not at young age (39.327207ms)
+✔ age 100 automatic due at safe boundary and snapshot is stable (3.493507ms)
+✔ reflection only from age 70 and not before (1.964477ms)
+✔ negative estate does not create inheritance or erase parent liabilities (2.532091ms)
+✔ adult child inherits net estate in new timeline, invalid heir rejected (2.015162ms)
+✔ independent restart retains Hall of Fame and normal initial capital (1.357614ms)
+✔ ending evaluator distinguishes wealth, debt, and healthy social contribution (0.859073ms)
+✔ achievements and peak remain after losing money (0.27219ms)
+✔ ending and archive roundtrip with storage, reject corrupted summary (3.90725ms)
+✔ retiring with a current contract pays accrued salary and closes contract (1.97331ms)
+✔ age threshold after midnight follows Gregorian age and freezes only after safe checkpoint (3.792858ms)
+✔ young children do not inherit; archive snapshots are independent (1.120136ms)
+✔ media fallback starts synchronously on gesture, survives silent scene during preview and then loops (2.442807ms)
+✔ media rejection remains retryable and mute respects saved settings (0.593353ms)
+✔ media scene selection prefers nearby vehicles or NPC, handles zero group and silent scenes (0.450117ms)
+✔ all bundled PCM wave assets have real nonzero samples and valid headers (27.87582ms)
+✔ PWA cached WAV range serves Safari bytes=0-1 and rejects invalid ranges (8.782247ms)
+✔ audio preferences migrate separately, defaults and bounds (1.815743ms)
+✔ spatial gain decreases with distance, pan rotates with camera (0.35894ms)
+✔ weather and time change outdoor layers, interiors attenuate rain (1.005814ms)
+✔ district and road position influence city bed (0.416848ms)
+✔ silent scene has no audible layers, bicycle has no motor (0.331499ms)
+✔ steps follow traveled distance, stop on pause and ignore teleport (0.334644ms)
+✔ noise generation deterministic bounded and tapered (1.939099ms)
+✔ activity cues cover immersive modes, no mutation of save (38.058137ms)
+✔ engine lazy unlock, independent mixer, mute and hidden state (6.064207ms)
+✔ bounded voices and scene reset; unsupported audio does not break gameplay (2.59799ms)
+✔ trusted activation supersedes a stalled automatic resume (1801.163165ms)
+✔ resume rejection remains recoverable and does not disable audio preference (1.730384ms)
+✔ interrupted context recovery and closed context recreation (0.815076ms)
+✔ late resume cannot unmute hidden app (0.993856ms)
+✔ foreground resumes after delayed background suspend completes (6.255825ms)
+✔ explicit rebuild preserves mixer and releases failed context (0.679393ms)
+✔ preview respects mute and can be replayed without recreating graph (2.574645ms)
+✔ vehicle sound profiles differ and EV uses sine synthesis (0.942058ms)
+✔ nearest spatial sources bounded and sorted, distant actors ignored (0.426091ms)
+✔ PWA environment detection covers iOS and standalone display mode (0.158068ms)
+✔ audio settings preserve saved mixer, lifecycle and existing HUD in integration source (6.502546ms)
+✔ two bounded continuous nearby engine sources, distant sources fade out and horn/chatter are triggered (0.575316ms)
+✔ audio preview is not canceled by silent modal or world tick (0.247242ms)
+✔ optional unsupported stereo panner cannot disable entire sound graph (0.346542ms)
+✔ legacy volume preferences migrate to separate horn and NPC mixer (0.109895ms)
+✔ iOS audio session hint is optional and safe (0.174352ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/automotive-interior-3188.test.mjs (6130.946839ms)
+✔ legacy schema 1 migrates only visual defaults and preserves funds and life (33.577124ms)
+✔ appearance enums accept all options and reject arbitrary values and keys (5.287818ms)
+✔ customization survives JSON reload and does not alter simulation (3.272145ms)
+✔ all joints have a valid parent and each vertex has one valid normalized skin weight (94.614364ms)
+✔ all six poses are finite, cyclic and visibly distinct (0.671991ms)
+✔ age changes hair and posture without affecting customization (0.199991ms)
+✔ NPC appearance is deterministic, diverse and valid for all canonical identities (0.75059ms)
+✔ low LOD has fewer triangles and cache is reused across ages in one stage (8.107762ms)
+✔ legacy mesh animates both limbs and avatar color, with finite coordinates and no mutation (7521.474197ms)
+✔ optimized CPU transform matches the skeletal hierarchy at sampled poses (30.11372ms)
+✔ airport round trip keeps one charge, all floors, aircraft and baggage after repeated reload (105.758796ms)
+✔ expired bookings cannot enter a later flight and refund exactly once (4.213461ms)
+✔ runway ownership remains exclusive and all four aircraft and cargo progress off-camera (44.912368ms)
+✔ physical phase endpoints meet and airfield position has real altitude (6.025268ms)
+✔ difficulty defaults, exact starting money and preserved save mode (36.059529ms)
+✔ cash and quotes use same difficulty multipliers (10.729658ms)
+✔ asset prices and bank rate independent of difficulty (1.675511ms)
+✔ existing employment pay stays fixed across economy changes (2.56466ms)
+✔ casual work requires hydration (0.604489ms)
+✔ new convenience shop stocks real goods at correct price (5.411755ms)
+✔ annex supports real study and new certificate uses tuition quote (17.955172ms)
+✔ garden water and exercise are real activities (2.097918ms)
+✔ new milestone only after acquiring vehicle and only once (3.388009ms)
+✔ business forecast read-only and matches sale and midnight overhead (907.408595ms)
+✔ 30-day actual survival DIF_EASY (1906.889964ms)
+✔ 30-day actual survival DIF_NORMAL (651.43201ms)
+✔ 30-day actual survival DIF_HARD (840.819584ms)
+✔ ending records difficulty, old report remains valid (3.421529ms)
+✔ legacy save adds banking without changing balances (32.908878ms)
+✔ saving requires bank access, minimum and unreserved funds (7.777835ms)
+✔ term principal is counted once, no income or expense on opening (2.071197ms)
+✔ early withdrawal returns principal with no interest and does not duplicate (4.943921ms)
+✔ time engine matures savings once and records interest (4973.629374ms)
+✔ credit rejects unemployment, insufficient history, excessive service and bad score (439.809496ms)
+✔ draw increases cash and debt equally without fictitious income (205.050447ms)
+✔ automatic installment uses equal principal and outstanding balance interest (566.107422ms)
+✔ missed installments accumulate principal and interest without double counting (252.8334ms)
+✔ overdue payment and early full repayment restore collateral without fake expenses (392.492249ms)
+✔ financed house acquisition is atomic and collateral cannot be sold before payoff (340.932718ms)
+✖ financed vehicle is owned physically and resale remains blocked (771.496649ms)
+✔ stock and gold trades track weighted cost and realized profit, no short sale (3.453833ms)
+✔ market daily prices reproducible and change with time (0.227653ms)
+✔ dividends paid on 90-day boundary only for eligible holdings (16.621175ms)
+✔ reject forged collateral, duplicate deposit ids, overdrawn holdings and credit out of range (3.962333ms)
+✔ amortization forecast reconciles principal and interest, decreases interest (151.622354ms)
+✔ actual time engine collects installments and preserves other live module references (1160.731105ms)
+✔ legacy migration (32.387794ms)
+✔ six canonical businesses and venues (17.717835ms)
+✔ startup requires cash, location, no duplicate and no old debt (1.066755ms)
+✔ capital and sunk setup net worth (2.536066ms)
+✔ stock preserves net worth and respects capacity (2.648977ms)
+✔ sales bounded by stock, once per day and consumes work allowance (9.079174ms)
+✔ work limits, health and proximity (0.770409ms)
+✔ pricing marketing and staff change demand (6.009154ms)
+✔ daily fees accrue without sales once per midnight (604.7671ms)
+✔ unfunded fees create debt and stop sales; debt payment preserves net (9.296962ms)
+✔ expansion caps at level three (1.349411ms)
+✔ profit withdrawal limited to earned profit and recorded once (931.971396ms)
+✔ closure liquidates inventory and returns money without income duplication (0.968798ms)
+✔ closure retains uncovered operating debt (505.046657ms)
+✔ business loan requires active business and employment; survives closing (973.026859ms)
+✔ invalid business save rejected (4.881766ms)
+✔ no passive revenue and owner operation gives management and professional experience (70.75172ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/camera-control.test.mjs (6056.34197ms)
+✔ monthly jobs all have reachable employer; legacy save migrates (25.418179ms)
+✔ application rejects missing qualifications and multiple live applications (2.175705ms)
+✔ interview requires employer, operating hours, and records rejection with retry limit (4.455555ms)
+✔ expired application cannot be interviewed or signed (1337.213728ms)
+✔ contract begins next day; location and time gate shift (5.680469ms)
+✔ formal and casual shifts share 8-hour daily limit (8.955498ms)
+✔ weekend not counted as absence, weekday absence fires after three (40.072368ms)
+✔ three skipped or late shifts trigger dismissal, good shift clears warnings (34.550648ms)
+✔ monthly payroll is credited once, with qualifying bonus and matching cash ledger (823.910151ms)
+✔ missing a shift removes monthly bonus (443.251125ms)
+✔ raise requires performance, experience, workplace; affects future shifts only (706.786982ms)
+✔ resignation settles earned wages exactly once and permits rehire (57.815502ms)
+✔ transfer keeps old employment until signing, then pays out and starts new contract (7.48257ms)
+✔ promotion requires documented experience and skills, preserves previous experience (2182.315156ms)
+✔ career save roundtrip and malformed records rejected (21.8474ms)
+✔ workday count reflects calendar (0.143146ms)
+✔ full month pays exact base salary including rounding remainder (1.800289ms)
+✔ routine follows formal schedule, not a casual shift or weekend (51.905276ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/city-architecture.test.mjs (5773.605271ms)
+✔ initial 12 economic months keep baseline pricing and 432 scheduled residents (3.478736ms)
+✔ all annual flows reconcile and remain bounded over 203 economic years (14.106575ms)
+✔ annual development changes actual ambient counts and positions remain walkable (11119.878473ms)
+✔ large population still respects viewport and quality budgets (5.798006ms)
+✔ four shocks deterministic, end after two periods and affect actual quote indices (4.834256ms)
+✔ local property pricing and business competition influence quotes, not geometry (0.771421ms)
+✔ hiring states modify real vacancy eligibility without deleting positions (11.57485ms)
+✔ sector multipliers change stock prices without breaking reproducibility (0.401935ms)
+✔ existing purchase valuation stays valid with legacy quote while new purchase uses local price (23.688686ms)
+✔ annual change and economic shock logged once at clock boundary, survives save (678.90276ms)
+✔ daily residents retain ledger identity and use dynamic demographic counts (17.194927ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/city-graphics-3.test.mjs (6704.199265ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/city.test.mjs (5561.953493ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/coastal-420.test.mjs (6009.547339ms)
+✔ swept collision detects vehicles without tunneling (4.254523ms)
+✔ pedestrian and street prop hits and separation (1.934431ms)
+✔ relative impact depends on travel directions (1.574019ms)
+✔ damage persists, migration and tamper validation (43.30996ms)
+✔ damage slows vehicles and critical breakdown prevents acceleration (1.228869ms)
+✔ repair and tow charge money once and repair requires location (8.188744ms)
+✔ night lights emit front and red rear; brake is brighter; reverse and failures (0.93653ms)
+✔ street props are cached and have geometry positions (121.932254ms)
+✔ dynamic renderer emits native geometry and lamp list for owned car (6458.650421ms)
+✔ visual damage changes mesh and keeps finite geometry (18.649186ms)
+✖ every location is reachable from spawn, every step walkable (16.445319ms)
+✔ work, food, costs and elapsed time (19.955432ms)
+✔ rent and sleep, cannot double rent, expiry (4.490117ms)
+✔ bike usable and no duplicate purchase (0.972774ms)
+✔ invalid save rejected, valid round trip (29.841601ms)
+✔ blocked location resolves to walkable tile (13.476883ms)
+✔ real morning NPC schedule supports bicycle and cabin commuter with current vehicle catalog (941.222582ms)
+✔ production build keeps unit, official Three.js runtime and copied graph verification gates (0.993736ms)
+✔ release branding accepts future consistent versions and rejects each stale file (5.693509ms)
+✔ regression summary excludes passing failed-loading scenario and retains failing test names (1.272335ms)
+✔ regression runner preserves exit status and names actual failing test (782.959972ms)
+✔ new game no phone; old physical phone migrates to basic without charging cash or inventing income (20.821596ms)
+✔ catalogue prices and six valid stores; no parallel generic phone purchase (4.026149ms)
+✔ purchase requires location, open shop, money and one phone only; failures atomic (3.701591ms)
+✔ new and used smartphones have digital access, feature phone does not (8.503577ms)
+✔ resale returns only depreciated value, one asset and no duplication (1.458525ms)
+✔ calls and SMS require device, active plan and known contact, use battery (25.012142ms)
+✔ battery decays on game time and dead phone blocks remote transfers; paid charging restores (2.461034ms)
+✔ expiry blocks communication and remote banking, prepaid renewal does not create debt (1.277763ms)
+✔ remote bank transfer uses canonical ledger and does not alter total net worth (13.971267ms)
+✔ device validation rejects malformed fields and future timestamps (1.2555ms)
+✔ separate platform glyphs for every app, no generic shared icon, basic has no digital icons (0.43165ms)
+✔ physical bank transfer requires the counter and opening hours, no phone needed (1.132254ms)
+✔ legacy save migrates empty digital state, malformed digital state is rejected (30.219831ms)
+✔ notification filtering, exact dedup, bounded retention and persistent unread (5.486597ms)
+✔ NPC messaging requires acquaintance, does not mutate NPC finances or social points, once per NPC per day (33.558184ms)
+✔ message history is bounded, invalid topic/time is rejected and new character starts empty (12.534273ms)
+✔ phone dashboard is read only, wallet uses canonical transfers without creating income or expense (2.19294ms)
+✔ explicit checkpoint stores current state and does not overwrite primary or rolling backup (7.25629ms)
+✔ silent storage failure is detected by write readback, previous primary retained (2.73079ms)
+✔ write rechecks token after backup and refuses stale write (2.03365ms)
+✔ storage API handles unsupported/denied/available and does not request permission automatically (0.472191ms)
+✔ optimized static frustum exactly matches original 144 chunks across 64 views and two paddings (508.307373ms)
+✔ cached projection retains exact formula after pitch/yaw change including unset pitch (0.531229ms)
+✔ ambient cohort cache respects year changes, night limits and rewind (8094.37848ms)
+✔ climate deterministic and forecast matches actual simulation (22.065669ms)
+✔ weather affects speed, pedestrians and outdoor needs but not protected occupants (26.329165ms)
+✔ forecast changes outdoor leisure plan on storm day (243.966218ms)
+✔ storm timetable is slower and consistent between actual bus and stop schedule (275.686565ms)
+✔ mobile modes default safely, cap pixels, effects and FPS without overwriting prefs (0.772333ms)
+✔ sustained overload reduces budget; recovery uses hysteresis and ignores long suspended frames (0.46548ms)
+✔ Ultra delivers the same full-quality renderer settings on mobile and desktop (0.212069ms)
+✔ canonical phases, durations, no random reroll and bounded long-term indices (42.261172ms)
+✔ shop checks and charges exact dynamic price, not base (10.742948ms)
+✔ temporary work is paid using wage quote and price is captured at start (3.34898ms)
+✔ recession closes some but not all vacancies and blocks application (2.310167ms)
+✔ new employment locks salary and old contract keeps canonical base (10.103355ms)
+✔ home buy and resale reflect market value, not original purchase price (1.694781ms)
+✖ vehicle purchase, valuation and sale agree at current market price (11.773099ms)
+✔ new deposit fixes opening rate, old contract uses base rate (2.327082ms)
+✔ new loan locks rate and amortization uses locked rate after phase change (2.428284ms)
+✔ financed purchase uses current quote and records collateral purchase value (7.356821ms)
+✔ stock and gold market prices deterministic, affected by economy, positive (0.443547ms)
+✔ inventory historical cost survives price change and weighted sale (4.691601ms)
+✔ legacy stock valuation is not rewritten by inflation (1.085513ms)
+✔ economic month transition logs a reproducible event and persists no duplicated data (961.376234ms)
+✖ six distinct school levels, four new sites, accessible doors and actual architecture (1.651075ms)
+✔ school enrollment charges once, requires location and age, survives save and counts attendance (27.842252ms)
+✔ 432 residents have deterministic weekday and weekend itineraries with continuous route endpoints (8465.518575ms)
+✔ students and teachers attend every school; home/work occupancy excludes outdoor avatars (875.450498ms)
+✔ economic tiers select distinct vehicles, all nine civilian collection models and real bus legs (35.374809ms)
+✔ render caps apply only to outside residents and do not reduce logical population (40.895756ms)
+✔ rounded police rider has valid distinct geometry and three bounded LODs (91.140735ms)
+✔ old save gains default education without modifying finances or assets (20.257727ms)
+✔ initial education, canonical course references and career count (0.655046ms)
+✔ enrollment requires location, open hours and sufficient funds; failure is atomic (1.930886ms)
+✔ tuition charged once, enrollment takes 15 minutes and appears in ledger (18.19945ms)
+✔ class grants XP, needs consumption and one attendance per day (831.91068ms)
+✔ class rejects low needs, insufficient opening time, distant player (2.257157ms)
+✔ elapsed time alone cannot grant certificate or degree (1002.006074ms)
+✔ certificate requires full attendance plus duration; cannot collect twice (28.757939ms)
+✔ vocational diploma unlocks relevant job only after graduation (4750.342673ms)
+✔ university program grants university rank with full attendance and time (6619.030539ms)
+✔ withdrawing retains earned skill but not credential or tuition (1.890165ms)
+✔ library free study and book/laptop ownership and room lease requirements (2.30582ms)
+✔ daily study limit shared across formal and independent study; resets next day (104.067479ms)
+✔ skill XP capped and skill alone does not grant higher qualification (4.224698ms)
+✔ existing part-time work grants practical experience without changing pay (1.39514ms)
+✔ save roundtrip preserves class progression, XP, credentials and ledger (109.527936ms)
+✔ invalid education save rejected: unknown skills, over-cap, bad enrollment, forged certificate (2.782969ms)
+✔ master validator rejects invalid course schedule, award, provider and career thresholds (170.424825ms)
+✔ three supplier quotes enforce minimum quantities; inventory uses weighted cost (24.408784ms)
+✔ branch level gates, supported real destinations, sunk expansion cost and staff allocation (2.828697ms)
+✔ all eligible branch sites have actual destination data (0.263576ms)
+✔ P&L and cash flow reconcile new enterprise including stock purchases and staff (837.28609ms)
+✔ automatic daily operation is opt-in, begins following day, does not duplicate owner sale or XP (732.975639ms)
+✔ auto restock respects supplier minimum, target, reserve and next-day expenses (12.692972ms)
+✔ daily business settlement is idempotent even if tick is invoked twice (5.312725ms)
+✔ old enterprise without management is accepted and tracks only subsequent activity (9.691005ms)
+✔ invalid branch IDs, duplicate branches, oversized policy and fake ledger rejected (4.955388ms)
+✔ land investment trade capped at five, marked to property market, counts once in net worth (1.9336ms)
+✔ land rent credited only after minimum holding time, once per cycle (1.07625ms)
+✔ bankruptcy liquidates land and branches without duplicating capital or keeping assets (2.959634ms)
+✔ wealth breakdown does not count business cash as personal income or double deduct debt (1.624955ms)
+✔ V0.12 save migration keeps all money, housing, NPC contacts and transport (80.528894ms)
+✔ courtship requires known NPC, trust and physical proximity (11.298193ms)
+✔ one partner at a time and refusal for low affection (35.311343ms)
+✔ date, gift and daily limits; date variants share one slot (6.238919ms)
+✔ confession requires 2 days and sufficient affection, changes status only on acceptance (1684.046628ms)
+✔ proposal and wedding require waiting, housing capacity, and one-time payment (1867.053237ms)
+✔ spouse moves home anchor and commute remains walkable for every home type (42.210736ms)
+✔ household costs each midnight and finance report exactly once (93.74879ms)
+✔ unpaid family costs become debt, affect net worth, payment records cash flow (4.053781ms)
+✔ child plan checks capacity, payment and birth exact due time (1.765347ms)
+✔ child care limited twice daily, name and state survive serialization (4.069104ms)
+✔ neglect, lack of housing and child health consequences are recoverable (645.821834ms)
+✔ argument blocks progression, reconciliation restores consent condition (340.165525ms)
+✔ separation retains children, outstanding debt and pending birth (6.658661ms)
+✔ child grows, adult no longer counted in care or daily costs (0.739112ms)
+✔ family state validation rejects duplicate IDs, unknown partner and invalid debts (19.789162ms)
+✔ family action UI uses executable keys and all date prices originate in Master Data (0.64401ms)
+✔ shared time at home only when spouse is home and improves family happiness (32.243296ms)
+✔ movie date is reachable on NPC Vy schedule and charges exactly once (1.885979ms)
+file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12
+export const products=new Map([...goods.map(g=>({id:g.id,name:g.name,base:g.price,unit:g.id==='ITM_RICE'?'phần 250 g':'đơn vị gameplay',grams:g.id==='ITM_RICE'?250:500,expiry:g.id.startsWith('FOOD_')?2880:0})),...extensions].map(p=>[p.id,p]));
+                                  ^
+
+ReferenceError: Cannot access 'goods' before initialization
+    at file:///workspace/scratch/0052f4dc646e/work480/From-Zero/src/economic-catalog.js:12:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/fascia-3233.test.mjs (6371.9989ms)
+✔ shadow refresh on yaw and tilt, wrap-around does not cause false refresh (0.964321ms)
+✔ frame meter p95 reflects slow intervals and resets after suspension (0.413612ms)
+✔ save comparison reads current token, not obsolete storage event (24.92483ms)
+✔ recovery from damaged primary and backup retains checkpoint and schema (9.463322ms)
+✔ release branding matches manifest, package and source HTML (2.077476ms)
+✔ PCCC station reuses existing footprint and is navigable at all hours (6.992273ms)
+✔ old saves with no fire extension survive; malformed fire state is rejected (45.869793ms)
+✔ all four fire sites route from station to correct entrance with truck; no duplicate dispatch (64.401682ms)
+✔ actual arrival starts suppression; time resolves incident and persists bounded history (11.285164ms)
+✔ rescue without fire, drill damage zero, cancellation and background resolution (7.523513ms)
+✔ deterministic scheduled incident, damage progression, bounded history (0.442926ms)
+✔ fire visual effect finite, offscreen skipped, mobile triangle budget lower (5.386957ms)
+✔ evacuation is bounded to nearby pedestrians and avoids solids (0.548916ms)
+✔ fire truck equipment distinct from tow geometry and priority siren respects mute (48.075011ms)
+✔ Three fire particles animate, follow wind, and stay within the lower mobile budget (1.464364ms)
+✔ all four incident sites place two firefighters on walkable ground and generate bounded water jets (18.938932ms)
+✔ rescue-only response renders crew without flames, smoke or spray (1.436842ms)
+✔ on-scene fire truck keeps visual beacons without changing priority or siren state (33.188999ms)
+✔ lamp bevel and lens share an edge with outward-facing optics at every LOD (1.924126ms)
+✔ rounded body shell faces out at caps and on every curved side (0.721075ms)
+✔ head and brake light anchors turn with each vehicle and track damaged body depth (1.600528ms)
+✔ the gallery lists all 15 ownable, two transit, and six active service variants (1.416552ms)
+✔ all 23 variants have distinct meshes, correct material tags, and bounded monotonic LOD (392.412962ms)
+✔ bus doors and route display render finite and distinct states, independent of fare mechanics (20.734865ms)
+✔ all emergency kits animate and paint, wet and night views render actual distinct surfaces (2263.018604ms)
+✔ fast wheel rotation and steering change geometry without changing the owner position (79.324212ms)
+✔ lamp schema follows the revised body while preserving condition, brake and reverse response (1.26898ms)
+✔ journey keeps final destination across pickup and boarding (1.002919ms)
+✔ available journey vehicles have two valid route legs and fuel (38.801885ms)
+✔ NPC label hysteresis 6 metres on, 8 metres off (0.171458ms)
+✔ frame pacer maintains target average across common refresh rates (0.683819ms)
+✔ frame pacer recovers long stalls and stops when blocked (0.16657ms)
+✔ fixed movement steps independent of refresh and interpolated position bounded (0.45822ms)
+✔ movement stops catchup if modal interrupts and resets position (0.145298ms)
+✔ each canonical inventory item has a unique SVG (0.397888ms)
+✔ viewport lamp footprint includes all on-screen lamps even outside center radius (44.839733ms)
+✔ legacy light geometry covers every viewport lamp at night (1.118403ms)
+✔ supplemental light pool keeps existing lamps and fades before swapping (0.403016ms)
+✔ street lamps retain their positions across geometry LOD changes (50.442985ms)
+✔ four graphics presets and old settings migrate independently of saves (20.545381ms)
+✔ presets and explicit effects are isolated (1.291203ms)
+✔ adaptive scale has lower bound, recovery hysteresis and disable reset (1.455911ms)
+✔ sun direction is normalized and follows the clock, dark at night (3.685186ms)
+✔ legacy mesh conversion preserves positions/colors and adds unit outward normals (1.29575ms)
+✔ all 144 canonical chunks can be converted at both LODs without NaNs (1325.743432ms)
+✔ original GLB sample parses into nonempty triangle stream; corrupt GLB rejected (1.012354ms)
+✔ GLB registry deduplicates concurrent loads and evicts failed entries (0.555987ms)
+✔ deferred renderer projection and inverse remain identical to legacy geometry (0.873825ms)
+✔ render dynamic geometry does not mutate save (6843.074953ms)
+✔ V2.4 canonical buildings, door nodes, districts and road records retained exactly (1.833659ms)
+✔ river blocks direct movement outside crossings and allows all six bridge corridors (0.81766ms)
+✔ east-west road route crosses river only on bridges (28.529476ms)
+✖ each expansion destination has local canonical action, schedule and exact door route (1.188399ms)
+✔ new time work requires physical presence and uses existing income ledger (25.234017ms)
+✔ new shops use the canonical item inventory and cash rules (5.706157ms)
+✔ new employer vacancies reference existing jobs and expanded locations (0.201373ms)
+✔ expanded rental property can be acquired and persisted at correct door (1.629663ms)
+✔ new school courses and library are available through existing education rules (3.085284ms)
+✔ new bus destinations connect legacy core and outer districts (337.671207ms)
+✔ wellness migration preserves money, prior health and data, no fabricated history (27.516572ms)
+✔ sleep counted per minute across midnight, not double credited (806.770991ms)
+✔ regular sleep repays accumulated sleep debt; resting alone does not count (7.219314ms)
+✔ home sleep and park shelter record actual sleep (5.947371ms)
+✔ food quality distinguishes home-cooked meals, water and noodles; direct meal counts (18.950419ms)
+✔ exercise improves fitness and records a beneficial habit at midnight (5.59427ms)
+✔ savings habit only grows once on actual daily deposit (6.464049ms)
+✔ prolonged poor hygiene and sleep cause conditions and impair productivity (700.178952ms)
+✔ stress and deficient nutrition accumulate into chronic condition (768.243998ms)
+✔ treatment requires correct site, opening and cash; charge exactly once (2.555556ms)
+✔ treatment completes after recovery interval, chronic requires hospital (1326.459529ms)
+✔ harmful action requires place and funds, costs exactly once, no reward (1.078383ms)
+✔ gambling represented only as abstract loss, no financial reward (0.454214ms)
+✔ habit threshold, abstinence and support produce recovery without double benefit (546.490561ms)
+✔ support cannot erase habit when harmful action taken on same day (54.783948ms)
+✔ dependent state persists through save and family penalty applies on midnight (7.64742ms)
+✔ health story choices do not falsely cure illness or grant money (0.780164ms)
+✔ bounded history, deterministic time, invalid saves rejected (1528.724859ms)
+✔ treatment ends at exact game minute, not the following midnight (10.808406ms)
+✔ health impairment affects actual formal shift score and business demand (8.376948ms)
+✔ dependency adds actual household burden beyond ordinary housing and family rules (8.295344ms)
+✔ all eleven housing properties map to distinct interactive buildings and validated entry points (1.845487ms)
+✔ buy home requires actual location, sufficient cash, valid mode, and no current residence (35.690072ms)
+✔ purchase conserves net worth, records asset outflow and grants perpetual access (2.762387ms)
+✔ sale returns 90 percent, removes asset, retains debt and furniture (2.581065ms)
+✔ rented house renews once at expiry and does not count as owned asset (2260.915238ms)
+✔ insufficient rent cash results in eviction without consuming account balance or furniture (464.983098ms)
+✔ cancel rent does not refund and new rental is allowed (1.337803ms)
+✔ legacy room stays functional after upgrade without spending or altering save (1.766889ms)
+✔ owner monthly utilities are paid once; missed amount becomes debt and does not cause eviction (1086.023962ms)
+✔ payment of housing arrears updates cash and liabilities with no duplicate debit (1.485836ms)
+✔ furniture requires a home, store access and cash; no duplicate and comfort increases (1.238014ms)
+✔ home sleep, shower and relaxation require access and use existing simulation (2.384719ms)
+✔ cooking and self-study work in new home and fail remotely (1.386907ms)
+✔ interior routes reach every station without crossing furniture; invalid tile rejected (1.109409ms)
+✔ save roundtrip and invalid residence states are rejected (5.559898ms)
+✔ master data rejects mismatched property building and duplicate location (63.206584ms)
+✔ weekday uses game UTC date including midnight, month, year and leap day (20.651731ms)
+✔ tomorrow work planning honors start date, weekdays and weekends, no mutation (12.476838ms)
+✔ unemployed planning does not claim scheduled work (0.726253ms)
+✔ inventory categories cover canonical food, ingredients, consumables and durable goods (0.351078ms)
+✔ needs status reverses stress semantics (0.145249ms)
+✔ notification log bounds history, deduplicates immediate repeats, marks read (0.230938ms)
+✔ page zoom guard cancels native pinch and modifier zoom without blocking single touch or normal wheel (0.329767ms)
+✔ viewport guard and camera pointer input are independently retained (1.725216ms)
+✔ supported actions have bounded presentation durations and canonical game minutes (1.024732ms)
+✔ no commit before progress ends, no effect on speed change or skip alone (0.229245ms)
+✔ cancel and context rejection prevent all commits, including later skip (0.155874ms)
+✔ time and speed are bounded, progress remains monotonic and skip is terminal only on finish (0.148313ms)
+✔ reentrant completion and failed business action cannot retry or double charge (0.393623ms)
+✔ sleep commit matches original rules exactly and cancellation preserves save (26.332811ms)
+✔ meal and work use the original business state transitions (8.581215ms)
+✔ buy and inventory use commit exactly one unit and preserve transaction state (7.924696ms)
+✔ bed, sofa and table poses are anchored to correct furniture and do not mutate layout (1.088498ms)
+✔ eight new animation clips produce finite cyclic distinct geometry (18.497217ms)
+✔ hand props and activity geometry use finite triangle meshes, prop follows bone (14.691611ms)
+✔ activity camera focuses on the actor at both mobile and desktop sizes; walk follows bounded continuous loop (1.903705ms)
+✔ cooking consumes the exact canonical ingredients once, no change on cancellation (2.364258ms)
+✔ already-aligned vehicle crosses junctions without centreline hooks in both directions (3.110071ms)
+✔ legal motorway ramps remain connected and both unauthorized side entry and restricted ramp entry are blocked (12.167332ms)
+✔ ramp corner rounding never leaves valid corridor or changes endpoint (11.100215ms)
+✔ separate asphalt elevations at ramp and motorway seam, no coplanar asphalt (9.178535ms)
+✔ following brakes for leader but not car on opposite lane, lane change refuses occupied adjacent lane (0.628005ms)
+✔ automatic player limit and dynamic ETA respond to local traffic, not manual input (11.154967ms)
+✔ persistent live agents circulate on closed legal paths, fixed-step interpolation and pause do not respawn (1745.198417ms)
+✔ occlusion uses camera-facing footprint and vehicle/actor geometry is distinct (78.132457ms)
+✔ silhouette mask follows perimeter without internal edges and supports holes (0.605451ms)
+✔ all 45 public interior spaces use canonical actions, unique stations and connected rooms (72.553791ms)
+✔ all 11 property layouts match capacity, with or without furniture upgrades (69.357295ms)
+✔ manual motion cannot cross furniture, outside bounds or partition wall (2.120892ms)
+✔ multi-room route traverses real doorways, retargets from continuous manual position (2.515416ms)
+✔ decoration transaction is per-property, no cash or comfort change, valid saved rotation and colors (10.014162ms)
+✔ decoration rejects overlaps, cross-room furniture and blocked entry with no mutation (1.333627ms)
+✔ rental access and correct property required to save design, legacy save schema remains valid (1.512336ms)
+✔ local camera projection/picking roundtrips expanded space and camera-relative directions (1.161118ms)
+✔ rotated furniture geometry and activity pose are finite, preserve canonical home business action (6.469226ms)
+✔ public access rejects closed hours, wrong location and park, valid extended location (0.372591ms)
+✔ new commercial mall sells the same canonical furniture and maintains finance rules (1.845658ms)
+✔ guide points use continuous actor position and grid cell centers; no route for manual motion (1.970125ms)
+✔ 14 public interiors use canonical destinations and real activity IDs (20.241633ms)
+✔ every interior station has a collision-free reachable route, distinct station and valid footprint (5.373697ms)
+✔ public access requires nearby entrance and opening hours (0.553734ms)
+✔ private interior requires active tenure, and rejects expired rental (0.326983ms)
+✔ home furniture respects owned upgrades and all stations reachable (0.632091ms)
+✔ clicking furniture maps to its station, clicking floor to cell, outside rejected (0.903319ms)
+✔ local route advances smoothly, cannot retarget during movement and does not mutate save (7.300366ms)
+✔ interior 3D projection roundtrips floor picking at desktop and mobile sizes (0.417789ms)
+✔ all interiors generate finite nontrivial 3D triangles (24.295279ms)
+✔ existing work and private task keep business rules and exterior position (14.175653ms)
+✔ home family models occupy distinct non-station cells and preserve geometry (14.81051ms)
+✔ all six offenses have real story choices (36.429505ms)
+✔ lawful crisis decision creates no legal risk (0.736579ms)
+✔ report occurs at exact minute and is not a conviction (1.483823ms)
+✔ automatic proceedings progress without attendance (7.06264ms)
+✔ all six penalties match canonical data and restitution (6.614704ms)
+✔ routine review closes without conviction or debt (1.084442ms)
+✔ court counsel requires proximity and funds, once only (1.444985ms)
+✔ cooperation requires actual police visit and cannot repeat (0.598501ms)
+✔ verdict adds liability once, not a cash charge, even after reload (2.448284ms)
+✔ partial payment reduces cash and liability equally; invalid requests atomic (3.440968ms)
+✔ minor case closes after full fine and restitution (1.253526ms)
+✔ custody remains pending even after all financial obligations (0.908557ms)
+✔ career, business and bank restrictions use verdict rather than allegation (0.884692ms)
+✔ migration of old case past due starts report, not retroactive fine (1.764986ms)
+✔ reject forged legal record and duplicate identifiers (6.636419ms)
+✔ old save migrates disabled planner and malformed new planner is rejected (20.336215ms)
+✔ daily, weekly, monthly and once use actual simulation calendar (1.062819ms)
+✔ task CRUD validates times, recurrence, limit and preserves identity (2.648696ms)
+✔ due tasks run in order, only once per occurrence, late entries are not replayed (3.779288ms)
+✔ conditional tasks skip if satisfied, work skips without contract and school without enrollment (0.495796ms)
+✔ purchase and consume only at valid shop, deduct exact quote once, persist expense and inventory (136.754452ms)
+✔ daily spending and cash reserve are separate, no mutations on rejected purchases (688.746855ms)
+✔ safety stop and predictive action rollback prevent a dangerous shift from mutating save (5.387078ms)
+✔ temporary work uses canonical limit and reward; study uses real XP (35.29637ms)
+✔ reload suspends in-flight occurrence without repeating paid tasks or resetting budget (1.244423ms)
+✔ template schedules and history are bounded, with no auto-enable (1.861652ms)
+✔ owned housing task uses actual home access and duration, homeless fallback never buys housing (4.93654ms)
+✔ formal work uses real contract, earliest 08:00 and accrues monthly pay once (10.775707ms)
+✔ class attendance honors enrolled course, duration and one attendance per day (2.087982ms)
+✔ clock advances even without movement at all five speeds, carries fractions (21.215339ms)
+✔ calendar handles leap day, month and birthday rollover in UTC (978.366602ms)
+✔ day/night tint continuous, phase and brightness correct (0.665782ms)
+✔ all 22 locations have opening hours; closed or insufficient time blocks action (1.32238ms)
+✔ needs decay when idle; consequences accumulate and remain bounded (12.491479ms)
+✔ sleep fast-forwards with recovery and hunger decay, shower restores hygiene (1.752558ms)
+✔ rent auto-renews exactly at monthly expiry, never duplicates and stops when cash insufficient (14.130596ms)
+✔ rent auto-renew off preserves prepaid monthly expiry (4.379942ms)
+✔ bike maintenance accrues once, debt is paid from income without negative balance (6.318149ms)
+✔ emergency aid once daily; free recovery stays available (11.875498ms)
+✔ old save with bike receives future maintenance schedule, invalid new fields rejected (3.679487ms)
+✔ clock and action simulation are deterministic across step sizes (152.461149ms)
+✔ validator rejects missing or duplicate schedule and unknown rule (116.580073ms)
+✔ population reaches 497 residents initially with unique IDs and continuous routes on weekdays and weekends (2575.152229ms)
+✔ reserved parking is exclusive and shared by the commute and the parked representation (980.054612ms)
+✔ school pickup pairs meet at the same time and travel home together (1.258754ms)
+✔ resident purchase is recorded once after a completed visit and reproducible across reloads (6.530268ms)
+✔ resident cars pause at existing junction signals (0.796709ms)
+✔ closure holds incoming residents outside the boundary and restarts at the same position (0.428114ms)
+✔ resolved dispatch removes the restriction and the fire truck returns via a valid route after reload (11.574168ms)
+✔ legacy household defaults do not create money or mutate save (56.235042ms)
+✔ invalid budget settings rejected atomically (8.556657ms)
+✔ shared household payment reconciles NPC cash, personal expense and daily ledger (2.64491ms)
+✔ daily settlement idempotent (5.467874ms)
+✔ spouse contribution protects their reserve and records unpaid remainder once (2.017306ms)
+✔ separated partner never pays or loses their separate cash (0.774606ms)
+✔ optional spouse childcare improves care with energy cost (4.538982ms)
+✔ child stages and schooling use care, weekdays and family expenses (1.426287ms)
+✔ adult child has independent earned and spent totals without altering player wallet (0.595416ms)
+✔ adult child independent marriage and descendants summarized (5.947311ms)
+✔ spouse career is stored in same NPC account and evolves from student (0.640864ms)
+✔ resident retirement uses actual experience and no invented entitlement (0.456246ms)
+✔ integer inheritance shares reconcile exactly including odd đồng (0.515987ms)
+✔ next generation receives only own share plus separate child savings (7.184692ms)
+✔ corrupt household history and private cash rejected by save validator (10.645511ms)
+✔ real clock initializes spouse career, settles separate wallets and preserves valid save (1405.903847ms)
+✔ bankruptcy leaves spouse private cash untouched (4.218619ms)
+✔ food storage persists per property, inventory conserved, expired food cannot be withdrawn (37.880949ms)
+✔ cleaning and laundry use time, cooldown and save validation; household follows time slots (3.232756ms)
+✔ 10 percent remains drivable, 9 percent stops, performance proportional to condition (1.033616ms)
+✔ map transform and building selection accurate after zoom, convenience filter excludes supermarket (1.809614ms)
+✔ swept vehicle guard stops a car before hitting a pedestrian (224.839086ms)
+✔ reserved bus holds for player on its lane, and resumes when clear (2.928427ms)
+✔ no traffic cameras and no camera-based speed fine without police (15.941471ms)
+✔ fractional clock produces sub-minute NPC displacement with no stationary minute plateaus (1076.239878ms)
+✔ pause freezes positions and animation; resume restarts walking rate (11.976404ms)
+✔ fast forward and new game reset rather than walking through intermediate buildings (8.903089ms)
+✔ all residents stay walkable and presentation offset remains near canonical anchor (1486.201176ms)
+✔ daily activities and paired conversations occur without mutating gameplay or save (9028.407167ms)
+✔ snapshot is deterministic and does not mutate cached canonical NPCs (4.14572ms)
+✔ public room residents follow venue schedule, opening hours and capped roster (5406.014933ms)
+✔ NPC room cells do not block entry, furniture or player interaction stations (3.014656ms)
+✔ five new NPC animation loops are finite, cyclic and distinct from original six (9.538946ms)
+✔ 1x through 16x use bounded fractional frame samples, stable IDs and valid walk rate (532.42625ms)
+✔ nearby same-direction pedestrian commuters have symmetric companion markers without rerouting (3422.548054ms)
+✔ routes check swept hull and preserve beaches, island and shallow-water exclusion at multiple tides (198.69185ms)
+✔ cargo unloads and exports through distinct cargo, crane, yard, truck and warehouse states (445.895069ms)
+✔ ferry round trip charges once and restores during boarding, voyage and disembarkation (50.767603ms)
+✔ existing regional resident walks, queues, visits island and returns using same identity (159.12274ms)
+✔ owned boat fuel, boarding and assistance survive save roundtrip (15.085173ms)
+✔ fish must be landed before an inventory purchase; duplicate yard slots invalidate save (26.145177ms)
+✔ 60 canonical catalogs, compiled bundle matches JSON exactly (23.319906ms)
+✔ catalogs and entries are read-only, indexed references work (0.47149ms)
+✔ reject duplicate ID and malformed ID (26.176465ms)
+✔ reject dangling and wrong-type foreign references (18.312038ms)
+✔ reject missing fields, unexpected fields, wrong type and unsafe numbers (34.586992ms)
+✔ reject bad enum, probability, and reversed range (38.630127ms)
+✔ reject orphan events and delayed consequence without target (20.745821ms)
+✔ reject career and legal cycles (15.929864ms)
+✔ reject map collision and mismatched economy values (58.022221ms)
+✖ active simulation uses canonical config, world and actions (18.956089ms)
+✔ V0.1.0 save schema and storage key remain compatible (6.091958ms)
+✔ 40 endings and negative/legal branches are present without activating them (0.167572ms)
+✔ rail is continuous, stations have valid entrances and piers avoid roads/buildings (15.344483ms)
+✔ fleet serves both directions, keeps IDs and returns to depot for maintenance (2879.344043ms)
+✔ ticket has a single ledger charge and passenger completes station walk, ride, exit and reload (2616.314873ms)
+✔ missing funds, duplicate refunds, service hold and old saves preserve state (2.676819ms)
+✔ explicit rail height separates elevated passengers from road actors and static piers remain real obstacles (202.078833ms)
+✔ fractional world clock advances rail between minutes and reload preserves the same place (7.60164ms)
+✔ existing resident makes a return journey with the same identity and bounded monetary budget (2382.112832ms)
+✔ Metro to ALX leaves owned bicycle at origin and allows the existing flight booking entry point (467.543569ms)
+✔ a resident starts each new day from the original station and keeps fare spending across days (2534.359901ms)
+✔ every intermediate passenger transition survives a save at one-second world-clock resolution (129.508642ms)
+✔ strict 60% boundary uses completed unique NPCs and actual seats (6.964361ms)
+✔ midnight, pause and reload preserve wait; old timetable cannot bypass gate (333.611529ms)
+✔ safety incident holds an eligible train and departure commits only once after clear (22.454364ms)
+✔ movement is independent of 24/30/45/60 FPS and game clock rate (109.270348ms)
+✖ two military locations have reachable doors and finite architecture, canonical sites unchanged (18.952724ms)
+✔ screening is location, health and time gated; enlist requires valid screening (30.72108ms)
+✔ duties credit ledger, consume time, are location gated, once per day; civilian work blocked (7.014857ms)
+✔ professional career can resign at HQ, history survives and blocks no civilian job (3.61508ms)
+✔ service finishes after 30 game days, no duplicate service, medical exit distinct (4.956309ms)
+✔ normal time tick completes service and journals result (1.841352ms)
+✔ old save extension optional, malformed active and duplicate completion rejected (6.344408ms)
+✔ military shuttle follows validated route and replaces a regular truck with no siren priority (421.329468ms)
+✔ mobile controls have actual icon markup and keep accessible labels (1.545546ms)
+✔ vehicle icon derives from real mount state and changes back on parking (35.846218ms)
+✔ ride feedback is emitted only for actual state change, separate from notice log (0.755087ms)
+✔ mobile HUD uses shared size, fixed bottom slots and no extra taskbar entries (0.666954ms)
+✔ camera focus and mount actions are guarded and gameplay handlers retained (0.478209ms)
+✔ normalization preserves game dimensions, transforms normals and rejects severe distortion (1.778426ms)
+✔ four wheel anchors must match existing simulation wheels (0.323447ms)
+✔ all three City QA shells can be repacked and validated without registration (138.801618ms)
+✔ embedded baked texture survives packing; external paths and invalid index are rejected (9.283346ms)
+✔ publish gate rejects unchecked art, tampered bytes and changed provenance (116.83982ms)
+✔ reject repeated LOD paths and incomplete roles without changing staged registry (77.05118ms)
+✔ both banks follow the same major meanders, and the channel is substantially longer than the map height (1.221508ms)
+✔ four city bridges and two ring bridges; road shoulders never enter water outside them (76.116974ms)
+✔ no duplicated or disconnected junction edges; both banks reachable (77.932265ms)
+✖ original IDs and same logical districts retained; moved doors migrate to new doors without altering assets (34.381153ms)
+✔ all 28 residential clusters survive relocation with unobstructed L alleys (5.277702ms)
+✔ flow coordinate is monotonic, invertible and drives independent wave ribbons and GPU material (2.439932ms)
+✔ 298+ direct legal local entrances do not return to road first (24.559431ms)
+✔ lane transition uses bounded miter, not graph centre at short intersection edges (0.608185ms)
+✔ rounded turn still has GPS maneuver rather than arrival (0.24613ms)
+✔ invalid sound sources have no gain; valid engine remains audible (0.382275ms)
+✔ umbrella pose raises one arm, other keeps walking animation (0.668917ms)
+✔ expanded food and recipes are canonical with valid ingredient IDs (0.308304ms)
+✔ map pin, pinch and compact SVG controls wired into runtime (1.32229ms)
+✔ walker finds an actual collision-free detour then reaches original waypoint (4.795848ms)
+✔ manual walking slides around dynamic obstacle without crossing it (0.944782ms)
+✔ waiting pedestrian outside lane does not slow traffic, crossing pedestrian does (0.860626ms)
+✔ same direction bypass accepts free adjacent lane, refuses opposite lane and occupied lane (2.284869ms)
+✔ scripted vehicle waits then uses same direction bypass without teleporting (5.845307ms)
+✔ visible walkers recover without changing schedule input and keep frame displacement bounded (153.388925ms)
+Total route length: 1235308 → 1134979.2
+✔ all 3540 destination routes use collision-free continuous segments and reach exact doors (12370.077747ms)
+✔ fractional positions preserved and blocked targets resolve (1.557604ms)
+✔ sweep cannot tunnel and diagonal slide follows collision boundary (0.636047ms)
+✔ advance route consumes budget across corners and stops exactly (18.237576ms)
+✔ invalid route cannot cross a solid building (0.492051ms)
+✔ joystick dead zone, proportional strength, clamp, diagonal and camera orientation (0.21886ms)
+✔ motion turns via shortest arc and mode updates on actual displacement (0.290157ms)
+✔ camera smoothing frame-rate independent and no overshoot (0.155334ms)
+✔ avatar mesh changes with heading and animation; path geometry includes destination (45.754029ms)
+✔ guide is read-only and all suggested destinations exist (36.842608ms)
+✔ guide uses current economic and difficulty quotes (3.951707ms)
+✔ guide detects work, current home, study and any owned vehicle without awarding progression (0.737911ms)
+✔ continue uses state and raw token from the same primary read (10.397368ms)
+✔ fallback selection preserves corrupt primary token and prefers backup over checkpoint (8.068964ms)
+✔ confirmation rejects changed and inaccessible storage (0.643208ms)
+✔ official branding and lockfile versions agree, save schema unchanged (1.12899ms)
+✔ masterplan keeps formal straight roads and long peripheral corridors, removes redundant segments (1.401028ms)
+✖ all canonical IDs and logical districts survive replatting, including 60 interactive destinations (4.012879ms)
+✔ real terraces of 3,4,6,8 houses share narrow gaps and face interior access (9.914522ms)
+✔ L-shaped alleys are walkable, connected to road shoulders and do not cross houses (3.300187ms)
+✔ no graph road edges continue horizontally through deleted roads; all nodes connected (22.549105ms)
+✔ removed road surface does not appear across unbridged water (578.295647ms)
+✔ valid layout 4 save in a new building is relocated without losing assets (38.496487ms)
+✔ eco cap and resolution budget do not alter save (20.431488ms)
+✔ internal pixel budget limits DPR without changing screen dimensions (0.401454ms)
+✔ 36 macro chunks partition all 144 canonical regions, no duplicate geometry (619.229912ms)
+✔ streaming trim never disposes a currently visible batch (0.622106ms)
+✔ shadow scheduler refreshes by interval and camera/chunk changes, clears on night (0.404068ms)
+✔ sustained slow frame times below 1 Hz boundary lower adaptive resolution (0.341444ms)
+✔ untextured dynamic conversion matches full conversion without UV allocations (7.94017ms)
+✔ traffic snapshot remains independent and deterministic at fractional times (1.293146ms)
+✔ dynamic renderer skips NPC source when separate actors are enabled (6452.026361ms)
+✔ dynamic geometry can reuse capacity without changing positions, normals, colors or winding (18.421693ms)
+✔ new game starts with 500k cash, no account and no artificial income (38.292679ms)
+✔ transfer conserves money and excludes both directions from income and expenses (2.798352ms)
+✔ invalid transfers are atomic (11.941862ms)
+✔ reserved goals cannot be withdrawn or double allocated, release and delete restore available balance (2.118107ms)
+✔ goal constraints reject blank name, overfunding and excess release (0.666393ms)
+✔ real shopping and temp work classified with transaction descriptions (12.847506ms)
+✔ cash expenses cannot use reserved or unreserved account automatically (2.129986ms)
+✔ monthly budget thresholds, reset usage at new month and zero removes budget (0.784731ms)
+✔ annual and monthly periods aggregate independently across year boundary (2.063986ms)
+✔ archived detail stays in reports after 2000 rows and after one simulated year (776.475608ms)
+✔ legacy migration preserves cash, inventory and aggregated history without double count (2.235915ms)
+✔ legacy without history does not fabricate opening transactions (0.785282ms)
+✔ assets include only durable owned items, bike and unpaid wages, not room or double counted reserve (0.359991ms)
+✔ automatic renewal and maintenance settlement enter ledger once with proper dates (6.095554ms)
+✔ monthly payroll recognizes wage and bonus separately, receivable is not income until paid (1316.778628ms)
+✔ save roundtrip keeps wallet, budget, goals and monthly archive, rejects malformed records (5.973159ms)
+✔ linear HDR map has bounded high dynamic range, deterministic texels and alpha (48.115723ms)
+✔ wet paint lowers roughness, matte stays matte, mobile clearcoat budget and iridescence preserved (0.588426ms)
+✔ bounded lamp appearance keeps light output proportional to damage input and expands wet footprint (0.316477ms)
+✔ studio shading responds to normal, material finish and lighting mode (0.711201ms)
+✔ all nine bundled showroom GLBs are actually parsed with indexed vertex normals, not classified as imported (1541.289891ms)
+✔ showroom draws three lighting modes with same geometry and depth-buffered smooth shading (624.145095ms)
+✔ showroom load rejects failed HTTP rather than reporting a loaded GLB (1.159425ms)
+✔ two named patrol routes start at police station and return via valid city paths (44.588574ms)
+✔ real patrol actors persist and rotate shifts without changing identity, routine patrol not priority (468.071364ms)
+✔ old schema 1 saves without security remain compatible and malformed reports rejected (29.054166ms)
+✔ police dispatch persists, travels from station, blocks duplicates and acknowledges only on arrival (7.447808ms)
+✔ station reports are local, cancellation preserves history and no penalty is created (2.231919ms)
+✔ patrol geometry has finite coordinates and police-only equipment, flashing priority differs (40.374984ms)
+✔ siren media only for audible priority police vehicles and respects mute (0.648706ms)
+✔ live arrival requires actual service actor near scene even after scheduled ETA (1.633008ms)
+✔ 65 named residents include all 25 unchanged canonical profiles and all 18 districts (30.723548ms)
+✔ old save gains population at current day without retrospective cash or contact changes (5.584235ms)
+✔ daily simulation advances offscreen, settles exactly once and preserves player balance (593.100478ms)
+✔ utility decisions respond to low cash, fatigue, hunger and social isolation (0.688727ms)
+✔ daily choices alter actual routes and day off excludes work (5.978978ms)
+✔ 30 days of all residents produce valid continuous schedules, money identity and deterministic reload (1822.043138ms)
+✔ relationship graph stays symmetric and rejects corrupted saves (1.998498ms)
+✔ 432 scheduled background residents cover all districts and stay walkable at sampled times, no social identity (6052.357468ms)
+✔ viewport budget caps background actors, preserves IDs and freezes animation when paused (5.906359ms)
+✔ presentation LOD does not mutate canonical simulation and frees offscreen actor state (465.987168ms)
+✔ four sedan art profiles have independent panel shapes, glazing transitions, and lamp signatures (1.392676ms)
+✔ twelve sedan GLBs pass geometry checks, hashes, budgets and strictly decreasing LOD (73.286414ms)
+✔ showroom sees unique painted and glazed body geometry in all four sedans (2417.582978ms)
+✔ four blank artist jobs align with gameplay dimensions and wheels, and cannot claim rights (1.035418ms)
+✔ SUV profiles distinguish hood, roof, front and rear lamps, bumper and glass lines (1.379997ms)
+✔ 12 updated SUV GLBs validate buffers and asset hashes, with strictly decreasing LOD (102.963057ms)
+✔ four actual showroom geometries differ from each other at identical colour and camera (2375.815844ms)
+✔ SUV artist templates match current physics frame and deny unverified rights (1.404975ms)
+✔ approved original logo is retained byte for byte and shared across title, splash, HUD (6.090275ms)
+✔ PWA keeps identity and PNG dimensions for normal and maskable icons (1.510864ms)
+✔ camera controls preserve eight ordered IDs, recenter outside panel and map on both layouts (0.920214ms)
+✔ focus remains presentation-only; interior focus does not replace or cancel journey (0.340051ms)
+✔ cinematic title camera and visual minute are bounded, static mode fixed (8.227952ms)
+✔ title animation disabled for low, eco, fallback and reduced-motion (0.164798ms)
+✔ loading progresses from actual initialization phases, completes and unlocks menu (0.349576ms)
+✔ failed loading displays error and retry, a retry does not delete data (0.287773ms)
+✔ camera icons are static accessible SVGs and unknown icons do not inject markup (0.268134ms)
+✔ title save management reuses guarded import and recovery without a new storage key (0.298179ms)
+✔ existing 27 GLBs pass new shell contract without being classified as professional assets (65.518574ms)
+✔ reject missing rights and restricted declared licenses (0.880335ms)
+✔ reject invalid GLB, external buffers, compressed, unbaked, wrong role or over-budget geometry (5.28953ms)
+✔ content-addressed resolver chooses only matching model and LOD (0.288244ms)
+✔ showroom reads imported triangles instead of generating original coachwork (179.087071ms)
+✔ CLI stages three LODs, validates hashes, preserves registry on rejected replacement (630.834302ms)
+✔ 14 unique curbside stations and 28 safe directional platforms, away from buildings and motorway (2.998873ms)
+✔ shelters emit finite geometry in owner chunks and both LODs (28.872533ms)
+✔ all 30 fixed route legs depart and approach in the correct curb lane (211.143525ms)
+✔ only registered named passengers occupy seats, capacity conservation and overflow (0.839383ms)
+✔ multi-line itinerary has physical and temporal continuity, actual seat availability and no more than three boardings (122.439188ms)
+✔ reserved bus exists at departure and final alighting; no unreserved buses (1.072894ms)
+✔ named NPC takes the same bus as manifest; no duplicate synthetic geometry (174.530583ms)
+✔ zebras follow actual intersections and roundabout approaches with walkable shoulders, no expressway or duplicate footprints (55.524824ms)
+✔ route map filter, capacity details and board/alight HUD are wired into app (2.923429ms)
+✔ existing M1 and M2 citizens walk from home, board actual trains, alight and return without double occupancy (9703.070694ms)
+✔ read-through network preserves train IDs and preview has valid paths and separately priced legs (13.026134ms)
+✔ save rejects invalid added citizen stage, negative fare spending and cross-owned journeys (6.374603ms)
+✔ player cannot enter M1 and M2 simultaneously even at their shared entrance (0.958983ms)
+✔ actual V4.6.0 moving save loads both old speed profiles without resetting position, identity or wallet (24.889518ms)
+✔ both room acquisition paths use one 30-day quote, no daily payment, preserve old paid expiry (660.71344ms)
+✔ maintenance uses 90-day renewal for bike and motor vehicles without changing previously scheduled due date (15.542762ms)
+✔ relative sweep prevents high-speed crossing even when both final positions are free (0.824421ms)
+✔ bus footprint includes its long front and rear and safe gap is not just a center threshold (0.447954ms)
+✔ live AI maintains positive chassis clearance in a deterministic 60-second sample (1459.189462ms)
+✔ reserved bus waits for a stationary vehicle then continues on the same delayed trip (101.733095ms)
+✔ the distance-driven gait consumes only movement and scales stride for a child (1.203822ms)
+✔ stance offsets compensate root travel and keep the planted foot height within tolerance (0.726944ms)
+✔ two-wheeler, car and bus transitions use their own pose and preserve the authoritative position (1.433838ms)
+✔ no boarding transition is replayed on restore, fast-forward or invalid side access (20.916383ms)
+✔ new face profiles, body proportions and ages are distinct with indexed GLB geometry (182.173756ms)
+✔ renderer preview draws both whole-body and portrait Canvas views with valid paths (80.229554ms)
+✔ parked two-wheeler retains its position and the player steps onto the clear side (3.132795ms)
+✔ 27 local GLBs have correct headers, digests, role materials, valid buffers, normalized normals and UVs (208.212834ms)
+✔ refined near coachwork is not a format-only export: more curved samples and unique shapes (21.822493ms)
+✔ LOD budget limits active models and avoids pristine assets for significant damage (0.324389ms)
+✔ GLB shell replacement retains dynamic wheels, brake indicators, registration digits and safe fallback (87.703947ms)
+✔ city presentation uses GLB on loaded shell and keeps native fallback without modifying game state (6367.835416ms)
+✔ software showroom draws actual refined geometry and changes when rotated without a second WebGL context (496.081374ms)
+✔ migration preserves V0.19 judgment and assets (31.251061ms)
+✔ only criminal custodial judgment triggers admission (8.496667ms)
+✔ custody blocks ordinary activities and new jobs/loans/business (7.737691ms)
+✔ rehabilitation consumes time, learns skill, daily limit (6.643999ms)
+✔ basic care and support have no cash reward (7.639647ms)
+✔ day advance continues business costs and resets activities (906.431552ms)
+✔ release exactly at sentence end, no repeat and debt retained (3.538946ms)
+✔ paid custodial verdict closes only after release (2.747325ms)
+✔ invalid custody dates are rejected (1.273636ms)
+✔ bankruptcy requires negative net and bank access (4.966163ms)
+✔ cash repayment keeps net, reserve and residual debt (2.028092ms)
+✔ savings, reserves and investments liquidated once (2.333211ms)
+✔ business liquidation preserves inventory loss and remaining debt (2.143626ms)
+✔ secured sale shortfall remains payable and counts exactly once (6.231578ms)
+✔ entire 12-month sentence advances real clock and releases with debt, no fast-forward bypass (5616.436808ms)
+✔ long sentence basic medical care and discipline still work (78.349794ms)
+✔ preview is non-mutating and exactly matches confirmed liquidation (4.384369ms)
+✔ rolling backup preserves previous valid save and unchanged writes do not rotate it (26.807435ms)
+✔ corrupt primary falls back to backup without overwriting valid copy (4.181804ms)
+✔ checkpoint survives repeated autosaves after replacement (7.486817ms)
+✔ checkpoint can recover if both primary and rolling backup are corrupted (2.860355ms)
+✔ stale writer cannot overwrite newer save (3.916064ms)
+✔ storage exception during backup retains primary (1.988913ms)
+✔ invalid or oversized save does not alter stored state (0.911432ms)
+✔ cache returns independent paths with bounded memory (984.543132ms)
+✔ rendering caps and background throttling do not change simulation data (0.294233ms)
+✔ FPS meter measures completed frames and resets (0.583589ms)
+✔ worker precaches all required resources and serves offline without network (14.543849ms)
+✔ worker waits for explicit activation and cleans only own old cache (2.768546ms)
+✔ worker install rejects incomplete network and preserves prior cache (1.565456ms)
+✔ worker cache miss repairs from verified asset only; unrelated URLs not intercepted (9.552657ms)
+✔ failed install removes only incomplete new cache (3.043991ms)
+✔ activation retains one previous verified-version shell and its fingerprinted assets only (2.652322ms)
+✔ meandering channel varies both shorelines and width with continuous authoritative samples (5.974902ms)
+✔ river polygon stops swept movement across all non-bridge sections, four bridge crossings remain safe (10.315976ms)
+✔ all building footprints avoid new water; interactive IDs preserved (9.727009ms)
+✔ five diagonal links and two bank roads are actual collision-free corridors (8.150416ms)
+✔ all axial streets are straight, long arcs and both continuous bank roads are purposeful (0.845643ms)
+✔ moving waves are deterministic at a fixed time, advance downstream and stay bounded within river (9.89381ms)
+✔ water mesh follows actual banks and diagonal geometry is generated at world coordinates (75.101315ms)
+✔ layout 6 save on newly flooded land relocates safely without deleting assets (35.968141ms)
+✔ Three river shader wired to renderer lifecycle with no remote textures (0.812612ms)
+✔ all at-grade diagonal crossings are graph junctions, not overlapping disconnected roads (30.920835ms)
+✔ mixed cart is read-only until payment, one 5-minute order and correct ledger categories (57.026653ms)
+✔ same confirmed quote cannot be charged twice, even if money and stock remain (2.51193ms)
+✔ quote change, reordered/modified lines or elapsed time requires reconfirmation (0.804641ms)
+✔ cash, total bag capacity and unavailable products reject the entire cart (9.273807ms)
+✔ reject remote, closed, mounted and ended purchase (1.021667ms)
+✔ stock per store decreases, never negative, resets next game day, single item shares stock (6.003855ms)
+✔ second category ledger failure rolls back first payment, stock and time (1.472235ms)
+✔ current economic prices, not base prices or client-supplied prices (2.101643ms)
+✔ old saves without shopping migrate and receipts/stock survive round trip (5.332165ms)
+✔ malformed shopping stock, receipt total and unknown products rejected (4.158389ms)
+✔ bounded 60 receipts with monotonic IDs, no invented historical data (52.504286ms)
+✔ catalog search accepts unaccented Vietnamese, category and per-shop goods remain canonical (0.989569ms)
+✔ 3 bidirectional lines serve exactly 14 canonical stops, all 30 directed segments walkable (241.157157ms)
+✔ departure headways at least 60 minutes, staggered directions, terminal within operating hours (1.872939ms)
+✔ multi-leg trip across districts transfers and ends at requested door, fare charged once (81.695358ms)
+✔ player on bus shares exact scheduled vehicle position through travel and dwell (24.799773ms)
+✔ taxi supports walkable street pickup, delay, exact fare, peak slowdown and no night bus (45.334787ms)
+✔ sidewalk preference is collision-safe on old and new map, no excess detour (56.759562ms)
+✔ resident ownership deterministic and independent of cash, daily choice changes with affordability (818.392948ms)
+✔ daily resident vehicle trips preserve route continuity and charge exact isolated expense (123.415916ms)
+✔ parking includes resident occupied spots, is deterministic, bounded and preserves player state (4949.854152ms)
+✔ vehicle and bus viewport budgets bounded at overview and Eco (28.61228ms)
+✔ automatic traffic respects red stop line, green releases, peak reduces speed, junction exit not trapped (1.121047ms)
+✔ turn instructions distinguish left right U-turn and arrival (1.636503ms)
+✔ navigation skips duplicate points and never counts negative remaining time (0.27943ms)
+✔ walking ETA uses simulation clock and remaining pickup journey (0.270186ms)
+✔ bus waiting and transfers retain total ETA and destination distance (0.171017ms)
+✔ real public journey snapshot remains read-only and has ETA while waiting (16.387477ms)
+✔ bounded camera prefs accept valid values and reject invalid inputs (0.214653ms)
+✔ vehicle camera follows direction and zooms out at speed, preserves manual rotation and stationary yaw (0.605221ms)
+✔ vehicle camera lifts over obstacle without changing save (6.103816ms)
+✔ history deduplicates recent destinations, is bounded and resets per life (0.404249ms)
+✔ pedestrian crossing preference preserves valid segments, target and cache immutability (39.730447ms)
+✔ GPS card and real integration hooks exist in main, renderers and settings (2.700604ms)
+✔ replan after manual detour preserves original destination and returns an independent path (7.753508ms)
+✔ 65 named residents: unique profiles, homes, work and schedules cover full day (566.198907ms)
+✔ all 195 commute paths are walkable, continuous and avoid buildings (557.135988ms)
+✔ scheduled NPC commute changes position and reload/next day is deterministic (0.408265ms)
+✔ remote interaction, unknown action and driving rejected (26.422515ms)
+✔ first greeting creates a contact, advances time, cannot greet twice same day (8.965503ms)
+✔ social personality bonus, help costs exactly 30k, records transaction and gratitude (3.416352ms)
+✔ conflict changes trust and reputation, memory drives apology (1.405685ms)
+✔ relationship thresholds and capped trust with daily actions (1395.165655ms)
+✔ friendship decays only after inactivity; next interaction persists effective trust (1418.89329ms)
+✔ help does not create contact or deduct if insufficient money (0.822148ms)
+✔ old saves gain social defaults without modifying money or assets; save round trip (8.17946ms)
+✔ reject invalid social save state and unknown contacts (2.30577ms)
+✔ master validator rejects mismatched home district or shift outside opening hours (159.429691ms)
+✔ colleagues derive from an actual contract and disappear on resignation (7.561099ms)
+✔ NPC memory retains the latest 24 interactions (564.976177ms)
+✔ 26 canonical events, 55 choices, 12 chapters and correct links (1.332365ms)
+✔ arrival offered once, no duplicated journal or rewards (21.986859ms)
+✔ first shift requires real completed work, not just arrival branch (5.737545ms)
+✔ insufficient cash and unrelated choices are rejected atomically (17.219244ms)
+✔ friend context, ethics, trust and delayed return (4.440573ms)
+✔ refusing help has no debt or delayed event (17.361388ms)
+✔ business honest branch records cost and ethics, no offense (3.109139ms)
+✔ wrongful branch creates legal risk at exact due time once, even after reload (9.420227ms)
+✔ due events do not wait for normal queue capacity (3.656293ms)
+✔ hardship recovery requires housing and cash and prior decision (2.552341ms)
+✔ overspending repeats only after 30 day cooldown and actual current-month deficit (2.420804ms)
+✔ job loss requires recent dismissal, not mere unemployment (1.659167ms)
+✔ recession and old age are derived from game time; release remains dormant (1.489081ms)
+✔ save migration preserves money, family and business; no replay of arrival or historical shifts (1.889393ms)
+✔ save before first shift can still receive first shift event (1.11006ms)
+✔ validate rejects unknown events, duplicate pending, invalid scheduled links and out of range ethics (5.444464ms)
+✔ story roundtrip preserves unresolved decisions and consequences (5.397142ms)
+✔ crisis has a free lawful alternative even after closing business (3.489441ms)
+✔ community trigger is reproducible, does not change on reload and has cooldown (2.596978ms)
+✔ family strain alters happiness without changing partner or assets (3.540388ms)
+✔ overdue bank event does not cancel the loan (2.457438ms)
+✔ graduation opens mentor followup after thirty days with ledger reward (656.320667ms)
+✔ fresh inventory and old save migration preserve existing assets and cash (19.874431ms)
+✔ buying from nearby open store consumes cash/time and stores quantity without eating (5.969824ms)
+✔ invalid shopping is atomic: distance, closing hours, no stock, quantity, cash, capacity (4.135373ms)
+✔ consumption uses exactly one item, restores needs, cannot repeat absent item (2.053601ms)
+✔ water restores hydration and completes drinking task; dehydration damages health (1.121659ms)
+✔ wipes and discarding preserve inventory invariants (1.932769ms)
+✔ cooking requires active room and ingredients; produces a stored meal, no duplicate payment (2.819053ms)
+✔ cooking refuses expiry during activity and invalid recipe (0.381785ms)
+✔ five work types and cross-location daily 8 hour cap (775.773534ms)
+✔ daily routine repeats and completed tasks reset across days (12.203746ms)
+✔ financial ledger includes wages, purchases, rent renewal and bike maintenance (9.467018ms)
+✔ ledger keeps a rolling 30-day window (18.808256ms)
+✔ poverty recovery after eviction: free water, hygiene, emergency food, sleep, clinic and return to work (2.676037ms)
+✔ save rejects malformed inventory, finance, routine and new fields; round trip preserves valid data (12.528105ms)
+✔ validator rejects invalid shop and recipes (63.467415ms)
+Three.js fallback: missing module
+✔ every V1.2.0 city triangle remains present after extracting street trees into instancing (2298.939406ms)
+✔ mesh migration preserves positions and index coverage with material groups (1313.555453ms)
+✔ colour conversion and optional contact shading do not alter geometry (1.916404ms)
+✔ instanced trees preserve world translation and prototype vertex geometry (2.8904ms)
+✔ orthographic bridge preserves legacy camera formula analytically (0.892092ms)
+✔ material texture generation is deterministic, bounded and distinct (16.675726ms)
+✔ automatic mode tries Three first, fallback keeps original canvas; explicit native bypasses imports (1.438405ms)
+✔ vendor graph resolves core and addon relative paths without path traversal (0.640293ms)
+✔ release locks real Three revision and serves a local import map (1.120366ms)
+✔ old saves migrate without traffic charges, invalid data rejected (20.061361ms)
+✔ license exam checks answers, fees and points; fines cannot be charged twice (4.964851ms)
+✔ manual sustained speeding and wrong side are detected without penalizing automatic movement (4.175514ms)
+✔ coverage is captured at the accident, no retroactive or duplicate payout (2.512871ms)
+✔ ambulance runs to incident, no instant receipt, hospital treatment and save compatibility (35.209449ms)
+✔ tow truck reaches parked vehicle before transferring to garage (43.886667ms)
+✔ all bus legs avoid sharp reversals and share bounded approach motion with schedule (267.41547ms)
+✔ red light crossing uses actual stop line and direction, green is allowed; parking at ring is illegal (3.114077ms)
+✔ old bicycle save migrates position and retains balance (24.14634ms)
+✔ buy all catalogue types with unique ownership, actual sale ledger (43.224922ms)
+✔ buy rejects distant and closed dealer or insufficient funds (0.514805ms)
+✔ vehicle stays at parked position when walking away, cannot mount remotely (2.109014ms)
+✔ mounted vehicle follows character and consumes fuel only for distance (11.155849ms)
+✔ fuel limits movement and rescue is paid once per low energy state (1.114197ms)
+✔ petrol and electric service verify position, energy and charge cost (1.644595ms)
+✔ maintenance accumulates once if broke, settles without negative cash (0.934076ms)
+✔ asset valuation and sale update net worth and income, keep debt (1.531545ms)
+✔ bicycle sale transfers unpaid maintenance debt (1.722342ms)
+✔ bus limited to stops, taxi works between places, paid fare only once per call (220.266319ms)
+✔ road route connects each place and every segment clears solid buildings (597.548178ms)
+✔ invalid transport saves reject out of bounds fuel, duplicate ownership, active mismatch (4.756017ms)
+✔ M2 uses the shared engine and preserves M1 state during an end to end paid trip (2645.216087ms)
+✔ space lookup requires Y and rail endpoints are continuous (0.595987ms)
+✖ urban geometry is deterministic, retains canonical IDs and all 60 doors (2.25265ms)
+✔ all active straight roads and shoulders avoid solid buildings and river outside roundabout islands (84.197065ms)
+✔ new road graph is connected and every edge is collision free (20.914796ms)
+✔ each ring has a solid island, one-way circular graph and clear approaches (31.104752ms)
+✔ all 60 interaction doors reachable via road network from spawn (356.976439ms)
+✔ road graph returned path is isolated from cache mutation (0.526843ms)
+✔ pedestrian alleys, landscaped yards and added annexes retain actual collision rules (0.609237ms)
+✔ old save on island or infill moves only affected positions and keeps finances (21.341328ms)
+✔ active vehicle migration keeps actor and vehicle at same position; rejects corrupt coordinates (3.25616ms)
+✔ legacy unblocked save retains every field apart from layout marker (2.726052ms)
+✔ existing bus services use collision-safe roads after planning change (200.402109ms)
+✔ roundabout traffic does not enter island, phase or speed discontinuities remain bounded (114.663175ms)
+✔ shared static meshes preserve LOD budgets and contain circle island surface (1699.51768ms)
+✔ all 27 model assets match authored mesh source, no generic sculpt path (30.428804ms)
+✔ all front and rear lamp silhouettes are unique even after normalization (0.313722ms)
+✔ vehicle body meshes and lights remain in bounded footprint and LOD budget (65.371192ms)
+✔ night/braking and paint material selection affect authored model lights (19.493127ms)
+✔ profiles have different power, mass, braking, turning and rain grip (0.934256ms)
+✔ wet braking increases stopping distance, EV recovers bounded energy (19.651755ms)
+✔ reverse gear requires stop, supports signed wheel phase and rejects two wheels (1.37507ms)
+✔ ring closes and eight access ramps connect to the shared graph (35.97455ms)
+✔ each of eight motorway vehicles persists across city, ring, exit and loop seam (121.645483ms)
+✔ bus legs stay valid and reach the existing directional platforms (173.020882ms)
+✔ straight automatic lane offsets are on the right for both directions (6.317737ms)
+✔ pedestrian route does not enter ring; layout 8 save retains finances (2746.893095ms)
+✔ paint finishes distinct, bounded and legacy defaults retained (1.294238ms)
+✔ all vehicle classes have finite aligned semantic tags and grouped mesh (211.165377ms)
+✔ three car LODs are progressively smaller and distinct body profiles (71.378082ms)
+✔ explicit paint does not recolour glass, rubber, chrome or lamps (36.700333ms)
+✔ mobile lod clamps distant and high pressure vehicles (0.415876ms)
+✔ reflection pixels deterministic, bounded and small (9.984347ms)
+✔ cosmetic fields persist through JSON and old save remains valid (27.718735ms)
+✔ renderer partitions actual vehicle geometry without modifying save (6349.122444ms)
+✔ pressure responds to sustained frame cost and recovers more slowly, not a temperature reading (1.268028ms)
+✔ adaptive budgets bound assets, pending loads, reflection and dynamic light counts (0.370938ms)
+✔ LOD hysteresis stabilizes zoom and distance, hard pressure caps override history (0.395796ms)
+✔ LRU eviction protects live clones, releases only cold templates (1.031663ms)
+✔ direct upload arrays match legacy grouped geometry and colors, including road-facing normal correction (111.187754ms)
+✔ showroom skips identical redraws but updates on lighting and resize (731.276245ms)
+✔ render-only culling preserves collision actors and game data (5463.03092ms)
+✔ nine new canonical models with 6 petrol and 3 EV plus all legacy IDs (1.17635ms)
+✔ distinct meshes, three LODs, finite triangles and valid material groups (55.840601ms)
+✔ buy all nine, safe dealer parking, save/reload and distinct plates (34.133883ms)
+✔ new vehicle damage and service data valid with schema 1 (9.085584ms)
+✔ named residents use deterministic ownership and commute data supports all models (1.008037ms)
+✔ 360 degree preview uses actual projected mesh, changes with angle, no animation loop (2344.837585ms)
+✔ all nine models represented in peak-hour traffic without increasing fleet (249.215655ms)
+✔ spring closed form is stable and converges without overshoot for constant target (1.74066ms)
+✔ camera prediction bounded, no extrapolation across suspension (0.919494ms)
+✔ LOD hysteresis preserves previous level in overlap (0.133ms)
+✔ cooperative preload limits work, reports remaining entries (0.27905ms)
+✔ motion interpolation shares step alpha and wraps yaw, does not mutate source (0.303908ms)
+✔ diagnostics report worst one percent and long frames from measured intervals (0.274112ms)
+✔ notification policy excludes routine travel, purchases, meals and routine work (1.84116ms)
+✔ milestones and dangerous events are recognized (0.209465ms)
+✔ important history survives routine internal receipts and validates old/new saves (23.048648ms)
+✔ legacy history is filtered and first record preserves old milestones (0.700214ms)
+✔ active warning only alerts once and rearms after recovery (0.2593ms)
+✔ new 128 pixel texture is deterministic and remains opaque (7.512677ms)
+✔ five weather states and invalid override fallback, deterministic climate after reload (2.812012ms)
+✔ fractional weather blends at period boundaries, bounded values across 82 years (33.083962ms)
+✔ wet season has greater rain frequency than dry season in deterministic first year (10.402647ms)
+✔ rain leaves wet asphalt that gradually dries without touching save (32.571952ms)
+✔ overcast reduces direct sun, golden hour warmth and midnight darkness (0.975979ms)
+✔ weather settings migrate without modifying character schema (1.307207ms)
+✔ particle, light, puddle budgets are bounded and increase with preset (0.732022ms)
+✔ rain particles move continuously, remain within bounded viewport and respond to wind (3.117833ms)
+✔ street light positions follow actual LOD grid, nearest selection bounded (122.372504ms)
+✔ wet puddles are real bounded world geometry and dry surfaces generate none (14.402908ms)
+✔ overlay batches rain in one stroke, pauses motion, clears after interior and disables particles (1.353627ms)
+✔ world atlas preserves An Lạc and covers 9× the area with bounded independent chunks (1.492266ms)
+✔ external terrain joins generated chunks and blocks water while bridges carry traffic (25.099236ms)
+✔ all four gates are physically traversable and normal navigation returns from a far regional site (54.936661ms)
+✔ legacy in-city and new regional saves validate, with real regional fuel transactions (23.947542ms)
+✔ regional identity, journey progress and daily income survive sampling far from loaded chunks (9.985448ms)
+✔ pedestrians can cross above the motorway and do not collide with cars below (2.065438ms)
+✔ regional assistance can dispatch and keep a return trip in the save (5.607509ms)
+✔ pinch scale, translation and rotation keep the same world point under the midpoint (1.61444ms)
+✔ atlas uses distinct entrance and exit thresholds (0.224408ms)
+✔ stream assembles a cold viewport over several frames, then maintains a hard cache cap after a jump (1.215299ms)
+✔ a ready low-detail chunk can remain visible until high detail is built (0.942048ms)
+ℹ tests 985
+ℹ suites 0
+ℹ pass 965
+ℹ fail 20
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128297.947619
+
+✖ failing tests:
+
+test at tests/advanced-atmosphere.test.mjs:1:1
+✖ tests/advanced-atmosphere.test.mjs (6828.185505ms)
+  'test failed'
+
+test at tests/advanced-characters.test.mjs:1:1
+✖ tests/advanced-characters.test.mjs (5351.648127ms)
+  'test failed'
+
+test at tests/advanced-transport.test.mjs:1:1
+✖ tests/advanced-transport.test.mjs (6217.543451ms)
+  'test failed'
+
+test at tests/automotive-interior-3188.test.mjs:1:1
+✖ tests/automotive-interior-3188.test.mjs (6130.946839ms)
+  'test failed'
+
+test at tests/banking.test.mjs:18:1
+✖ financed vehicle is owned physically and resale remains blocked (771.496649ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(sellVehicle(s,'VEH_MOTO'))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/banking.test.mjs:18:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/camera-control.test.mjs:1:1
+✖ tests/camera-control.test.mjs (6056.34197ms)
+  'test failed'
+
+test at tests/city-architecture.test.mjs:1:1
+✖ tests/city-architecture.test.mjs (5773.605271ms)
+  'test failed'
+
+test at tests/city-graphics-3.test.mjs:1:1
+✖ tests/city-graphics-3.test.mjs (6704.199265ms)
+  'test failed'
+
+test at tests/city.test.mjs:1:1
+✖ tests/city.test.mjs (5561.953493ms)
+  'test failed'
+
+test at tests/coastal-420.test.mjs:1:1
+✖ tests/coastal-420.test.mjs (6009.547339ms)
+  'test failed'
+
+test at tests/core.test.mjs:2:1
+✖ every location is reachable from spawn, every step walkable (16.445319ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      x: 228,
+  +   z: 193
+  -   z: 192.8
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/core.test.mjs:2:216)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { x: 228, z: 193 },
+    expected: { x: 228, z: 192.8 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/economy.test.mjs:12:1
+✖ vehicle purchase, valuation and sale agree at current market price (11.773099ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(sellVehicle(s,r.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/economy.test.mjs:12:267)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/education-school-life-322.test.mjs:4:1
+✖ six distinct school levels, four new sites, accessible doors and actual architecture (1.651075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  73 !== 67
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/education-school-life-322.test.mjs:4:105)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 73,
+    expected: 67,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/fascia-3233.test.mjs:1:1
+✖ tests/fascia-3233.test.mjs (6371.9989ms)
+  'test failed'
+
+test at tests/greater-city.test.mjs:7:1
+✖ each expansion destination has local canonical action, schedule and exact door route (1.188399ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  37 !== 32
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/greater-city.test.mjs:7:180)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 37,
+    expected: 32,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/master-data.test.mjs:17:1
+✖ active simulation uses canonical config, world and actions (18.956089ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  66 !== 60
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/master-data.test.mjs:17:158)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 66,
+    expected: 60,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/military-defense-321.test.mjs:4:1
+✖ two military locations have reachable doors and finite architecture, canonical sites unchanged (18.952724ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  73 !== 67
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/military-defense-321.test.mjs:4:449)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 73,
+    expected: 67,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/natural-masterplan.test.mjs:10:1
+✖ original IDs and same logical districts retained; moved doors migrate to new doors without altering assets (34.381153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'DST_HEALTH'
+  - 'DST_EAST_CAMPUS'
+         ^
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/natural-masterplan.test.mjs:10:583)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'DST_HEALTH',
+    expected: 'DST_EAST_CAMPUS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/organic-neighborhoods.test.mjs:10:1
+✖ all canonical IDs and logical districts survive replatting, including 60 interactive destinations (4.012879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  66 !== 60
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/organic-neighborhoods.test.mjs:10:352)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 66,
+    expected: 60,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/urban-planning.test.mjs:6:1
+✖ urban geometry is deterministic, retains canonical IDs and all 60 doors (2.25265ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  66 !== 60
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/work480/From-Zero/tests/urban-planning.test.mjs:6:224)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 66,
+    expected: 60,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+[REGRESSION FAILED]
+[FAILED TEST] tests/advanced-atmosphere.test.mjs
+[FAILED TEST] tests/advanced-characters.test.mjs
+[FAILED TEST] tests/advanced-transport.test.mjs
+[FAILED TEST] tests/automotive-interior-3188.test.mjs
+[FAILED TEST] financed vehicle is owned physically and resale remains blocked
+[FAILED TEST] tests/camera-control.test.mjs
+[FAILED TEST] tests/city-architecture.test.mjs
+[FAILED TEST] tests/city-graphics-3.test.mjs
+[FAILED TEST] tests/city.test.mjs
+[FAILED TEST] tests/coastal-420.test.mjs
+[FAILED TEST] every location is reachable from spawn, every step walkable
+[FAILED TEST] vehicle purchase, valuation and sale agree at current market price
+[FAILED TEST] six distinct school levels, four new sites, accessible doors and actual architecture
+[FAILED TEST] tests/fascia-3233.test.mjs
+[FAILED TEST] each expansion destination has local canonical action, schedule and exact door route
+[FAILED TEST] active simulation uses canonical config, world and actions
+[FAILED TEST] two military locations have reachable doors and finite architecture, canonical sites unchanged
+[FAILED TEST] original IDs and same logical districts retained; moved doors migrate to new doors without altering assets
+[FAILED TEST] all canonical IDs and logical districts survive replatting, including 60 interactive destinations
+[FAILED TEST] urban geometry is deterministic, retains canonical IDs and all 60 doors
+[REGRESSION FAILED] exit 1

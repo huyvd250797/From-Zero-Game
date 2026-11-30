@@ -1,0 +1,149 @@
+{
+  "version": "4.8.0",
+  "release": "Real Economy & Supply Chain",
+  "overall": "PARTIAL",
+  "node": "24.22.3",
+  "three": "0.180.0",
+  "sourceFilesVerifiedUnchanged": 432,
+  "production": {
+    "status": "PASS",
+    "exitCode": 0,
+    "assets": 282,
+    "vendorFiles": 17
+  },
+  "unit": {
+    "tests": 1136,
+    "pass": 1136,
+    "fail": 0,
+    "skipped": 0,
+    "duration_ms": 177871.274451
+  },
+  "threeRuntime": {
+    "tests": 30,
+    "pass": 30,
+    "fail": 0,
+    "skipped": 0,
+    "duration_ms": 7698.600389
+  },
+  "extras": {
+    "release": {
+      "exitCode": 0,
+      "durationSeconds": 0.49506301200017333
+    },
+    "http": {
+      "exitCode": 0,
+      "durationSeconds": 1.1094018149997282
+    }
+  },
+  "nativePreview": {
+    "exitCode": 0
+  },
+  "annual": {
+    "scope": "432 core citizens/economy/road freight; not full world/render/all transport",
+    "exitCode": 0,
+    "invariants": "PASS in tested scope",
+    "stability": "FAIL: supply flow stalls, fuel stock empty, wage arrears",
+    "last": {
+      "day": 365,
+      "cpuWallMs": 300818.968729,
+      "money": {
+        "opening": 9015180000,
+        "sources": 15882089225,
+        "sinks": 0,
+        "current": 24897269225
+      },
+      "lots": 490,
+      "orders": 64,
+      "activeOrders": 2,
+      "completed": 684,
+      "issues": [],
+      "citizens": 432,
+      "earned": 10058369987,
+      "arrears": 48302939,
+      "employmentHolds": 27,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 195,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 572,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 30327,
+          "leaseUntil": 562171,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 68549,
+          "leaseUntil": 562382,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 154.5,
+            "z": 74
+          },
+          "job": "FUEL",
+          "fuelML": 2357,
+          "leaseUntil": 130024,
+          "reason": "FUEL_STOCK_EMPTY",
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "validSave": true
+    }
+  },
+  "deviceAcceptance": {
+    "desktopSoftwareRenderer": "see browser logs",
+    "physicalPCGPU": "NOT RUN",
+    "iPhone": "NOT RUN",
+    "Android": "NOT RUN",
+    "thermalBatteryAudioHearing": "NOT RUN"
+  },
+  "npmCi": "not repeated on this continuation snapshot; reused dependencies, pinned Three version and copied vendor graph verified",
+  "browserProduction": {
+    "browser-production": {
+      "exitCode": 0,
+      "renderer": "Chromium headless SwiftShader",
+      "physicalDevice": false
+    },
+    "freight-production": {
+      "exitCode": 0,
+      "renderer": "Chromium headless SwiftShader",
+      "physicalDevice": false
+    }
+  }
+}

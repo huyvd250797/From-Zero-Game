@@ -1,3 +1,4 @@
+import {freightMapActors} from './economy-carriers.js';
 import {RAIL,STATIONS,metroPlaces} from './metro-layout.js';
 import {trainPose} from './metro.js';
 import {ALX,AIRFIELD} from './airport-layout.js';
@@ -59,6 +60,12 @@ export function drawCityMap(c,state,path,renderer,selected='',busLayer='',view=n
    g.beginPath();
    for(let z=b.z-b.band;z<=b.z+b.band;z+=4){const x=coastline(z)+3;z===b.z-b.band?g.moveTo(x*sx,z*sz):g.lineTo(x*sx,z*sz);}
    g.stroke();
+  }
+ }
+ if(view?.freight&&state.realEconomy){
+  g.fillStyle='#f0bf59';for(const l of Object.values(state.realEconomy.locations)){if(l.id==='GATEWAY')continue;g.fillRect(l.point.x*sx-2,l.point.z*sz-2,4,4);}
+  for(const t of freightMapActors(state)){const j=t;g.fillStyle='#ff6f42';g.beginPath();g.arc(t.pos.x*sx,t.pos.z*sz,3,0,Math.PI*2);g.fill();
+   if(view.zoom>=4&&j.path?.length){g.strokeStyle='#ffbf5a';g.lineWidth=1;g.setLineDash([2,2]);g.beginPath();j.path.forEach((p,i)=>i?g.lineTo(p.x*sx,p.z*sz):g.moveTo(p.x*sx,p.z*sz));g.stroke();g.setLineDash([]);}
   }
  }
  if(expanded&&view?.metro){

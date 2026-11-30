@@ -1,0 +1,128 @@
+{
+  "version": "4.8.0",
+  "node": "v24.22.3",
+  "seed": "default finite opening",
+  "rows": [
+    {
+      "day": 1,
+      "elapsedCpuWallMs": 72.84497400000055,
+      "money": {
+        "opening": 8825180000,
+        "sources": 0,
+        "sinks": 0,
+        "current": 8825180000
+      },
+      "lots": 88,
+      "orders": 5,
+      "activeOrders": 2,
+      "completed": 3,
+      "ledger": 34,
+      "ship": {
+        "orderId": 4,
+        "phase": "return",
+        "until": 1933,
+        "path": [
+          {
+            "x": 568,
+            "z": -183
+          }
+        ],
+        "distance": 599.7855929458008
+      },
+      "issues": [],
+      "scope": "Economy engine + leased existing truck. Not full Living City, device FPS, payroll demand or GPU benchmark."
+    },
+    {
+      "day": 7,
+      "elapsedCpuWallMs": 94.17879400000038,
+      "money": {
+        "opening": 8825180000,
+        "sources": 0,
+        "sinks": 0,
+        "current": 8825180000
+      },
+      "lots": 206,
+      "orders": 30,
+      "activeOrders": 3,
+      "completed": 27,
+      "ledger": 256,
+      "ship": null,
+      "issues": [],
+      "scope": "Economy engine + leased existing truck. Not full Living City, device FPS, payroll demand or GPU benchmark."
+    },
+    {
+      "day": 30,
+      "elapsedCpuWallMs": 418.32178400000066,
+      "money": {
+        "opening": 8825180000,
+        "sources": 0,
+        "sinks": 0,
+        "current": 8825180000
+      },
+      "lots": 254,
+      "orders": 50,
+      "activeOrders": 0,
+      "completed": 49,
+      "ledger": 256,
+      "ship": null,
+      "issues": [],
+      "scope": "Economy engine + leased existing truck. Not full Living City, device FPS, payroll demand or GPU benchmark."
+    },
+    {
+      "day": 365,
+      "elapsedCpuWallMs": 5061.354601,
+      "money": {
+        "opening": 8825180000,
+        "sources": 0,
+        "sinks": 0,
+        "current": 8825180000
+      },
+      "lots": 323,
+      "orders": 43,
+      "activeOrders": 3,
+      "completed": 87,
+      "ledger": 256,
+      "ship": {
+        "orderId": null,
+        "phase": "refuel",
+        "path": [
+          {
+            "x": 326.4003361767787,
+            "z": 78.25
+          },
+          {
+            "x": 165.09230769230768,
+            "z": 78.25
+          },
+          {
+            "x": 164.422421659524,
+            "z": 78.18394628518129
+          },
+          {
+            "x": 163.812763561173,
+            "z": 77.98578514072517
+          },
+          {
+            "x": 163.2633333972546,
+            "z": 77.65551656663163
+          },
+          {
+            "x": 162.7741311677689,
+            "z": 77.19314056290068
+          },
+          {
+            "x": 160,
+            "z": 74
+          },
+          {
+            "x": 160,
+            "z": 74
+          }
+        ],
+        "distance": 606.0000000000005
+      },
+      "issues": [],
+      "scope": "Economy engine + leased existing truck. Not full Living City, device FPS, payroll demand or GPU benchmark."
+    }
+  ]
+}

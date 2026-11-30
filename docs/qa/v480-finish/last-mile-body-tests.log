@@ -1,0 +1,39 @@
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (62.768108ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4448.562414ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.734861ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.889213ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.87409ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.404199ms)
+✔ freight fuel is distance based across substeps, carries integer residue and cannot debit a failed move (0.841997ms)
+✖ last-mile body fits opposing narrow lanes; an oversize port body still fails the identical collision query (6.885633ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9007.27877
+
+✖ failing tests:
+
+test at tests/economy-carriers-480.test.mjs:17:1
+✖ last-mile body fits opposing narrow lanes; an oversize port body still fails the identical collision query (6.885633ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!clearMovement(large,{...next,footprint:large.footprint},[b],.3))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0052f4dc646e/finish480/From-Zero/tests/economy-carriers-480.test.mjs:17:428)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

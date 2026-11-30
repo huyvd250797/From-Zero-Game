@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.8.0 smoke:http
+> node scripts/smoke-http.mjs
+
+HTTP integrity PASS: 264 resources

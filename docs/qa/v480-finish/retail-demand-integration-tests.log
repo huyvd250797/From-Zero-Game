@@ -1,0 +1,28 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (1203.305983ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (11593.076256ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (1339.862917ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (50.874345ms)
+✔ 480 optional extension preserves old save and seeds once, never on reload (119.656982ms)
+✔ 480 integer paired ledger conserves money, rejects overdraft/retry/unsafe amounts (8.683308ms)
+✔ 480 reserve, split, duplicate order and cancellation conserve physical stock (7.662872ms)
+✔ 480 BOM consumes once at start and outputs only at completion (10319.263547ms)
+✔ 480 physical truck loads, delivers and settles once with the same vehicle ID (663.780359ms)
+✔ 480 saved in-transit state resumes to the same stock and ledger without duplicated lots (1751.031309ms)
+✔ 480 last retail unit is sold once and money/stock commit together (129.108857ms)
+✔ 480 expired reserved lot is not delivered or charged and logs a sink (32.331388ms)
+✔ 480 actual observed adult work is paid by employer once per day; no child wage (2.894857ms)
+✔ 480 bounded inventories, queues and journal remain valid over 30 game days (79705.381329ms)
+✔ 480 renewed services have reachable doors and twelve new off-road parking lots (13.876275ms)
+✔ 480 inactive NPC vehicles have no night lamps and player cannot park in carriageway (521.367324ms)
+✔ 480 a newly acquired car is parked off road and can be sold through the same showroom (8.553103ms)
+✔ 480 real M1 commuter fares and completed work use the same persistent NPC account (6928.777759ms)
+✔ 480 renewed lobby services require physical arrival and atomically charge CITY with a real need effect (67.3835ms)
+✔ 480 fresh external supplier is bounded and paid, never restocks a shop without delivery (6045.450856ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118506.470688

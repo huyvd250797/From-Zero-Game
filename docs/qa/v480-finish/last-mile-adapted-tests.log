@@ -1,0 +1,37 @@
+✔ 480 optional extension preserves old save and seeds once, never on reload (82.207564ms)
+✔ 480 integer paired ledger conserves money, rejects overdraft/retry/unsafe amounts (5.544354ms)
+✔ 480 reserve, split, duplicate order and cancellation conserve physical stock (4.51831ms)
+✔ 480 BOM consumes once at start and outputs only at completion (4558.624226ms)
+✔ 480 physical truck loads, delivers and settles once with the same vehicle ID (271.867065ms)
+✔ 480 saved in-transit state resumes to the same stock and ledger without duplicated lots (645.655375ms)
+✔ 480 last retail unit is sold once and money/stock commit together (62.631591ms)
+✔ 480 expired reserved lot is not delivered or charged and logs a sink (18.893936ms)
+✔ 480 actual observed adult work is paid by employer once per day; no child wage (2.214984ms)
+✔ 480 bounded inventories, queues and journal remain valid over 30 game days (52773.667322ms)
+✔ 480 renewed services have reachable doors and twelve new off-road parking lots (10.560443ms)
+✔ 480 inactive NPC vehicles have no night lamps and player cannot park in carriageway (457.878479ms)
+✔ 480 a newly acquired car is parked off road and can be sold through the same showroom (8.066479ms)
+✔ 480 real M1 commuter fares and completed work use the same persistent NPC account (6203.23863ms)
+✔ 480 renewed lobby services require physical arrival and atomically charge CITY with a real need effect (67.910276ms)
+✔ 480 fresh external supplier is bounded and paid, never restocks a shop without delivery (5799.377192ms)
+✔ extra port freight vehicles are paid leases with persistent IDs, finite cap and no copied main truck (50.31086ms)
+✔ multiple vehicles acquire separate jobs atomically, no duplicate cargo locations after save (4833.781081ms)
+✔ history pruning retains settled orders still referenced by returning carrier jobs (1.985658ms)
+✔ cancel during pickup clears the existing safe route before replanning a return, never turns across a live lane (1.589593ms)
+✔ leased truck berths keep the full trailer outside the existing container stacking yard (1.273506ms)
+✔ warehouse loading court fits the actual trailer parallel to the road and keeps the public entrance clear (0.327333ms)
+✔ freight fuel is distance based across substeps, carries integer residue and cannot debit a failed move (0.879293ms)
+✔ part deliveries settle only received units and retry remaining quantity on the same truck (5459.185894ms)
+✔ cancel loaded shipment returns actual cargo before truck becomes idle without buyer debit (432.239198ms)
+✔ emergency continuity has declared aid and exactly one real paired response payment (2.349196ms)
+✔ factory fire holds in-progress material and resumes after real incident clears (3.878588ms)
+✔ bankruptcy returns mapped deposits through bank custody and preserves real money reconciliation (9.756113ms)
+✔ export is recognized only after physical road delivery to the declared outside-market gateway (236.343ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76028.189307

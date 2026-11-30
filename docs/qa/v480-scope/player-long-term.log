@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.8.0 simulate:long-term
+> node scripts/simulate-long-term.mjs
+
+{
+  "days": 1825,
+  "calendar": {
+    "year": 2030,
+    "month": 12,
+    "date": 31,
+    "age": 22
+  },
+  "cash": 326882675,
+  "health": 100,
+  "city": {
+    "year": 5,
+    "ambient": 471,
+    "named": 65,
+    "establishments": 148,
+    "opened": 42,
+    "closed": 41,
+    "development": 110.8889,
+    "paused": 3,
+    "restructuring": 9,
+    "expanding": 7
+  }
+}

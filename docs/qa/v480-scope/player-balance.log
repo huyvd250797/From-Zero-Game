@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> from-zero@4.8.0 simulate:balance
+> node scripts/simulate-balance.mjs
+
+{"mode":"DIF_EASY","cash":7220000,"minutes":43590,"health":100,"nutrition":100,"mental":100,"sleepDebt":0,"conditions":0,"ending":null}
+{"mode":"DIF_NORMAL","cash":5450000,"minutes":43590,"health":100,"nutrition":100,"mental":100,"sleepDebt":0,"conditions":0,"ending":null}
+{"mode":"DIF_HARD","cash":3585000,"minutes":43590,"health":100,"nutrition":100,"mental":100,"sleepDebt":0,"conditions":0,"ending":null}

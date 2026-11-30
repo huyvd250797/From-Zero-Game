@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PORTS,portList,vesselSpecs,distance,mix} from './maritime-chart.js';
+import {PORTS,portList,vesselSpecs,distance,mix,headingMix} from './maritime-chart.js';
 import {vesselPosition,YARD,TRUCK_BAY} from './maritime.js';
 import {tide} from './coastal-water.js';
 import {terrainHeight,groundHeight} from './regional-world.js';
@@ -11,10 +11,11 @@ function seaY(x,z,minute,time,weather){
 }
 const paints=[0xbc5d3f,0x4c6992,0xd0ab62,0x3c7b65];
 const steel=0x344752,deck=0x9a9e90,white=0xece7d6,glass=0x203f53,red=0xae3d31,blue=0x235169;
+export function setDeliveryLights(model,t,job,night){for(const lamp of model.userData.lamps||[])lamp.visible=!!night&&!!t.economyJobId&&!!job&&!['loading','unloading'].includes(job.phase);}
 export class MaritimeScene {
  constructor(scene){
   this.scene=scene;this.geometry=new Map();this.materials=new Map();this.models=new Map();this.ports=new Map();
-  this.root=new T.Group();scene.add(this.root);this.actors=new Map();this.crates=new Map();this.crane=null;this.truck=null;
+  this.root=new T.Group();scene.add(this.root);this.actors=new Map();this.crates=new Map();this.crane=null;this.truck=null;this.freightTrucks=new Map();
  }
  material(color,kind='paint'){
   const key=color+':'+kind;
@@ -170,6 +171,16 @@ export class MaritimeScene {
   for(const x of [-.68,.68])this.box(g,x,.5,-length/2,.026,.85,.065,steel);
   this.root.add(g);this.crates.set(c.id,g);return g;
  }
+ makeDeliveryVan(){
+  const g=new T.Group(),lamps=[],b=(x,y,z,w,h,l,c,k)=>this.box(g,x,y,z,w,h,l,c,k);
+  // Fictional compact last-mile truck:4.0 x1.45 world units, shared procedural PBR parts.
+  b(0,.36,0,1.32,.24,3.9,steel);b(0,.91,.98,1.39,1.04,1.62,0x347d9c);
+  b(0,.62,1.78,1.37,.38,.35,0x347d9c);b(0,1.19,1.72,1.19,.40,.04,glass,'glass');
+  for(const sign of [-1,1]){b(sign*.70,1.14,1.03,.025,.43,1.02,glass,'glass');b(sign*.78,.98,1.55,.15,.20,.12,steel);b(sign*.70,.79,.92,.025,.025,.18,0xd5dce0);b(sign*.48,.57,1.965,.25,.15,.035,0x687079);b(sign*.53,.52,-1.945,.22,.15,.035,0x6e3030);lamps.push(b(sign*.48,.57,1.99,.23,.13,.025,0xfff2c6,'light'),b(sign*.53,.52,-1.97,.20,.13,.025,0xcc4439,'light'));}
+  b(0,.61,-.74,1.40,.16,2.32,0xa4b1b5);for(const x of [-.68,.68])b(x,.84,-.74,.055,.40,2.32,0x347d9c);b(0,.84,-1.90,1.40,.40,.055,0x347d9c);
+  for(const x of[-.64,.64])for(const z of[-1.26,1.25]){const wheel=new T.Mesh(this.geo('wheel',()=>new T.CylinderGeometry(1,1,1,12)),this.material(0x212429));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.30,z);wheel.scale.set(.30,.16,.30);g.add(wheel);}
+  g.userData.lamps=lamps;for(const lamp of lamps)lamp.visible=false;return g;
+ }
  makeTruck(){
   const g=new T.Group(),b=(x,y,z,w,h,l,c,k)=>this.box(g,x,y,z,w,h,l,c,k);
   b(0,.62,0,2.35,.48,9.3,steel);b(0,1.53,3.15,2.4,1.65,2.05,0x32667e);
@@ -242,6 +253,7 @@ export class MaritimeScene {
    g.visible=true;ships++;a.pos={...pos,y:wave,yaw:b.yaw};
    if(lod<2)wakes+=this.moveWake(b,pos,time,minute,weather,mobile);else if(a.wake)a.wake.mesh.visible=false;
   }
+  for(const t of m.freightVehicles||[]){const p=mix(t.last,t.pos,f);let model=this.freightTrucks.get(t.id);if(!visible(p)){if(model)model.visible=false;continue;}if(!model){model=this.makeDeliveryVan();this.root.add(model);this.freightTrucks.set(t.id,model);const load=new T.Group();this.box(load,0,.77,-.74,1.14,.12,1.65,0x9d794d);for(const x of[-.36,.36])this.box(load,x,1.02,-.74,.51,.45,1.45,0xb28d60);model.add(load);model.userData.cargo=load;}model.visible=true;model.position.set(p.x,Math.max(groundHeight(p.x,p.z),p.x>=550&&Math.abs(p.z+192)<36?2.12:-100),p.z);model.rotation.y=headingMix(t.lastYaw??t.yaw,t.yaw,f);model.userData.cargo.visible=!!t.economyLoad?.length;const job=state.realEconomy?.carrierJobs?.[t.id],night=(renderer.weather?.night??(minute%1440<360||minute%1440>=1080?1:0))>.08;setDeliveryLights(model,t,job,night);}
   const live=new Set(m.containers.map(c=>c.id));
   for(const [id,g] of this.crates)if(!live.has(id)){this.root.remove(g);g.traverse(o=>{if(o.isInstancedMesh)o.dispose();});this.crates.delete(id);}else g.visible=false;
   const cargo=this.actors.get(m.ships.cargo.id)?.pos;
@@ -249,7 +261,9 @@ export class MaritimeScene {
   if(visible(truck)){
    if(!this.truck){this.truck=this.makeTruck();this.root.add(this.truck);}
    this.truck.visible=true;this.truck.position.set(truck.x,Math.max(groundHeight(truck.x,truck.z),truck.x>=550&&Math.abs(truck.z+192)<18?2.12:-100),truck.z);
-   this.truck.rotation.y=m.truck.yaw;
+   this.truck.rotation.y=headingMix(m.truck.lastYaw??m.truck.yaw,m.truck.yaw,f);
+   if(!this.truck.userData.economyCargo){const g=new T.Group();this.box(g,0,.88,-1.25,1.35,.12,1.65,0x9d794d);for(const x of [-.36,.36])this.box(g,x,1.25,-1.25,.65,.65,1.45,0xb28d60);this.truck.add(g);this.truck.userData.economyCargo=g;}
+   this.truck.userData.economyCargo.visible=!!m.truck.economyLoad?.length;
   }else if(this.truck)this.truck.visible=false;
   const yard=visible(PORTS.cargo.water);
   const deckSlot=i=>({x:(cargo?.x??PORTS.cargo.water.x)+(i%2?1.22:-1.22),y:(cargo?.y??0)+1.57,
@@ -291,6 +305,6 @@ export class MaritimeScene {
   for(const a of this.actors.values())if(a.wake){a.wake.geometry.dispose();a.wake.material.dispose();}
   for(const g of this.geometry.values())g.dispose();
   for(const m of this.materials.values())m.dispose();
-  this.root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});this.root.clear();this.actors.clear();this.ports.clear();this.crates.clear();this.geometry.clear();this.materials.clear();
+  this.root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});this.root.clear();this.actors.clear();this.ports.clear();this.crates.clear();this.freightTrucks.clear();this.geometry.clear();this.materials.clear();
  }
 }

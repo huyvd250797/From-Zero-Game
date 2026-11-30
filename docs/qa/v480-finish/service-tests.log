@@ -1,0 +1,15 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (670.711608ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (4174.824473ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (312.459642ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (11.676313ms)
+✔ offmap service export requires awarded order and observed labor, records source and tax exactly once (666.115765ms)
+✔ zero labor cancels without revenue and factories/retail/students cannot be labelled exported office services (5.369201ms)
+✔ public budget is fixed per population/day, not proportional to deficit, and survives reload without duplicate grant (6.680355ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9845.260297

@@ -1,0 +1,31 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (704.164793ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (4345.619427ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (309.961ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (11.787931ms)
+✔ 480 optional extension preserves old save and seeds once, never on reload (47.65604ms)
+✔ 480 integer paired ledger conserves money, rejects overdraft/retry/unsafe amounts (2.879984ms)
+✔ 480 reserve, split, duplicate order and cancellation conserve physical stock (1.630594ms)
+✔ 480 BOM consumes once at start and outputs only at completion (21.128697ms)
+✔ 480 physical truck loads, delivers and settles once with the same vehicle ID (16.283586ms)
+✔ 480 saved in-transit state resumes to the same stock and ledger without duplicated lots (31.994471ms)
+✔ 480 last retail unit is sold once and money/stock commit together (27.905626ms)
+✔ 480 expired reserved lot is not delivered or charged and logs a sink (4.291097ms)
+✔ 480 actual observed adult work is paid by employer once per day; no child wage (1.444865ms)
+✔ 480 bounded inventories, queues and journal remain valid over 30 game days (1900.200802ms)
+✔ 480 renewed services have reachable doors and twelve new off-road parking lots (34.279739ms)
+✔ 480 inactive NPC vehicles have no night lamps and player cannot park in carriageway (4347.422826ms)
+✔ 480 a newly acquired car is parked off road and can be sold through the same showroom (8.114423ms)
+✔ 480 real M1 commuter fares and completed work use the same persistent NPC account (1696.014994ms)
+✔ 480 renewed lobby services require physical arrival and atomically charge CITY with a real need effect (28.345007ms)
+✔ 480 fresh external supplier is bounded and paid, never restocks a shop without delivery (241.339545ms)
+✔ offmap service export requires awarded order and observed labor, records source and tax exactly once (702.051092ms)
+✔ zero labor cancels without revenue and factories/retail/students cannot be labelled exported office services (5.086494ms)
+✔ public budget is fixed per population/day, not proportional to deficit, and survives reload without duplicate grant (6.583388ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13120.482382

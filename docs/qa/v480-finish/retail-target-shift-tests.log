@@ -1,0 +1,16 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (767.576962ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (6102.844126ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (780.847805ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (19.278596ms)
+✔ supply forecast derives from existing citizen itineraries without creating buyers, money or goods (4453.692636ms)
+✔ perishable target follows actual local demand instead of filling every shop with24units (8.506605ms)
+✔ unused SKU gets no invented replenishment demand and malformed forecast cannot be saved (4.381075ms)
+✔ changing a paid shift invalidates the itinerary cache even at the same workplace and day (0.694676ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12405.689705

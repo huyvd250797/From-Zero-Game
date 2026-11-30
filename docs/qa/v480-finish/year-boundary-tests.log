@@ -1,0 +1,15 @@
+✔ existing city identities receive persistent accounts once with declared opening sources (1093.487798ms)
+✔ NPC purchases and lunch payments require actual schedule arrival; wages have paying employers and no child labor (9549.792821ms)
+✔ saving after daily payroll and retail preserves idempotency and actual receipts (840.02959ms)
+✔ employer without cash retains wage debt, suspends new unpaid labor, and resumes after real funding (37.59512ms)
+✔ save extension rejects orphan service providers, unordered employment histories and foreign road reservations (1199.70059ms)
+✔ one depot exit owner is retained through apron turn, parked neighboring carriers remain outside exit path (5805.963362ms)
+✔ new economic year preserves the registered citizen identities and never creates an unfunded ambient worker (11.583143ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22674.276632

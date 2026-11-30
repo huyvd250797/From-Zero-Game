@@ -1,3 +1,4 @@
+import{residentShoppingPose}from'./economy-resident-routes.js';
 import {transitCitizen} from './transit-citizens.js';
 import {coastalVisit,beachVisitPosition} from './coastal-visitors.js';
 import {regionalSites,regionalDistricts,groundHeight} from './regional-world.js';
@@ -64,7 +65,7 @@ function sampleRoute(route,progress,reverse){
  const a=route.points[lo],b=route.points[hi],t=(s-route.distances[lo])/(route.distances[hi]-route.distances[lo]||1);
  return {pos:{x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t},yaw:Math.atan2(b.x-a.x,b.z-a.z)+(reverse?Math.PI:0),vehicleDistance:reverse?route.length-s:s};
 }
-export function regionalResident(person,minutes){
+function baseRegionalResident(person,minutes){
  const owned=transitCitizen(person.id);if(owned)return owned;
  const minute=((minutes%1440)+1440)%1440,daily=residentEconomy(person,minutes);
  const visit=visitorPlan(person,minutes),work=visit?.site||person.work;
@@ -87,7 +88,8 @@ export function regionalResident(person,minutes){
  return {id:person.id,npc:person,...travel,inside:false,moving:true,ambient:true,active:true,vehicleId:person.vehicle,
   mode:person.vehicle?'ride':'walk',walkRate:1,status:returning?'Về nhà':visit?'Đi biển':person.role==='Học sinh'?'Đi học':'Đi làm',...daily};
 }
-export function visibleRegionalResidents(minutes,renderer,budget=20){
+export function regionalResident(person,minutes,state=null){const w=state?.realEconomy?.otherResidents?.[person.id],work=w?.worksiteId&&[...places,...regionalSites].find(p=>p.id===w.worksiteId),actual=work?{...person,work,role:'Nhân viên văn phòng'}:person,b=baseRegionalResident(actual,minutes);if(state?.realEconomy){const cash=state.realEconomy.accounts['NPC:'+person.id]?.balance;if(cash!==undefined)Object.assign(b,{cash,earned:w?.earned||0,spent:w?.spent||0});return residentShoppingPose(state,actual,minutes,b);}return b;}
+export function visibleRegionalResidents(minutes,renderer,budget=20,state=null){
  const radius=Math.hypot(renderer.width,renderer.height)/Math.max(renderer.unit,1)+120;
  if(renderer.camera.zoom<.45)return [];
  const {x,z}=renderer.camera,visible=[],minute=((minutes%1440)+1440)%1440;
@@ -100,7 +102,7 @@ export function visibleRegionalResidents(minutes,renderer,budget=20){
   const elapsed=minute-(visit?.leave??person.shift);
   if(elapsed<0||!visit&&elapsed>210&&elapsed<570||minute>(visit?visit.returnAt+210:person.shift+780))continue;
   if(!journeys.has(tripKey(person.home,visit?.site||person.work,person.vehicle))&&prepare--<=0)continue;
-  const row=regionalResident(person,minutes);
+  const row=regionalResident(person,minutes,state);
   if(row.inside)continue;
   const p=renderer.project(row.pos.x,groundHeight(row.pos.x,row.pos.z)+1,row.pos.z);
   if(p.x>=-45&&p.x<=renderer.width+45&&p.y>=-45&&p.y<=renderer.height+45)visible.push(row);

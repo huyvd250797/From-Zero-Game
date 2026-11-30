@@ -1,0 +1,10 @@
+✔ save extension rejects orphan service providers, unordered employment histories and foreign road reservations (1179.533811ms)
+✔ one depot exit owner is retained through apron turn, parked neighboring carriers remain outside exit path (6279.237246ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17424.623789

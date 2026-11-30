@@ -1,3 +1,4 @@
+import {metroNpcMoney,transferMoney,payObservedWork} from './economic-ledger.js';
 import {bindTransitCitizens} from './transit-citizens.js';
 import {dispatchStatus} from './metro-dispatch.js';
 import {config} from './master-data.js';
@@ -84,9 +85,10 @@ function buyMetroTicket(s,origin,destination,owner='player'){
   Math.hypot(s.pos.x-from.entry.x,s.pos.z-from.entry.z)>3))return false;
  const fare=fareFor(origin,destination);
  if(owner==='player'){
-  if(!cashChange(s,-fare,'EXP_TRANSPORT','Metro '+METRO.id+' · '+from.name+' → '+to.name))return false;
+  const pay=delta=>cashChange(s,delta,'EXP_TRANSPORT','Metro '+METRO.id+' · '+from.name+' → '+to.name);
+  if(s.realEconomy?!transferMoney(s,'PLAYER','TRANSIT',fare,'metro-player:'+METRO.id,m.serial,'TRANSIT_FARE',pay):!pay(-fare))return false;
  }else if(person.cash<fare)return false;
- else {person.cash-=fare;person.transportSpent=(person.transportSpent||0)+fare;}
+ else {const money=metroNpcMoney(s,owner,-fare,m.serial,false,METRO.id);if(money===false)return false;person.cash=money??person.cash-fare;person.transportSpent=(person.transportSpent||0)+fare;}
  person.ticket={id:(METRO.id==='M1'?'ALM-T':METRO.id+'-ALM-T')+m.serial++,lineId:METRO.id,owner,origin,destination,fare,at:m.at,state:'issued',expires:m.at+1440};
  m.paid+=fare;m.revenue+=fare;
  return true;
@@ -103,11 +105,15 @@ function enterMetro(s,owner='player'){
  ticket.state='entered';
  return true;
 }
+function refundFare(s,person,ticket,owner){
+ const seq=Number(ticket.id.match(/(\d+)$/)?.[1]);
+ if(owner==='player'){const pay=d=>cashChange(s,d,'INC_TEMP','Metro · Hoàn vé '+ticket.id);return s.realEconomy?transferMoney(s,'TRANSIT','PLAYER',ticket.fare,'metro-player-refund:'+METRO.id,seq,'TRANSIT_REFUND',pay):pay(ticket.fare);}
+ const n=metroNpcMoney(s,owner,ticket.fare,seq,true,METRO.id);if(n===false)return false;person.cash=n??person.cash+ticket.fare;person.transportSpent=Math.max(0,(person.transportSpent||0)-ticket.fare);return true;
+}
 function refundMetro(s,owner='player'){
  const m=s.metro,person=personState(s,owner),ticket=person?.ticket;
  if(!ticket||person.journey||!['issued','expired'].includes(ticket.state))return false;
- if(owner==='player'&&!cashChange(s,ticket.fare,'INC_TEMP','Metro · Hoàn vé '+ticket.id))return false;
- if(owner!=='player'){person.cash+=ticket.fare;person.transportSpent=Math.max(0,(person.transportSpent||0)-ticket.fare);}
+ if(!refundFare(s,person,ticket,owner))return false;
  m.refunds+=ticket.fare;person.ticket=null;
  return true;
 }
@@ -180,8 +186,7 @@ function passengers(s){
    }else if(m.at-j.since/60>1440||!serviceOpen(m.at)){
     // Exit on foot through the station, then allow a single refund.
     j.cancelled=true;j.destination=j.origin;transfer(s,j,'exiting');
-    if(j.owner==='player')cashChange(s,person.ticket.fare,'INC_TEMP','Metro · Dừng dịch vụ');
-    else {person.cash+=person.ticket.fare;person.transportSpent=Math.max(0,(person.transportSpent||0)-person.ticket.fare);}
+    refundFare(s,person,person.ticket,j.owner);
     m.refunds+=person.ticket.fare;
    }
   }
@@ -231,7 +236,7 @@ function npcTick(s){
  }
  const n=[m.npc,...m.npcs].find(n=>n?.id===plan.person.id);
  if(!n)continue;
- n.cash=Math.max(0,residentEconomy(plan.person,m.at).cash-(n.transportSpent||0));
+ n.cash=metroNpcMoney(s,n.id)??Math.max(0,residentEconomy(plan.person,m.at).cash-(n.transportSpent||0));
  if(n.journey)continue;
  const set=stage=>{n.stage=stage;n.since=m.motion;event(m,'npc-stage',null,{npcId:n.id,stage,origin:plan.person.home.id,destination:plan.person.work.id});};
  if(n.stage==='from-home'){
@@ -252,6 +257,7 @@ function npcTick(s){
   if(m.motion-n.since>=pathMinutes(path)*60){if(n.returning)set('home');else {set('working');n.until=m.at+300;}}
  }
  if(n.stage==='working'&&m.at>=n.until){
+  payObservedWork(s,plan.person,n,METRO.id);
   set('to-station');n.returning=true;
  }
  if(n.stage==='to-station'){

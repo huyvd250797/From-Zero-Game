@@ -1,0 +1,8 @@
+{
+  "changed": [
+    "src/main.js",
+    "src/real-economy.js",
+    "tests/economy-480.test.mjs"
+  ],
+  "files": 390
+}

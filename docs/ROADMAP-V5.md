@@ -1,56 +1,30 @@
-# From Zero — Roadmap chính thức đến V5.0.0
+# Roadmap chính thức đến V5.0.0
 
-[V4.0.0 và các mốc trước đó](ROADMAP-V4.md)
+Trạng thái theo source và phạm vi kiểm tra; không tự nghiệm thu thay người dùng. Giữ riêng các hotfix trong lịch sử baseline.
 
-## M7 — World Expansion & Transportation
+| Milestone | Phiên bản | Tên | Trạng thái |
+|---|---|---|---|
+| M7 — World Expansion & Transportation | V4.1.0 | Massive World Expansion | Kế thừa source; chưa nghiệm thu lại đầy đủ |
+| M7 — World Expansion & Transportation | V4.2.0 | Ocean & Coastal Life | Kế thừa source; chưa nghiệm thu lại đầy đủ |
+| M7 — World Expansion & Transportation | V4.3.0 | Seaport & Maritime Logistics | Kế thừa source; chưa nghiệm thu lại đầy đủ |
+| M7 — World Expansion & Transportation | V4.4.0 | International Airport & Aviation | Kế thừa source; chưa nghiệm thu lại đầy đủ |
+| M8 — Advanced Mass Transit & Economy | V4.5.0 | Elevated Metro System | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
+| M8 — Advanced Mass Transit & Economy | V4.6.0 | Underground Metro & Multilevel World | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
+| M8 — Advanced Mass Transit & Economy | V4.7.0 | Unified Public Transportation | PARTIAL trong baseline; bảo toàn, không xác nhận đã nghiệm thu |
+| M8 — Advanced Mass Transit & Economy | V4.8.0 | Real Economy & Supply Chain | PARTIAL — bản hiện tại, chưa đủ P0 |
+| M9 — Entertainment & Social Life | V4.9.0 | Tourism, Resorts & Hospitality | Chưa triển khai |
+| M9 — Entertainment & Social Life | V4.10.0 | Shopping, Food & Lifestyle | Chưa triển khai |
+| M9 — Entertainment & Social Life | V4.11.0 | Sports & Entertainment | Chưa triển khai |
+| M9 — Entertainment & Social Life | V4.12.0 | Nightlife & Adult Social Relationships | Chưa triển khai |
+| M10 — Social Consequences & Health Simulation | V4.13.0 | Social Risks, Crime & Addiction | Chưa triển khai |
+| M10 — Social Consequences & Health Simulation | V4.14.0 | Advanced Healthcare & Disease Simulation | Chưa triển khai |
+| M10 — Social Consequences & Health Simulation | V4.15.0 | Family, Childhood & Aging | Chưa triển khai |
+| M10 — Social Consequences & Health Simulation | V4.16.0 | Career, Business & Financial Life | Chưa triển khai |
+| M11 — Living World & Official Release | V4.17.0 | Real Estate & Smart Housing | Chưa triển khai |
+| M11 — Living World & Official Release | V4.18.0 | Urban Infrastructure & Public Utilities | Chưa triển khai |
+| M11 — Living World & Official Release | V4.19.0 | Dynamic Nature, Weather & World Events | Chưa triển khai |
+| M11 — Living World & Official Release | V5.0.0 | Open World Life Simulation | Chưa triển khai |
 
-| Phiên bản | Trạng thái |
-|---|---|
-| V4.1.0 — Massive World Expansion | Có mã nguồn, nghiệm thu một phần |
-| V4.2.0 — Ocean & Coastal Life | Có mã nguồn, nghiệm thu một phần |
-| V4.3.0 — Seaport & Maritime Logistics | Có mã nguồn, nghiệm thu một phần |
-| V4.4.0 — International Airport & Aviation | Có mã nguồn, nghiệm thu một phần |
+V4.8.0 ở vị trí 8/20, còn 12 mốc sau mốc mục tiêu. **40% chỉ đúng nếu cả tám mốc đã nghiệm thu; chưa có căn cứ ghi tiến độ hoàn thành là40% hoặc M8 hoàn tất4/4.**
 
-V4.4.1 — Camera & World Rendering Performance là bản vá hiệu năng giữa V4.4.0 và V4.5.0. Tiến độ 20 mốc vẫn tính theo bảng roadmap.
-
-## M8 — Advanced Mass Transit & Economy
-
-| Phiên bản | Trạng thái |
-|---|---|
-| V4.5.0 — Elevated Metro System | Có source M1, nghiệm thu một phần |
-| V4.6.0 — Underground Metro & Multilevel World | Source một phần, đang kiểm thử |
-| V4.7.0 — Unified Public Transportation | Source PARTIAL, chưa nghiệm thu |
-| V4.8.0 — Real Economy & Supply Chain | Chưa triển khai |
-
-## M9 — Entertainment & Social Life
-
-| Phiên bản | Trạng thái |
-|---|---|
-| V4.9.0 — Tourism, Resorts & Hospitality | Chưa triển khai |
-| V4.10.0 — Shopping, Food & Lifestyle | Chưa triển khai |
-| V4.11.0 — Sports & Entertainment | Chưa triển khai |
-| V4.12.0 — Nightlife & Adult Social Relationships | Chưa triển khai |
-
-## M10 — Social Consequences & Health Simulation
-
-| Phiên bản | Trạng thái |
-|---|---|
-| V4.13.0 — Social Risks, Crime & Addiction | Chưa triển khai |
-| V4.14.0 — Advanced Healthcare & Disease Simulation | Chưa triển khai |
-| V4.15.0 — Family, Childhood & Aging | Chưa triển khai |
-| V4.16.0 — Career, Business & Financial Life | Chưa triển khai |
-
-## M11 — Living World & Official Release
-
-| Phiên bản | Trạng thái |
-|---|---|
-| V4.17.0 — Real Estate & Smart Housing | Chưa triển khai |
-| V4.18.0 — Urban Infrastructure & Public Utilities | Chưa triển khai |
-| V4.19.0 — Dynamic Nature, Weather & World Events | Chưa triển khai |
-| V5.0.0 — Open World Life Simulation | Chưa triển khai |
-
-M7 có mã nguồn kế thừa, chưa xác nhận nghiệm thu đầy đủ từng mốc trong lượt này. M8 có source cho 3/4 mốc ở các mức hoàn thiện khác nhau; V4.6/V4.7 còn P0 thiếu. Không quy đổi thành35% hoàn thành. Còn13 mốc chính sau V4.7.0.
-
-## Kế tiếp — V4.8.0 — Real Economy & Supply Chain
-
-Kết nối sản xuất, nguyên vật liệu, tồn kho, nhà máy/nông trại, cửa hàng, đơn hàng và vận tải đường bộ/biển/hàng không; thu nhập/chi tiêu, cung cầu, giá game, doanh nghiệp, thuế/phí và ledger. Kế thừa dữ liệu thật, không xây scope này trước trong V4.7.0. Cần hoàn thiện các P0 còn thiếu của V4.7.0 trước khi nghiệm thu.
+V4.9.0 mở đầu M9: cơ sở lưu trú, phòng/đặt phòng/check-in/out, sức chứa, dịch vụ và khách du lịch đi bằng giao thông thật. Cần hoàn tất các blocker kinh tế P0 của V4.8 trước khi coi nền tảng cung ứng/lương/chi tiêu đã đủ để triển khai du lịch. Không lấn scope V4.9 vào source hiện tại.

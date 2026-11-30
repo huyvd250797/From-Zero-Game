@@ -1,0 +1,892 @@
+{
+  "version": "4.8.0",
+  "node": "v24.22.3",
+  "scope": "432 existing scheduled citizens, economy, production, physical road truck. Not a full city/render/device benchmark. Finite employer working capital; unpaid jobs suspend without artificial recapitalization.",
+  "rows": [
+    {
+      "day": 1,
+      "cpuWallMs": 6738.188617,
+      "money": {
+        "opening": 9015180000,
+        "sources": 944472170,
+        "sinks": 0,
+        "current": 9959652170
+      },
+      "lots": 454,
+      "orders": 4,
+      "activeOrders": 1,
+      "completed": 3,
+      "issues": [],
+      "citizens": 432,
+      "earned": 85979208,
+      "arrears": 0,
+      "employmentHolds": 0,
+      "buyers": 278,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 572,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 99262,
+          "leaseUntil": 43622,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 99294,
+          "leaseUntil": 43623,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 580,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 99626,
+          "leaseUntil": 43624,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": null,
+        "TRUCK_AL_03": null,
+        "TRUCK_AL_04": null
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 7,
+      "cpuWallMs": 18722.582516000002,
+      "money": {
+        "opening": 9015180000,
+        "sources": 1193554185,
+        "sinks": 0,
+        "current": 10208734185
+      },
+      "lots": 199,
+      "orders": 64,
+      "activeOrders": 16,
+      "completed": 47,
+      "issues": [],
+      "citizens": 432,
+      "earned": 251698960,
+      "arrears": 0,
+      "employmentHolds": 0,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 572,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 92354,
+          "leaseUntil": 43622,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 92218,
+          "leaseUntil": 43623,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 554.9630771045169,
+            "z": -189.16395594027603
+          },
+          "job": 54,
+          "fuelML": 92330,
+          "leaseUntil": 43624,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": null,
+        "TRUCK_AL_03": null,
+        "TRUCK_AL_04": {
+          "orderId": 54,
+          "vehicleId": "TRUCK_AL_04",
+          "phase": "return",
+          "until": 10378,
+          "distance": 682.4249171262832,
+          "shipmentId": "SHIP-54-1"
+        }
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 14,
+      "cpuWallMs": 24848.267229000005,
+      "money": {
+        "opening": 9015180000,
+        "sources": 1480608385,
+        "sinks": 0,
+        "current": 10495788385
+      },
+      "lots": 227,
+      "orders": 64,
+      "activeOrders": 16,
+      "completed": 105,
+      "issues": [],
+      "citizens": 432,
+      "earned": 458848650,
+      "arrears": 0,
+      "employmentHolds": 0,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 557,
+            "z": -179.24323197569709
+          },
+          "job": 159,
+          "fuelML": 81758,
+          "leaseUntil": 43622,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 82020,
+          "leaseUntil": 43623,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 580,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 83002,
+          "leaseUntil": 43624,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": {
+          "orderId": 159,
+          "vehicleId": "TRUCK_AL_02",
+          "phase": "return",
+          "until": 20409,
+          "distance": 751.9999999999998,
+          "shipmentId": "SHIP-159-1"
+        },
+        "TRUCK_AL_03": null,
+        "TRUCK_AL_04": null
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 21,
+      "cpuWallMs": 25014.934714999996,
+      "money": {
+        "opening": 9015180000,
+        "sources": 1767662585,
+        "sinks": 0,
+        "current": 10782842585
+      },
+      "lots": 257,
+      "orders": 64,
+      "activeOrders": 16,
+      "completed": 162,
+      "issues": [],
+      "citizens": 432,
+      "earned": 665998340,
+      "arrears": 0,
+      "employmentHolds": 0,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 557,
+            "z": -171.81722511589686
+          },
+          "job": 263,
+          "fuelML": 72333,
+          "leaseUntil": 43622,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 322.3882788580986,
+            "z": 78.25
+          },
+          "job": 266,
+          "fuelML": 71637,
+          "leaseUntil": 43623,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 580,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 73062,
+          "leaseUntil": 43624,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": {
+          "orderId": 263,
+          "vehicleId": "TRUCK_AL_02",
+          "phase": "return",
+          "until": 30396,
+          "distance": 1300.5,
+          "shipmentId": "SHIP-263-1"
+        },
+        "TRUCK_AL_03": {
+          "orderId": 266,
+          "vehicleId": "TRUCK_AL_03",
+          "phase": "return",
+          "until": 30576,
+          "distance": 510,
+          "shipmentId": "SHIP-266-1",
+          "clearanceStop": {
+            "x": 218,
+            "z": 40
+          }
+        },
+        "TRUCK_AL_04": null
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 30,
+      "cpuWallMs": 31544.81972,
+      "money": {
+        "opening": 9015180000,
+        "sources": 2152258465,
+        "sinks": 0,
+        "current": 11167438465
+      },
+      "lots": 289,
+      "orders": 64,
+      "activeOrders": 16,
+      "completed": 234,
+      "issues": [],
+      "citizens": 432,
+      "earned": 956007906,
+      "arrears": 0,
+      "employmentHolds": 0,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 302.875,
+            "z": 124.73337610008244
+          },
+          "job": 400,
+          "fuelML": 58984,
+          "leaseUntil": 43622,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 58332,
+          "leaseUntil": 43623,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 580,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 60619,
+          "leaseUntil": 43624,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": {
+          "orderId": 400,
+          "vehicleId": "TRUCK_AL_02",
+          "phase": "return",
+          "until": 43527,
+          "distance": 564,
+          "shipmentId": "SHIP-400-1",
+          "clearanceStop": {
+            "x": 291.15,
+            "z": 220
+          }
+        },
+        "TRUCK_AL_03": null,
+        "TRUCK_AL_04": null
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 60,
+      "cpuWallMs": 105335.096556,
+      "money": {
+        "opening": 9015180000,
+        "sources": 3343675265,
+        "sinks": 0,
+        "current": 12358855265
+      },
+      "lots": 391,
+      "orders": 64,
+      "activeOrders": 16,
+      "completed": 472,
+      "issues": [],
+      "citizens": 432,
+      "earned": 1778994789,
+      "arrears": 5611877,
+      "employmentHolds": 0,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 173,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 414.625,
+            "z": -171.6636959084033
+          },
+          "job": 845,
+          "fuelML": 17227,
+          "leaseUntil": 86971,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 554.3952705736269,
+            "z": -189.48841681507042
+          },
+          "job": 841,
+          "fuelML": 16031,
+          "leaseUntil": 86823,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 580,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 18950,
+          "leaseUntil": 86824,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "carrierJobs": {
+        "TRUCK_AL_02": {
+          "orderId": 845,
+          "vehicleId": "TRUCK_AL_02",
+          "phase": "return",
+          "until": 86731,
+          "distance": 491.0000000000001,
+          "shipmentId": "SHIP-845-1"
+        },
+        "TRUCK_AL_03": {
+          "orderId": 841,
+          "vehicleId": "TRUCK_AL_03",
+          "phase": "pickup",
+          "until": 0,
+          "distance": 72
+        },
+        "TRUCK_AL_04": null
+      },
+      "reservations": {
+        "JUNCTION_GROUP_95": {
+          "owner": "TRUCK_AL_03",
+          "entered": true
+        },
+        "JUNCTION_GROUP_83": {
+          "owner": "TRUCK_AL_02",
+          "entered": false
+        }
+      },
+      "validSave": true
+    },
+    {
+      "day": 90,
+      "cpuWallMs": 199652.904916,
+      "money": {
+        "opening": 9015180000,
+        "sources": 4589433745,
+        "sinks": 0,
+        "current": 13604613745
+      },
+      "lots": 493,
+      "orders": 64,
+      "activeOrders": 5,
+      "completed": 667,
+      "issues": [],
+      "citizens": 432,
+      "earned": 2657400106,
+      "arrears": 24113139,
+      "employmentHolds": 9,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 179,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 417.375,
+            "z": -62.92006964635135
+          },
+          "job": 1114,
+          "fuelML": 36042,
+          "leaseUntil": 130171,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 430.5761037051523,
+            "z": -190.1020698300583
+          },
+          "job": 1115,
+          "fuelML": 71363,
+          "leaseUntil": 130320,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 154.5,
+            "z": 74
+          },
+          "job": "FUEL",
+          "fuelML": 2357,
+          "leaseUntil": 130024,
+          "reason": "FUEL_STOCK_EMPTY",
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "validSave": true
+    },
+    {
+      "day": 180,
+      "cpuWallMs": 138062.85451400004,
+      "money": {
+        "opening": 9015180000,
+        "sources": 8272367505,
+        "sinks": 0,
+        "current": 17287547505
+      },
+      "lots": 490,
+      "orders": 64,
+      "activeOrders": 2,
+      "completed": 684,
+      "issues": [],
+      "citizens": 432,
+      "earned": 5063460424,
+      "arrears": 48302939,
+      "employmentHolds": 27,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 195,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 572,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 30327,
+          "leaseUntil": 259771,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 68549,
+          "leaseUntil": 259982,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 154.5,
+            "z": 74
+          },
+          "job": "FUEL",
+          "fuelML": 2357,
+          "leaseUntil": 130024,
+          "reason": "FUEL_STOCK_EMPTY",
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "validSave": true
+    },
+    {
+      "day": 365,
+      "cpuWallMs": 300818.968729,
+      "money": {
+        "opening": 9015180000,
+        "sources": 15882089225,
+        "sinks": 0,
+        "current": 24897269225
+      },
+      "lots": 490,
+      "orders": 64,
+      "activeOrders": 2,
+      "completed": 684,
+      "issues": [],
+      "citizens": 432,
+      "earned": 10058369987,
+      "arrears": 48302939,
+      "employmentHolds": 27,
+      "buyers": 324,
+      "ledger": 256,
+      "unemployed": 195,
+      "carriers": [
+        {
+          "id": "TRUCK_AL_01",
+          "pos": {
+            "x": 568,
+            "z": -183
+          },
+          "job": null,
+          "fuelML": 100000,
+          "leaseUntil": null,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_02",
+          "pos": {
+            "x": 572,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 30327,
+          "leaseUntil": 562171,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_03",
+          "pos": {
+            "x": 576,
+            "z": -168
+          },
+          "job": null,
+          "fuelML": 68549,
+          "leaseUntil": 562382,
+          "reason": null,
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        },
+        {
+          "id": "TRUCK_AL_04",
+          "pos": {
+            "x": 154.5,
+            "z": 74
+          },
+          "job": "FUEL",
+          "fuelML": 2357,
+          "leaseUntil": 130024,
+          "reason": "FUEL_STOCK_EMPTY",
+          "roadWaitStartedAt": null,
+          "waitingForCarrier": null,
+          "blockedBy": null
+        }
+      ],
+      "deadlocked": [],
+      "validSave": true
+    }
+  ],
+  "resumedFromCheckpointDay": 60
+}
